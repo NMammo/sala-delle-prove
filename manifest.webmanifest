@@ -1,0 +1,20 @@
+{
+  "id": "/sala-delle-prove/",
+  "name": "Sala delle Prove",
+  "short_name": "Sala Prove",
+  "description": "Giochi di logica e bluff: Ribaltone, Filo Teso, Codice Ombra e Mercato dei Bugiardi. Contro il computer, in due o online.",
+  "lang": "it",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b1412",
+  "theme_color": "#0b1412",
+  "categories": ["games", "puzzle", "board"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

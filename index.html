@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta property="og:image" content="thumb.png">
+<meta name="theme-color" content="#0b1412">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sala Prove">
 </head>
 <body>
 <title>Sala delle Prove</title>
@@ -273,6 +280,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--brass);outline-
   <section class="board" id="oboard" aria-label="Classifica online" data-i18n-aria="oLbAria"></section>
 
   <p class="foot" data-i18n="foot">Versione 1.1. Le statistiche contro il computer restano su questo dispositivo; le sfide online contano nella classifica online se hai fatto l'accesso.</p>
+  <p class="foot" style="border:0;padding:0;margin-top:-18px"><a href="https://nmammo.github.io/sala-delle-prove/privacy.html" target="_blank" rel="noopener" style="color:var(--muted)" data-i18n="privacyLink">Informativa sulla privacy</a></p>
 </div>
 
 <script>
@@ -282,7 +290,7 @@ const T=$('#table');
 
 // ================= LINGUA =================
 // Testi in [italiano, inglese, francese, tedesco]. L'italiano resta la lingua predefinita.
-const TR={"eyebrowTop":["Logica · bluff · deduzione","Logic · bluff · deduction","Logique · bluff · déduction","Logik · Bluff · Deduktion"],
+const TR={"privacyLink":["Informativa sulla privacy","Privacy policy","Politique de confidentialité","Datenschutzerklärung"],"eyebrowTop":["Logica · bluff · deduzione","Logic · bluff · deduction","Logique · bluff · déduction","Logik · Bluff · Deduktion"],
 "h1":["Sala delle<br><em>Prove</em>","Hall of<br><em>Trials</em>","Salle des<br><em>Épreuves</em>","Halle der<br><em>Prüfungen</em>"],
 "lede":["Giochi brevi in cui vince chi legge meglio l'avversario. Da soli contro il computer, in due sullo stesso dispositivo oppure online contro uno sfidante.", "Short games won by whoever reads their opponent best. Play alone against the computer, with two players on the same device, or online against a challenger.", "Des jeux courts où gagne celui qui lit le mieux son adversaire. Seul contre l'ordinateur, à deux sur le même appareil ou en ligne contre un adversaire.", "Kurze Spiele, in denen gewinnt, wer den Gegner am besten durchschaut. Allein gegen den Computer, zu zweit am selben Gerät oder online gegen einen Herausforderer."],
 "summary":["Riepilogo","Summary","Résumé","Übersicht"],
@@ -2113,7 +2121,7 @@ ACC.init=(async()=>{
 async function accSignIn(){
   if(ACC.kind!=='firebase'||!ACC.fb) return;
   const {auth,au}=ACC.fb;
-  try{ await auth.signInWithPopup(au,new auth.GoogleAuthProvider()); }catch(e){ ACC.msg=e&&e.code==='auth/popup-closed-by-user'?'':'loginFail'; accRefresh(); }
+  try{ await auth.signInWithPopup(au,new auth.GoogleAuthProvider()); }catch(e){ if(e&&(e.code==='auth/popup-blocked'||e.code==='auth/operation-not-supported-in-this-environment')){ try{ await auth.signInWithRedirect(au,new auth.GoogleAuthProvider()); return; }catch(e2){} } ACC.msg=e&&e.code==='auth/popup-closed-by-user'?'':'loginFail'; accRefresh(); }
 }
 async function accSignOut(){ if(ACC.kind==='firebase'&&ACC.fb){ try{ await ACC.fb.auth.signOut(ACC.fb.au); }catch(e){} } }
 async function accGet(uid){
@@ -2269,5 +2277,9 @@ render();
 })();
 </script>
 
+<script>
+// App installabile (PWA): il service worker si registra solo sul sito pubblico, non su claude.ai.
+if('serviceWorker' in navigator && !window.claude && location.protocol==='https:'){ addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{})); }
+</script>
 </body>
 </html>
