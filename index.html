@@ -192,6 +192,15 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--brass);outline-
 .notes .n1{opacity:.4} .notes .n1 small{color:var(--p2)}
 .notes .n2{border-color:var(--p1)} .notes .n2 small{color:var(--p1)}
 .mycode{font-family:var(--f-mono);letter-spacing:.25em;font-size:1.05rem;color:var(--brass)}
+.inp{background:var(--bg);border:1px solid var(--line2);border-radius:10px;color:var(--fg);padding:8px 12px;font:inherit;width:220px;max-width:100%;min-width:0}
+.inp:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+.onbar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:8px 12px;border:1px solid var(--line2);border-radius:12px;background:var(--panel);font-size:.88rem}
+.onbar .btn{margin-left:auto;padding:6px 12px;font-size:.82rem}
+.onbar .onst{color:var(--flip);font-weight:600}
+.live{width:10px;height:10px;border-radius:50%;background:#6fd08c;box-shadow:0 0 0 3px rgba(111,208,140,.22);flex:none}
+.live.off{background:var(--p2);box-shadow:0 0 0 3px rgba(242,142,125,.22)}
+.pulse{width:14px;height:14px;border-radius:50%;background:var(--brass)}
+@media (prefers-reduced-motion:no-preference){.pulse{animation:pls 1.3s ease-in-out infinite}@keyframes pls{0%,100%{transform:scale(.7);opacity:.5}50%{transform:scale(1.25);opacity:1}}}
 @media (max-width:480px){.card{width:76px}.card .num{font-size:2.6rem}.hc{font-size:1.2rem}.pl .v{font-size:1.6rem}.table{padding:14px;border-radius:16px}.score{gap:6px}.mid strong{font-size:1.1rem}}
 </style>
 
@@ -200,13 +209,13 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--brass);outline-
     <div>
       <div class="eyebrow" data-i18n="eyebrowTop">Logica · bluff · deduzione</div>
       <h1 data-i18n="h1">Sala delle<br><em>Prove</em></h1>
-      <p class="lede" data-i18n="lede">Giochi brevi in cui vince chi legge meglio l'avversario. Da soli contro il computer oppure in due sullo stesso dispositivo.</p>
+      <p class="lede" data-i18n="lede">Giochi brevi in cui vince chi legge meglio l'avversario. Da soli contro il computer, in due sullo stesso dispositivo oppure online contro uno sfidante.</p>
     </div>
     <div class="side">
       <div class="seg lang" role="group" aria-label="Lingua" data-i18n-aria="langAria"><button data-lang="it" aria-pressed="true" title="Italiano">IT</button><button data-lang="en" aria-pressed="false" title="English">EN</button><button data-lang="fr" aria-pressed="false" title="Français">FR</button><button data-lang="de" aria-pressed="false" title="Deutsch">DE</button></div>
       <div class="tally" aria-label="Riepilogo" data-i18n-aria="summary">
         <div><b>4</b><span data-i18n="tGames">giochi</span></div>
-        <div><b>2</b><span data-i18n="tModes">modi di giocare</span></div>
+        <div><b>3</b><span data-i18n="tModes">modi di giocare</span></div>
       </div>
     </div>
   </header>
@@ -217,7 +226,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--brass);outline-
       <div class="meta"><span class="tag hot">Bluff</span><span class="tag" data-i18n="tagRounds">9 round</span></div>
       <h2 data-i18n="g_rib">Ribaltone</h2>
       <p data-i18n="d_rib">Nove carte a testa, nove premi. Vince la carta più alta, ma se esageri di 5 o più vince quella bassa.</p>
-      <div class="row"><button class="btn" id="go-cpu" data-i18n="btnCpu">Contro il computer</button><button class="btn ghost" id="go-2p" data-i18n="btn2p">In due</button><button class="btn ghost" id="go-rules" data-i18n="btnRules">Regole</button></div>
+      <div class="row"><button class="btn" id="go-cpu" data-i18n="btnCpu">Contro il computer</button><button class="btn ghost" id="go-2p" data-i18n="btn2p">In due</button><button class="btn ghost" id="go-rules" data-i18n="btnRules">Regole</button><button class="btn ghost" id="go-rib-on" data-i18n="btnOnline">Online</button></div>
     </article>
     <article class="game" data-game="filo">
       <div class="emb" aria-hidden="true"><svg viewBox="0 0 200 84"><g stroke="#2a463e" stroke-width="1">
@@ -228,7 +237,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--brass);outline-
       <div class="meta"><span class="tag hot" data-i18n="tagLogic">Logica</span><span class="tag" data-i18n="tagSizes">9×9 o 12×12</span></div>
       <h2 data-i18n="g_filo">Filo Teso</h2>
       <p data-i18n="d_filo">Posate dischi a turno: ogni coppia deve restare collegabile senza incroci. Quando pensi sia impossibile, sfida l'altro a dimostrarlo.</p>
-      <div class="row"><button class="btn" id="go-filo-cpu" data-i18n="btnCpu">Contro il computer</button><button class="btn ghost" id="go-filo-2p" data-i18n="btn2p">In due</button><button class="btn ghost" id="go-filo-rules" data-i18n="btnRules">Regole</button></div>
+      <div class="row"><button class="btn" id="go-filo-cpu" data-i18n="btnCpu">Contro il computer</button><button class="btn ghost" id="go-filo-2p" data-i18n="btn2p">In due</button><button class="btn ghost" id="go-filo-rules" data-i18n="btnRules">Regole</button><button class="btn ghost" id="go-filo-on" data-i18n="btnOnline">Online</button></div>
     </article>
     <article class="game" data-game="co">
       <div class="emb" aria-hidden="true"><svg viewBox="0 0 200 84"><g font-family="Big Shoulders Display, sans-serif" font-weight="900" font-size="28" text-anchor="middle">
@@ -241,14 +250,14 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--brass);outline-
       <div class="meta"><span class="tag hot" data-i18n="tagDed">Deduzione</span><span class="tag" data-i18n="tagDigits">5 cifre</span></div>
       <h2 data-i18n="g_co">Codice Ombra</h2>
       <p data-i18n="d_co">Nascondi un codice di 5 cifre diverse e scopri quello dell'avversario prima che lui scopra il tuo.</p>
-      <div class="row"><button class="btn" id="go-co-cpu" data-i18n="btnCpu">Contro il computer</button><button class="btn ghost" id="go-co-2p" data-i18n="btn2p">In due</button><button class="btn ghost" id="go-co-rules" data-i18n="btnRules">Regole</button></div>
+      <div class="row"><button class="btn" id="go-co-cpu" data-i18n="btnCpu">Contro il computer</button><button class="btn ghost" id="go-co-2p" data-i18n="btn2p">In due</button><button class="btn ghost" id="go-co-rules" data-i18n="btnRules">Regole</button><button class="btn ghost" id="go-co-on" data-i18n="btnOnline">Online</button></div>
     </article>
     <article class="game" data-game="mb">
       <div class="emb" aria-hidden="true"><svg viewBox="0 0 200 84"><g transform="translate(80 14)"><rect width="40" height="56" rx="5" fill="#1b332d" stroke="#3a5d53"/><path d="M6 6h28v44H6z" fill="none" stroke="#2a463e" stroke-dasharray="3 3"/><text x="20" y="38" text-anchor="middle" font-family="Big Shoulders Display, sans-serif" font-weight="900" font-size="28" fill="#e4b75e">?</text></g></svg></div>
       <div class="meta"><span class="tag hot">Bluff</span><span class="tag" data-i18n="tagCards">Carte e monete</span></div>
       <h2 data-i18n="g_mb">Mercato dei Bugiardi</h2>
       <p data-i18n="d_mb">Vendi carte coperte dichiarandone il valore. L'altro compra, lascia o ti accusa di mentire: vince chi fa per primo una serie di tre.</p>
-      <div class="row"><button class="btn" id="go-mb-cpu" data-i18n="btnCpu">Contro il computer</button><button class="btn ghost" id="go-mb-2p" data-i18n="btn2p">In due</button><button class="btn ghost" id="go-mb-rules" data-i18n="btnRules">Regole</button></div>
+      <div class="row"><button class="btn" id="go-mb-cpu" data-i18n="btnCpu">Contro il computer</button><button class="btn ghost" id="go-mb-2p" data-i18n="btn2p">In due</button><button class="btn ghost" id="go-mb-rules" data-i18n="btnRules">Regole</button><button class="btn ghost" id="go-mb-on" data-i18n="btnOnline">Online</button></div>
     </article>
   </section>
 
@@ -256,7 +265,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--brass);outline-
 
   <section class="board" id="board" aria-label="Classifica" data-i18n-aria="lbAria"></section>
 
-  <p class="foot" data-i18n="foot">Versione 0.9. Le partite locali restano su questo dispositivo; le sfide online sono salvate con la pagina.</p>
+  <p class="foot" data-i18n="foot">Versione 1.0. Le statistiche restano su questo dispositivo; le sfide online si giocano in tempo reale e non vengono salvate.</p>
 </div>
 
 <script>
@@ -268,7 +277,7 @@ const T=$('#table');
 // Testi in [italiano, inglese, francese, tedesco]. L'italiano resta la lingua predefinita.
 const TR={"eyebrowTop":["Logica · bluff · deduzione","Logic · bluff · deduction","Logique · bluff · déduction","Logik · Bluff · Deduktion"],
 "h1":["Sala delle<br><em>Prove</em>","Hall of<br><em>Trials</em>","Salle des<br><em>Épreuves</em>","Halle der<br><em>Prüfungen</em>"],
-"lede":["Giochi brevi in cui vince chi legge meglio l'avversario. Da soli contro il computer oppure in due sullo stesso dispositivo.","Short games won by whoever reads their opponent best. Play alone against the computer or with two players on the same device.","Des jeux courts où gagne celui qui lit le mieux son adversaire. Seul contre l'ordinateur ou à deux sur le même appareil.","Kurze Spiele, in denen gewinnt, wer den Gegner am besten durchschaut. Allein gegen den Computer oder zu zweit am selben Gerät."],
+"lede":["Giochi brevi in cui vince chi legge meglio l'avversario. Da soli contro il computer, in due sullo stesso dispositivo oppure online contro uno sfidante.", "Short games won by whoever reads their opponent best. Play alone against the computer, with two players on the same device, or online against a challenger.", "Des jeux courts où gagne celui qui lit le mieux son adversaire. Seul contre l'ordinateur, à deux sur le même appareil ou en ligne contre un adversaire.", "Kurze Spiele, in denen gewinnt, wer den Gegner am besten durchschaut. Allein gegen den Computer, zu zweit am selben Gerät oder online gegen einen Herausforderer."],
 "summary":["Riepilogo","Summary","Résumé","Übersicht"],
 "tGames":["giochi","games","jeux","Spiele"],
 "tModes":["modi di giocare","ways to play","façons de jouer","Spielweisen"],
@@ -293,7 +302,51 @@ const TR={"eyebrowTop":["Logica · bluff · deduzione","Logic · bluff · deduct
 "btnRules":["Regole","Rules","Règles","Regeln"],
 "co_emb":["2 al posto · somma 9","2 in place · sum 9","2 bien placés · somme 9","2 richtig · Summe 9"],
 "lbAria":["Classifica","Leaderboard","Classement","Rangliste"],
-"foot":["Versione 0.9. Le partite locali restano su questo dispositivo; le sfide online sono salvate con la pagina.","Version 0.9. Local games stay on this device; online challenges are saved with the page.","Version 0.9. Les parties locales restent sur cet appareil ; les défis en ligne sont enregistrés avec la page.","Version 0.9. Lokale Partien bleiben auf diesem Gerät; Online-Herausforderungen werden mit der Seite gespeichert."],
+"foot":["Versione 1.0. Le statistiche restano su questo dispositivo; le sfide online si giocano in tempo reale e non vengono salvate.", "Version 1.0. Stats stay on this device; online matches are played live and are not saved.", "Version 1.0. Les statistiques restent sur cet appareil ; les défis en ligne se jouent en direct et ne sont pas enregistrés.", "Version 1.0. Die Statistik bleibt auf diesem Gerät; Online-Partien laufen live und werden nicht gespeichert."],
+"btnOnline":["Online", "Online", "En ligne", "Online"],
+"onDesc":["Gioca contro una persona su un altro dispositivo. Premi Cerca: appena un altro giocatore cerca una sfida allo stesso gioco, la partita parte da sola, con le stesse regole e gli stessi tempi.", "Play against a person on another device. Press Find: as soon as another player is looking for a match in the same game, it starts on its own, with the same rules and timers.", "Joue contre une personne sur un autre appareil. Appuie sur Chercher : dès qu'un autre joueur cherche une partie au même jeu, elle démarre toute seule, avec les mêmes règles et les mêmes temps.", "Spiele gegen eine Person auf einem anderen Gerät. Drück auf Suchen: Sobald jemand anderes eine Partie im selben Spiel sucht, startet sie von selbst, mit denselben Regeln und Zeiten."],
+"nickL":["Il tuo nome di gioco", "Your player name", "Ton nom de joueur", "Dein Spielername"],
+"nickPh":["es. Nico", "e.g. Nico", "ex. Nico", "z. B. Nico"],
+"nickNeed":["Scrivi un nome per iniziare", "Type a name to start", "Écris un nom pour commencer", "Gib einen Namen ein, um zu starten"],
+"findOpp":["Cerca uno sfidante", "Find a challenger", "Chercher un adversaire", "Gegner suchen"],
+"onT_rib":["30 s per scegliere ogni carta.", "30 s to choose each card.", "30 s pour choisir chaque carte.", "30 s pro Karte."],
+"onT_filo":["Tabellone 9×9, 45 s a turno, {m} min per la sfida.", "9×9 board, 45 s per turn, {m} min for the challenge.", "Plateau 9×9, 45 s par tour, {m} min pour le défi.", "9×9-Brett, 45 s pro Zug, {m} Min. für das Duell."],
+"onT_co":["90 s per ogni tentativo.", "90 s per guess.", "90 s par tentative.", "90 s pro Versuch."],
+"onT_mb":["45 s per ogni mossa.", "45 s per move.", "45 s par coup.", "45 s pro Zug."],
+"onWhere":["Ti abbini con chi cerca una sfida nello stesso momento e dallo stesso sito: chi gioca su claude.ai incontra chi gioca su claude.ai, chi gioca sul sito pubblico incontra chi gioca lì. L'avversario vede solo il tuo nome di gioco. Su claude.ai l'avversario deve poter aprire la pagina: invitalo dal menu Condividi. Le partite online non contano per la classifica.", "You are matched with whoever is looking for a match at the same time on the same site: players on claude.ai meet players on claude.ai, players on the public site meet players there. Your opponent only sees your player name. On claude.ai your opponent must be able to open the page: invite them from the Share menu. Online matches don't count for the leaderboard.", "Tu es associé à quelqu'un qui cherche une partie au même moment sur le même site : sur claude.ai on rencontre des joueurs de claude.ai, sur le site public des joueurs du site public. L'adversaire ne voit que ton nom de joueur. Sur claude.ai, l'adversaire doit pouvoir ouvrir la page : invite-le depuis le menu Partager. Les parties en ligne ne comptent pas pour le classement.", "Du triffst, wer zur selben Zeit auf derselben Seite eine Partie sucht: Auf claude.ai triffst du Spieler von claude.ai, auf der öffentlichen Seite Spieler von dort. Der Gegner sieht nur deinen Spielernamen. Auf claude.ai muss der Gegner die Seite öffnen können: Lade ihn über das Menü Teilen ein. Online-Partien zählen nicht für die Rangliste."],
+"searching":["Cerco uno sfidante…", "Looking for a challenger…", "Recherche d'un adversaire…", "Suche einen Gegner…"],
+"searchingDesc":["Giochi come <b>{n}</b>. Lascia aperta questa pagina: la partita a {g} parte appena arriva qualcuno.", "You're playing as <b>{n}</b>. Keep this page open: the {g} match starts as soon as someone arrives.", "Tu joues en tant que <b>{n}</b>. Garde cette page ouverte : la partie de {g} démarre dès que quelqu'un arrive.", "Du spielst als <b>{n}</b>. Lass diese Seite offen: Die Partie {g} startet, sobald jemand kommt."],
+"waitingN":["Giocatori in attesa per questo gioco: {n}. Vi sto abbinando…", "Players waiting for this game: {n}. Matching you up…", "Joueurs en attente pour ce jeu : {n}. Mise en relation…", "Wartende Spieler für dieses Spiel: {n}. Ich bringe euch zusammen…"],
+"waitingNone":["Per ora nessun altro cerca questo gioco.", "Nobody else is looking for this game right now.", "Personne d'autre ne cherche ce jeu pour l'instant.", "Gerade sucht niemand sonst dieses Spiel."],
+"waitingElse":["C'è chi aspetta a:", "Someone is waiting at:", "Quelqu'un attend à :", "Jemand wartet bei:"],
+"cancel":["Annulla", "Cancel", "Annuler", "Abbrechen"],
+"retry":["Riprova", "Try again", "Réessayer", "Erneut versuchen"],
+"onFail":["Collegamento non riuscito", "Couldn't connect", "Connexion impossible", "Verbindung fehlgeschlagen"],
+"onFailDesc":["Non riesco a raggiungere il servizio delle sfide. Controlla la connessione a internet e riprova.", "I can't reach the match service. Check your internet connection and try again.", "Impossible de joindre le service des défis. Vérifie ta connexion internet et réessaie.", "Der Spieldienst ist nicht erreichbar. Prüfe deine Internetverbindung und versuche es erneut."],
+"noShow":["Lo sfidante trovato non si è collegato: cerco ancora.", "The challenger found didn't connect: still looking.", "L'adversaire trouvé ne s'est pas connecté : je continue de chercher.", "Der gefundene Gegner hat sich nicht verbunden: Ich suche weiter."],
+"foundOpp":["Sfidante trovato: {n}", "Challenger found: {n}", "Adversaire trouvé : {n}", "Gegner gefunden: {n}"],
+"starting":["La partita sta per iniziare…", "The match is about to start…", "La partie va commencer…", "Die Partie beginnt gleich…"],
+"onVs":["Online contro <b>{n}</b>", "Online against <b>{n}</b>", "En ligne contre <b>{n}</b>", "Online gegen <b>{n}</b>"],
+"onResign":["Abbandona", "Resign", "Abandonner", "Aufgeben"],
+"newOpp":["Cerca un altro sfidante", "Find another challenger", "Chercher un autre adversaire", "Anderen Gegner suchen"],
+"oppQuit":["{n} ha abbandonato: vinci tu.", "{n} resigned: you win.", "{n} a abandonné : tu gagnes.", "{n} hat aufgegeben: Du gewinnst."],
+"youQuit":["Hai abbandonato la partita.", "You resigned.", "Tu as abandonné la partie.", "Du hast aufgegeben."],
+"oppGone":["{n} si è disconnesso: vinci a tavolino.", "{n} disconnected: you win by default.", "{n} s'est déconnecté : tu gagnes par forfait.", "{n} ist weg: Du gewinnst kampflos."],
+"oppLag":["Collegamento con {n} instabile…", "Connection with {n} is unstable…", "Connexion avec {n} instable…", "Verbindung zu {n} wackelt…"],
+"rmAsk":["{n} vuole la rivincita.", "{n} wants a rematch.", "{n} veut une revanche.", "{n} will eine Revanche."],
+"rmWait":["In attesa di {n}…", "Waiting for {n}…", "En attente de {n}…", "Warte auf {n}…"],
+"rmAccept":["Accetta la rivincita", "Accept the rematch", "Accepter la revanche", "Revanche annehmen"],
+"waitFor":["In attesa di {n}…", "Waiting for {n}…", "En attente de {n}…", "Warte auf {n}…"],
+"oppChose":["{n} ha già scelto", "{n} has already chosen", "{n} a déjà choisi", "{n} hat schon gewählt"],
+"ribPlayed":["Hai giocato il {c}.", "You played the {c}.", "Tu as joué le {c}.", "Du hast die {c} gespielt."],
+"guessTurnOn":["Tocca a te: prova a indovinare il codice di {o}.", "Your turn: try to guess {o}'s code.", "À toi de jouer : essaie de deviner le code de {o}.", "Du bist dran: Versuche, den Code von {o} zu erraten."],
+"oppTurnCo":["Tocca a <b>{n}</b>: sta cercando di indovinare il tuo codice…", "<b>{n}</b>'s turn: trying to guess your code…", "À <b>{n}</b> de jouer : essaie de deviner ton code…", "<b>{n}</b> ist dran und versucht, deinen Code zu erraten…"],
+"sellPromptOn":["Scegli la carta da offrire e il valore da dichiarare a {b}.", "Choose the card to offer and the value to declare to {b}.", "Choisis la carte à offrir et la valeur à annoncer à {b}.", "Wähle die Karte, die du anbietest, und den Wert, den du {b} nennst."],
+"saysIsOn":["<b>{s}</b> dice: \"È un <b>{d}</b>\". Cosa fai?", "<b>{s}</b> says: \"It's a <b>{d}</b>.\" What do you do?", "<b>{s}</b> dit : « C'est un <b>{d}</b>. » Que fais-tu ?", "<b>{s}</b> sagt: „Es ist eine <b>{d}</b>.“ Was machst du?"],
+"oppSells":["<b>{n}</b> sta scegliendo cosa venderti…", "<b>{n}</b> is choosing what to sell you…", "<b>{n}</b> choisit quoi te vendre…", "<b>{n}</b> wählt, was er dir verkauft…"],
+"oppDecides":["<b>{n}</b> sta valutando la tua offerta…", "<b>{n}</b> is weighing your offer…", "<b>{n}</b> évalue ton offre…", "<b>{n}</b> prüft dein Angebot…"],
+"oppThinking":["<b>{n}</b> sta pensando…", "<b>{n}</b> is thinking…", "<b>{n}</b> réfléchit…", "<b>{n}</b> denkt nach…"],
+"oppDrawing":["<b>{n}</b> sta disegnando i fili: li vedi comparire qui.", "<b>{n}</b> is drawing the threads: you'll see them appear here.", "<b>{n}</b> trace les fils : tu les vois apparaître ici.", "<b>{n}</b> zeichnet die Fäden: Du siehst sie hier erscheinen."],
 "you":["Tu","You","Toi","Du"],
 "cpu":["Computer","Computer","l'ordinateur","Computer"],
 "p1":["Giocatore 1","Player 1","Joueur 1","Spieler 1"],
@@ -576,7 +629,7 @@ try{const l=localStorage.getItem('sdp-lang'); if(LANGS.includes(l)) LANG=l;}catc
 function t(k,p){const e=TR[k];let x=e?(e[LANGS.indexOf(LANG)]??e[0]):k;const cap=x[0]==='{';if(p)x=x.replace(/\{(\w+)\}/g,(m,v)=>p[v]!==undefined?p[v]:m);if(cap&&x)x=x[0].toUpperCase()+x.slice(1);return x;}
 const ty=(k,p,you)=>t(you&&TR[k+'_you']?k+'_you':k,p);
 const V=x=>typeof x==='function'?x():(x||'');
-const pn=mode=>mode==='cpu'?[t('you'),t('cpu')]:[t('p1'),t('p2')];
+const pn=mode=>mode==='on'&&MT?(MT.me===0?[MT.nick,MT.opp.nick]:[MT.opp.nick,MT.nick]):mode==='cpu'?[t('you'),t('cpu')]:[t('p1'),t('p2')];
 const gname=k=>t('g_'+k);
 const lvl=l=>t('lv_'+l);
 let ACTIVE='rib';
@@ -680,7 +733,7 @@ function newGame(mode){
   oClose(); F=null; C=null; M=null;
   G={mode, names: pn(mode),
      hands:[ALL.slice(),ALL.slice()], prizes:shuffle(ALL), round:0, pot:0, score:[0,0], wins:[0,0],
-     choice:[null,null], phase:'pick0', hist:[], sel:null};
+     choice:[null,null], phase:mode==='on'?'pick':'pick0', hist:[], sel:null, lateOn:[false,false], ready:[false,false]};
   render();
   T.scrollIntoView({behavior:'smooth',block:'start'});
 }
@@ -728,6 +781,7 @@ function levelSeg(){
 function render(){
   if(!G){intro();return;}
   if(G.phase==='end') return renderEnd();
+  if(G.mode==='on') return renderRibOn();
   const prize=G.prizes[G.round];
   const who = G.phase==='pick1'?1:0;
   if(G.phase==='cover'){
@@ -797,7 +851,7 @@ function renderEnd(){
   const [s0,s1]=G.score; let w=-1;
   if(s0!==s1) w=s0>s1?0:1; else if(G.wins[0]!==G.wins[1]) w=G.wins[0]>G.wins[1]?0:1;
   if(G.mode==='cpu'&&!G.rec){G.rec=true;recordResult('rib',level,w);}
-  const msg = w<0?t('perfectTie'):(G.mode==='cpu'?(w===0?t('youWon'):t('cpuWon')):t('wins',{n:G.names[w]}));
+  const msg = w<0?t('perfectTie'):wmsg(G.mode,w,G.names);
   T.innerHTML=header()+`<div class="cover"><div class="eyebrow">${t('gameOver')}</div><h2>${msg}</h2>
    <p class="lede">${t('scoreLine',{a:s0,b:s1})}${s0===s1&&w>=0?t('tiebreak',{a:G.wins[0],b:G.wins[1]}):''}.</p>
    <div class="row" style="justify-content:center"><button class="btn" id="again">${t('rematch')}</button><button class="btn ghost" id="menu">${t('rulesModes')}</button></div></div>${histTable()}`;
@@ -874,6 +928,7 @@ const remain=s=>2-cnt(F.discs,s);
 function reqDiscs(){const base=F.turn===0?1:2;let tot=0;for(let s=0;s<SYM.length;s++)tot+=remain(s);return Math.min(base,tot+F.placed.length,empties().length+F.placed.length);}
 const isCpu=who=>F.mode==='cpu'&&who===1;
 const actor=()=>F.phase==='proof'?F.prover:F.cur;
+const fAway=who=>away(F.mode,who);
 
 function fIntro(){
   T.innerHTML=`
@@ -926,38 +981,39 @@ const ftimeSeg=()=>`<div class="row">${F&&F.mode==='cpu'?lvSeg(flevel,'flv'):''}
 
 function renderF(){
   if(!F){fIntro();return;}
-  const who=actor(), cpu=isCpu(who);
+  const who=actor(), cpu=isCpu(who), aw=fAway(who), onl=F.mode==='on', waitTxt=k=>cpu?t(k):t(onl&&F.phase==='proof'?'oppDrawing':'oppThinking',{n:F.names[who]});
   if(F.phase==='place'&&reqDiscs()===0){F.phase='declare';}
-  if(!F.deadline&&ftimed&&!cpu&&F.phase!=='end') F.deadline=Date.now()+(F.phase==='proof'?proofSecs():F.phase==='declare'?30:45)*1000;
+  if(!F.deadline&&(ftimed||onl)&&!aw&&F.phase!=='end') F.deadline=Date.now()+(F.phase==='proof'?proofSecs():F.phase==='declare'?30:45)*1000;
   let body='';
   if(F.phase==='place'){
     const req=reqDiscs(), canDeclare=F.placed.length===0&&fPairs(F.discs).length>0&&F.turn>0;
-    body=`<p class="ctr">${cpu?t('cpuThinking'):ty('placePrompt',{n:F.names[who],d:req===1?t('disc1'):t('nDiscs',{n:req}),a:F.placed.length,r:req},F.mode==='cpu')}</p>
-    ${cpu?'':`<div class="pal">${SYM.map((s,i)=>`<button data-sym="${i}" aria-pressed="${F.sel===i}" ${remain(i)>0?'':'disabled'} style="--dc:${s[1]}"><span class="dot"></span>${s[0]} ×${remain(i)}</button>`).join('')}</div>`}
+    body=`<p class="ctr">${aw?waitTxt('cpuThinking'):ty('placePrompt',{n:F.names[who],d:req===1?t('disc1'):t('nDiscs',{n:req}),a:F.placed.length,r:req},F.mode!=='2p')}</p>
+    ${aw?'':`<div class="pal">${SYM.map((s,i)=>`<button data-sym="${i}" aria-pressed="${F.sel===i}" ${remain(i)>0?'':'disabled'} style="--dc:${s[1]}"><span class="dot"></span>${s[0]} ×${remain(i)}</button>`).join('')}</div>`}
     <div class="fboard placing" id="fb">${boardHTML()}</div>
-    ${cpu?'':`<div class="row" style="justify-content:center"><button class="btn" id="fok" ${F.placed.length===req?'':'disabled'}>${t('confirmMove')}</button><button class="btn ghost" id="fimp" ${canDeclare?'':'disabled'}>${t('declareImp')}</button>${timerHTML()}</div>`}`;
+    ${aw?'':`<div class="row" style="justify-content:center"><button class="btn" id="fok" ${F.placed.length===req&&F.sentT!==F.turn?'':'disabled'}>${t('confirmMove')}</button><button class="btn ghost" id="fimp" ${canDeclare?'':'disabled'}>${t('declareImp')}</button>${timerHTML()}</div>`}`;
   } else if(F.phase==='declare'){
-    body=`<p class="ctr">${t('noMoreDiscs')} ${cpu?t('cpuDeciding'):ty('nChoose',{n:F.names[who]},F.mode==='cpu')}</p>
+    body=`<p class="ctr">${t('noMoreDiscs')} ${aw?waitTxt('cpuDeciding'):ty('nChoose',{n:F.names[who]},F.mode!=='2p')}</p>
     <div class="fboard" id="fb">${boardHTML()}</div>
-    ${cpu?'':`<div class="row" style="justify-content:center"><button class="btn" id="fimp">${t('impossible')}</button><button class="btn ghost" id="fpos">${t('possibleProve')}</button>${timerHTML()}</div>`}`;
+    ${aw?'':`<div class="row" style="justify-content:center"><button class="btn" id="fimp">${t('impossible')}</button><button class="btn ghost" id="fpos">${t('possibleProve')}</button>${timerHTML()}</div>`}`;
   } else if(F.phase==='proof'){
-    body=`<p class="ctr">${ty('saysImp',{n:F.names[F.doubter]},F.mode==='cpu'&&F.doubter===0)} ${cpu?t('cpuSearching'):ty('drawAll',{n:F.names[F.prover]},F.mode==='cpu')}</p>
+    body=`<p class="ctr">${ty('saysImp',{n:F.names[F.doubter]},youP(F.mode,F.doubter))} ${aw?waitTxt('cpuSearching'):ty('drawAll',{n:F.names[F.prover]},F.mode!=='2p')}</p>
     <div class="fboard" id="fb">${boardHTML()}</div>
     <div class="fstat" id="fstat">${statHTML()}</div>
     <p class="msg" id="fmsg"></p>
-    ${cpu?'':`<div class="row" style="justify-content:center"><button class="btn" id="fcheck">${t('confirmLinks')}</button><button class="btn ghost" id="fclear">${t('clearAll')}</button><button class="btn ghost" id="fgive">${t('giveUp')}</button>${timerHTML()}</div>`}`;
+    ${aw?'':`<div class="row" style="justify-content:center"><button class="btn" id="fcheck">${t('confirmLinks')}</button><button class="btn ghost" id="fclear">${t('clearAll')}</button><button class="btn ghost" id="fgive">${t('giveUp')}</button>${timerHTML()}</div>`}`;
   } else {
-    body=`<div class="cover" style="padding:10px"><div class="eyebrow">${t('gameOver')}</div><h2>${F.winner===0&&F.mode==='cpu'?t('youWon'):F.mode==='cpu'?t('cpuWon'):t('wins',{n:F.names[F.winner]})}</h2><p class="lede">${V(F.why)}</p>${V(F.after)?`<p class="label">${V(F.after)}</p>`:''}</div>
+    body=`<div class="cover" style="padding:10px"><div class="eyebrow">${t('gameOver')}</div><h2>${wmsg(F.mode,F.winner,F.names)}</h2><p class="lede">${V(F.why)}</p>${V(F.after)?`<p class="label">${V(F.after)}</p>`:''}</div>
     <div class="fboard" id="fb">${boardHTML()}</div>
     <div class="row" style="justify-content:center"><button class="btn" id="fagain">${t('rematch')}</button><button class="btn ghost" id="fmenu">${t('rulesModes')}</button></div>`;
   }
-  T.innerHTML=fHeader()+body+(F.phase==='end'?'':ftimeSeg());
+  T.innerHTML=fHeader()+body+(F.phase==='end'||onl?'':ftimeSeg());
   const fb=$('#fb'); if(fb){fb.style.gridTemplateColumns=fb.style.gridTemplateRows=`repeat(${FN},1fr)`;fb.classList.add('s'+FN);}
   bindF();
   if(cpu&&F.phase!=='end'&&!F.thinking){F.thinking=true;setTimeout(cpuAct,600);}
 }
 
-function drawBoard(){const b=$('#fb');if(b)b.innerHTML=boardHTML();const s=$('#fstat');if(s)s.innerHTML=statHTML();const m=$('#fmsg');if(m)m.textContent='';}
+function drawBoard(){const b=$('#fb');if(b)b.innerHTML=boardHTML();const s=$('#fstat');if(s)s.innerHTML=statHTML();const m=$('#fmsg');if(m)m.textContent='';
+  if(F&&F.mode==='on'&&MT&&MT.room&&F.phase==='proof'&&F.prover===MT.me) MT.room.presence({dr:encPaths(F.paths)});}
 function cellAt(ev,el){const r=el.getBoundingClientRect();const c=Math.floor((ev.clientX-r.left)/r.width*FN),w=Math.floor((ev.clientY-r.top)/r.height*FN);return (c<0||w<0||c>=FN||w>=FN)?-1:w*FN+c;}
 function pathOf(cell){for(const s in F.paths){const i=F.paths[s].indexOf(cell);if(i>=0)return [+s,i];}return null;}
 function startDraw(cell){
@@ -982,7 +1038,7 @@ function bindF(){
   T.querySelectorAll('[data-ft]').forEach(x=>x.onclick=()=>{ftimed=x.dataset.ft==='1';try{localStorage.setItem('filo-time',ftimed?'1':'0')}catch(e){}F.deadline=null;renderF();});
   T.querySelectorAll('[data-flv]').forEach(x=>x.onclick=()=>{flevel=x.dataset.flv;try{localStorage.setItem('filo-level',flevel)}catch(e){}renderF();});
   T.querySelectorAll('[data-sym]').forEach(x=>x.onclick=()=>{F.sel=+x.dataset.sym;renderF();});
-  if(F.phase==='place'&&!isCpu(who)){
+  if(F.phase==='place'&&!fAway(who)){
     b.onpointerdown=ev=>{
       const c=cellAt(ev,b); if(c<0) return;
       if(F.placed.includes(c)){F.discs.delete(c);F.placed=F.placed.filter(x=>x!==c);}
@@ -993,21 +1049,21 @@ function bindF(){
       } else return;
       renderF();
     };
-    $('#fok').onclick=fConfirm;
-    $('#fimp').onclick=()=>fDeclare(who);
+    $('#fok').onclick=()=>{ if(F.mode!=='on') return fConfirm(); F.sentT=F.turn; F.deadline=null; act('fp',F.turn,F.placed.map(c=>[c,F.discs.get(c)])); renderF(); };
+    $('#fimp').onclick=()=>F.mode==='on'?act('fd',F.turn):fDeclare(who);
   }
-  if(F.phase==='declare'&&!isCpu(who)){
-    $('#fimp').onclick=()=>fDeclare(who);
-    $('#fpos').onclick=()=>{F.prover=who;F.doubter=1-who;F.phase='proof';F.paths={};F.deadline=null;renderF();};
+  if(F.phase==='declare'&&!fAway(who)){
+    $('#fimp').onclick=()=>F.mode==='on'?act('fd',F.turn):fDeclare(who);
+    $('#fpos').onclick=()=>{ if(F.mode==='on') return act('fv',F.turn); F.prover=who;F.doubter=1-who;F.phase='proof';F.paths={};F.deadline=null;renderF();};
   }
-  if(F.phase==='proof'&&!isCpu(who)){
+  if(F.phase==='proof'&&!fAway(who)){
     let down=false;
     b.onpointerdown=ev=>{const c=cellAt(ev,b);if(c<0)return;down=true;try{b.setPointerCapture(ev.pointerId)}catch(e){} if(startDraw(c))drawBoard();};
     b.onpointermove=ev=>{if(!down)return;const c=cellAt(ev,b);if(extend(c))drawBoard();};
     b.onpointerup=b.onpointercancel=()=>{down=false;};
-    $('#fcheck').onclick=()=>{const err=fVerify(); if(err){$('#fmsg').textContent=err;} else fEnd(F.prover,()=>ty('linkedAll',{n:F.names[F.prover]},F.mode==='cpu'&&F.prover===0));};
+    $('#fcheck').onclick=()=>{const err=fVerify(); if(err){$('#fmsg').textContent=err;} else if(F.mode==='on') act('fq',encPaths(F.paths)); else fEnd(F.prover,()=>ty('linkedAll',{n:F.names[F.prover]},F.mode==='cpu'&&F.prover===0));};
     $('#fclear').onclick=()=>{F.paths={};F.drawSym=null;drawBoard();$('#fmsg').textContent='';};
-    $('#fgive').onclick=()=>fEnd(F.doubter,()=>ty('gaveUp',{n:F.names[F.prover]},F.mode==='cpu'&&F.prover===0));
+    $('#fgive').onclick=()=>F.mode==='on'?act('fg'):fEnd(F.doubter,()=>ty('gaveUp',{n:F.names[F.prover]},F.mode==='cpu'&&F.prover===0));
   }
   if(F.phase==='end'){ $('#fagain').onclick=()=>fNew(F.mode); $('#fmenu').onclick=()=>{F=null;renderF();}; }
 }
@@ -1047,11 +1103,11 @@ function fEnd(winner,why){
   }
   renderF();
 }
-function fAutoPlace(){
+function fAutoPlace(){ fAutoFill(); fConfirm(); }
+function fAutoFill(){
   const req=reqDiscs();
   const free=shuffle(empties());
   while(F.placed.length<req&&free.length){const opts=SYM.map((_,i)=>i).filter(i=>remain(i)>0);if(!opts.length)break;const c=free.pop();F.discs.set(c,pick(opts));F.placed.push(c);}
-  fConfirm();
 }
 function randMove(req){
   const free=shuffle(empties()), d=new Map(F.discs), mv=[];
@@ -1099,6 +1155,11 @@ setInterval(()=>{
   const el=document.getElementById('ftimer'); if(el){el.textContent=left+' s';el.classList.toggle('low',left<=10);}
   if(left<=0){
     F.deadline=null;
+    if(F.mode==='on'){ if(!MT||actor()!==MT.me) return;
+      if(F.phase==='place'){ if(F.sentT===F.turn) return; fAutoFill(); F.sentT=F.turn; act('fp',F.turn,F.placed.map(c=>[c,F.discs.get(c)])); renderF(); }
+      else if(F.phase==='declare') act('fd',F.turn);
+      else if(F.phase==='proof') act('ft');
+      return; }
     if(F.phase==='place') fAutoPlace();
     else if(F.phase==='declare') fDeclare(F.cur);
     else if(F.phase==='proof') fEnd(F.doubter,()=>ty('timeUpLinks',{n:F.names[F.prover]},F.mode==='cpu'&&F.prover===0));
@@ -1117,7 +1178,7 @@ const fbKey=f=>f.ex+'|'+f.sum;
 function cNew(mode){
   oClose(); G=null; F=null; M=null;
   C={mode,names:pn(mode),codes:[null,null],hist:[[],[]],cur:0,
-     phase:'setup0',input:[],notes:[Array(10).fill(0),Array(10).fill(0)],deadline:null,solved:[false,false],thinking:false};
+     phase:mode==='on'?'setup':'setup0',input:[],notes:[Array(10).fill(0),Array(10).fill(0)],deadline:null,solved:[false,false],thinking:false};
   if(mode==='cpu') C.codes[1]=pick(CODES).slice();
   renderC(); T.scrollIntoView({behavior:'smooth',block:'start'});
 }
@@ -1159,6 +1220,7 @@ const cIsCpu=p=>C.mode==='cpu'&&p===1;
 
 function renderC(){
   if(!C){cIntro();return;}
+  if(C.mode==='on'&&C.phase!=='end') return renderCOn();
   let body='';
   const ph=C.phase;
   if(ph==='setup0'||ph==='setup1'){
@@ -1191,10 +1253,10 @@ function renderC(){
       <span class="label">${t('time')}</span><div class="seg" role="group" aria-label="${t('time')}"><button data-ct="1" aria-pressed="${ctimed}">${CSECS} s</button><button data-ct="0" aria-pressed="${!ctimed}">${t('off')}</button></div></div>`;
   } else {
     const w=C.winner;
-    const msg=w<0?t('tie'):C.mode==='cpu'?(w===0?t('youWon'):t('cpuWon')):t('wins',{n:C.names[w]});
+    const msg=wmsg(C.mode,w,C.names);
     body=`<div class="cover" style="padding:10px"><div class="eyebrow">${t('gameOver')}</div><h2>${msg}</h2><p class="lede">${V(C.why)}</p>
-      <p class="label">${ty('codeOf',{n:C.names[0]},C.mode==='cpu')} <span class="mycode">${C.codes[0].join('')}</span> · ${t('codeOf',{n:C.names[1]})} <span class="mycode">${C.codes[1].join('')}</span></p></div>
-    <div class="cols"><div><span class="label">${ty('guessesOf',{n:C.names[0]},C.mode==='cpu')}</span>${glist(C.hist[0])}</div><div><span class="label">${t('guessesOf',{n:C.names[1]})}</span>${glist(C.hist[1])}</div></div>
+      <p class="label">${ty('codeOf',{n:C.names[0]},youP(C.mode,0))} <span class="mycode">${C.codes[0].join('')}</span> · ${t('codeOf',{n:C.names[1]})} <span class="mycode">${C.codes[1].join('')}</span></p></div>
+    <div class="cols"><div><span class="label">${ty('guessesOf',{n:C.names[0]},youP(C.mode,0))}</span>${glist(C.hist[0])}</div><div><span class="label">${t('guessesOf',{n:C.names[1]})}</span>${glist(C.hist[1])}</div></div>
     <div class="row" style="justify-content:center"><button class="btn" id="cagain">${t('rematch')}</button><button class="btn ghost" id="cmenu">${t('rulesModes')}</button></div>`;
   }
   if(ph==='play'&&!cIsCpu(C.cur)&&ctimed&&!C.deadline) C.deadline=Date.now()+CSECS*1000;
@@ -1268,207 +1330,443 @@ setInterval(()=>{
   if(!C||!C.deadline||C.phase!=='play') return;
   const left=Math.max(0,Math.ceil((C.deadline-Date.now())/1000));
   const el=document.getElementById('ctimer'); if(el){el.textContent=left+' s';el.classList.toggle('low',left<=10);}
-  if(left<=0){ const g=C.input.length===CL?C.input.slice():null; cGuess(C.cur,g); }
+  if(left<=0){ const g=C.input.length===CL?C.input.slice():null;
+    if(C.mode==='on'){ C.deadline=null; if(MT&&C.cur===MT.me){const n=C.hist[MT.me].length; if(C.sentN!==n){C.sentN=n; act('cg',g,n); renderC();}} return; }
+    cGuess(C.cur,g); }
 },250);
 
-// ================= SFIDA ONLINE (Codice Ombra) =================
-const ART_URL='https://claude.ai/artifact/GJdue5FGGF8pBtLcQVh7Fj';
+// ================= SFIDA ONLINE (tempo reale, con ricerca dello sfidante) =================
+// Come funziona: chi preme "Cerca uno sfidante" entra in una sala d'attesa comune e mostra a tutti
+// gioco e nome. Due giocatori in attesa per lo stesso gioco si scelgono a vicenda, passano in una stanza
+// tutta loro e la partita parte da sola. Chi ha creato la stanza (l'host) mette in fila le mosse di
+// entrambi; i due dispositivi applicano la stessa fila con lo stesso seme casuale, così vedono la stessa partita.
+// Collegamento: su claude.ai la capability "room" della pagina; altrove (GitHub Pages) un broker MQTT
+// pubblico e gratuito via WebSocket; con ?net=bc un BroadcastChannel tra schede, per le prove.
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const ON={db:null,user:null,uid:null,ready:false,readOnly:false};
-let O=null;
-function oClose(){ if(O&&O.unsub) O.unsub(); if(O&&O.timer) clearTimeout(O.timer); O=null; try{ if(location.hash.startsWith('#co-')) history.replaceState(null,'',location.pathname+location.search); }catch(e){} }
-async function sha(s){
-  try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');}
-  catch(e){let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))|0;return 'x'+h;}
-}
-const rid=n=>{const a='abcdefghijkmnpqrstuvwxyz23456789';let r='';for(let i=0;i<n;i++)r+=a[Math.floor(Math.random()*a.length)];return r;};
-async function names(ids){
-  const out={}; ids=ids.filter(Boolean);
-  let ps={}; try{ if(ON.user&&ids.length) ps=await ON.user.profiles(ids); }catch(e){}
-  for(const id of ids) out[id]= id===ON.uid?t('you'):((ps[id]&&ps[id].name)||t('opponent'));
-  return out;
-}
+const ON={db:null,user:null,uid:null,ready:false};
 ON.init=(async()=>{
   try{ if(window.claude&&window.claude.use){ const [db,user]=await Promise.all([window.claude.use('db'),window.claude.use('user')]); ON.db=db; ON.user=user; ON.uid=user?await user.id():null; } }catch(e){}
   ON.ready=true;
-  if(location.hash.startsWith('#co-')&&ON.db&&ON.uid) oOpen(location.hash.slice(4));
 })();
+const rid=n=>{const a='abcdefghijkmnpqrstuvwxyz23456789';let r='';for(let i=0;i<n;i++)r+=a[Math.floor(Math.random()*a.length)];return r;};
+const hashStr=s=>{let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619);}return (h>>>0).toString(36);};
+const cleanNick=s=>String(s||'').replace(/[^\p{L}\p{N} _.\-]/gu,'').replace(/\s+/g,' ').trim().slice(0,16);
+const seeded=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let x=Math.imul(s^s>>>15,1|s);x=x+Math.imul(x^x>>>7,61|x)^x;return((x^x>>>14)>>>0)/4294967296;};
+function withSeed(s,fn){const o=Math.random;Math.random=seeded(s);try{return fn();}finally{Math.random=o;}}
 
-const onlineNote=()=>`<p class="label">${t('onlineNote')}</p>`;
+// ---- Collegamento ----
+const NET={mode:null,room:null,peerId:rid(12),pending:null};
+function netInit(){
+  if(NET.pending) return NET.pending;
+  return NET.pending=(async()=>{
+    const q=new URLSearchParams(location.search).get('net');
+    if(q==='bc'&&'BroadcastChannel' in window) return NET.mode='bc';
+    if(q!=='mqtt'&&window.claude&&window.claude.use){
+      try{ const r=await window.claude.use('room'); if(r){NET.room=r;return NET.mode='room';} }catch(e){}
+    }
+    return NET.mode='mqtt';
+  })();
+}
+async function netJoin(name){
+  await netInit();
+  if(NET.mode==='room'){
+    let r; try{ r=await NET.room.join(name); }catch(e){ NET.mode='mqtt'; return psRoom(await mqttDriver(name)); }
+    return {presence:p=>r.presence(p).catch(()=>{}),
+      peers:()=>r.peers().filter(p=>p.kind!=='agent').map(p=>({peer:p.peer,me:p.sameTab,pr:p.presence||{}})),
+      onPeers:fn=>r.onPeers(()=>fn(),()=>{}),
+      leave:()=>{r.leave().catch(()=>{});},
+      ok:()=>r.connected()};
+  }
+  return psRoom(NET.mode==='bc'?bcDriver(name):await mqttDriver(name));
+}
+// Stanza costruita su un canale "pubblica/ascolta": ognuno ripete il proprio stato ogni 2,5 s; chi tace per 9 s è uscito.
+function psRoom(drv){
+  const me=NET.peerId, peers=new Map(); let mine={}, fns=[], last=0, pend=null, timer;
+  const out=()=>{pend=null;last=Date.now();drv.pub(JSON.stringify({i:me,p:mine}));};
+  const send=()=>{if(pend)return;pend=setTimeout(out,Math.max(0,200-(Date.now()-last)));};
+  const changed=()=>fns.slice().forEach(f=>{try{f();}catch(e){console.error(e);}});
+  drv.sub(txt=>{
+    let m; try{m=JSON.parse(txt);}catch(e){return;}
+    if(!m||typeof m.i!=='string'||m.i===me) return;
+    if(m.p===null){ if(peers.delete(m.i)) changed(); return; }
+    if(!m.p||typeof m.p!=='object') return;
+    if(!peers.has(m.i)) send(); // un nuovo arrivato riceve subito il nostro stato
+    peers.set(m.i,{pr:m.p,at:Date.now()}); changed();
+  });
+  timer=setInterval(()=>{const now=Date.now();let ch=false;for(const [k,v] of peers)if(now-v.at>9000){peers.delete(k);ch=true;}if(ch)changed();if(now-last>2500)send();},1000);
+  send();
+  return {presence:p=>{for(const k in p){if(p[k]===null)delete mine[k];else mine[k]=p[k];}send();},
+    peers:()=>[{peer:me,me:true,pr:mine},...[...peers].map(([k,v])=>({peer:k,me:false,pr:v.pr}))],
+    onPeers:fn=>{fns.push(fn);return()=>{fns=fns.filter(f=>f!==fn);};},
+    leave:()=>{clearInterval(timer);fns=[];if(pend){clearTimeout(pend);out();}try{drv.pub(JSON.stringify({i:me,p:null}));}catch(e){}setTimeout(()=>drv.close(),400);},
+    ok:()=>drv.ok()};
+}
+function bcDriver(name){
+  const ch=new BroadcastChannel('sdp-'+name); let fn=()=>{};
+  ch.onmessage=e=>fn(e.data);
+  return {pub:x=>ch.postMessage(x),sub:f=>{fn=f;},close:()=>ch.close(),ok:()=>true};
+}
+// Client MQTT 3.1.1 minimo (solo QoS 0) su WebSocket, verso broker pubblici gratuiti che non chiedono account.
+const BROKERS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
+{const qb=new URLSearchParams(location.search).get('broker'); if(qb&&/^wss?:\/\/localhost[:\/]/.test(qb)) BROKERS.unshift(qb);} // solo per prove in locale
+const enc=s=>new TextEncoder().encode(s), dec=b=>new TextDecoder().decode(b);
+const mstr=s=>{const b=enc(s);return [b.length>>8,b.length&255,...b];};
+const mlen=n=>{const o=[];do{let d=n%128;n=Math.floor(n/128);if(n>0)d|=128;o.push(d);}while(n>0);return o;};
+const mpk=(h,body)=>new Uint8Array([h,...mlen(body.length),...body]);
+function mparse(buf){
+  if(buf.length<2) return null; let mult=1,val=0,i=1,d;
+  do{ if(i>=buf.length) return null; d=buf[i++]; val+=(d&127)*mult; mult*=128; }while(d&128);
+  if(buf.length<i+val) return null;
+  return {h:buf[0],b:buf.slice(i,i+val),len:i+val};
+}
+function mqttDriver(name){
+  return new Promise((res,rej)=>{
+    const base='salaprove/v1/'+name+'/', topic=base+NET.peerId, will=JSON.stringify({i:NET.peerId,p:null});
+    let ws,onMsg=()=>{},alive=false,closed=false,resolved=false,ping=null,bi=0;
+    const api={pub:x=>{if(alive&&ws&&ws.readyState===1){try{ws.send(mpk(0x30,[...mstr(topic),...enc(x)]));}catch(e){}}},
+      sub:f=>{onMsg=f;},ok:()=>alive,
+      close:()=>{closed=true;clearInterval(ping);try{ws.send(new Uint8Array([0xE0,0]));ws.close();}catch(e){}}};
+    function open(){
+      let buf=new Uint8Array(0);
+      try{ ws=new WebSocket(BROKERS[bi],'mqtt'); }catch(e){ return fail(); }
+      ws.binaryType='arraybuffer';
+      const to=setTimeout(()=>{if(!alive){try{ws.close();}catch(e){}}},7000);
+      ws.onopen=()=>ws.send(mpk(0x10,[...mstr('MQTT'),4,0x06,0,30,...mstr('sp'+NET.peerId.slice(0,10)+rid(8)),...mstr(topic),...mstr(will)]));
+      ws.onmessage=e=>{
+        const nb=new Uint8Array(e.data), m=new Uint8Array(buf.length+nb.length); m.set(buf);m.set(nb,buf.length);buf=m;
+        let p; while((p=mparse(buf))){ buf=buf.slice(p.len); handle(p); }
+      };
+      ws.onerror=()=>{};
+      ws.onclose=()=>{clearTimeout(to);clearInterval(ping);const was=alive;alive=false;if(closed)return;
+        if(!resolved&&!was) return fail();
+        setTimeout(()=>{if(!closed)open();},2000);};
+    }
+    function fail(){ if(++bi<BROKERS.length) open(); else if(!resolved){resolved=true;rej(new Error('mqtt'));} }
+    function handle(p){
+      const type=p.h>>4;
+      if(type===2){ if(p.b[1]!==0){try{ws.close();}catch(e){}return;}
+        alive=true; ws.send(mpk(0x82,[0,1,...mstr(base+'+'),0]));
+        clearInterval(ping); ping=setInterval(()=>{if(ws.readyState===1)ws.send(new Uint8Array([0xC0,0]));},20000);
+        if(!resolved){resolved=true;res(api);} }
+      else if(type===3){ const b=p.b, tl=(b[0]<<8)|b[1]; let off=2+tl; if((p.h>>1)&3) off+=2; try{onMsg(dec(b.slice(off)));}catch(e){} }
+    }
+    open();
+  });
+}
 
-async function oLobby(){
-  oClose(); G=null; F=null; C=null; M=null;
-  T.scrollIntoView({behavior:'smooth',block:'start'});
-  if(!ON.ready){ T.innerHTML=`<p class="ctr">${t('connecting')}</p>`; setTimeout(oLobby,800); return; }
-  if(!ON.db||!ON.uid){ T.innerHTML=`<div class="cover"><div class="eyebrow">${t('onlineChallenge')}</div><h2>${t('onlineNA')}</h2><p class="lede">${t('onlineNAdesc')}</p></div>`; return; }
+// ---- Ricerca dello sfidante ----
+const ONGAMES=['rib','filo','co','mb'];
+let MM=null, MT=null, OSCR=null;
+const ON_FS=9; // tabellone di Filo Teso nelle sfide online
+let NICK=''; try{NICK=cleanNick(localStorage.getItem('sdp-nick')||'');}catch(e){}
+ON.init.then(async()=>{ if(!NICK&&ON.user){ try{const m=await ON.user.me(); NICK=cleanNick((m&&m.name||'').split(' ')[0]);}catch(e){} const i=document.getElementById('onick'); if(i&&!i.value) i.value=NICK; } });
+const myPeer=rm=>{const p=rm.peers().find(x=>x.me);return p&&p.peer;};
+
+function stopLocal(){ G=null; F=null; C=null; M=null; }
+function oClose(){ if(MT&&MT.starting) return; OSCR=null; mmStop(); netQuit(true); }
+function onlineIntro(g){
+  oClose(); stopLocal(); OSCR=g; markGame(g);
   T.innerHTML=`<div style="display:flex;flex-direction:column;gap:14px">
-    <div class="eyebrow">${t('gOnline',{g:gname('co')})}</div>
-    <p class="lede">${t('onlineDesc')}</p>
-    <div class="row"><button class="btn" id="onew">${t('createChallenge')}</button></div>
-    ${onlineNote()}
-    <div class="cols"><div><span class="label">${t('yourMatches')}</span><div id="omine" class="glist"><p class="label">${t('loading')}</p></div></div>
-    <div><span class="label">${t('openChallenges')}</span><div id="oopen" class="glist"><p class="label">${t('loading')}</p></div></div></div>
+    <div class="eyebrow">${t('gOnline',{g:gname(g)})}</div>
+    <p class="lede">${t('onDesc')}</p>
+    <div class="row"><label class="label" for="onick">${t('nickL')}</label><input class="inp" id="onick" maxlength="16" autocomplete="nickname" placeholder="${t('nickPh')}" value="${esc(NICK)}"></div>
+    <div class="row"><button class="btn" id="osearch">${t('findOpp')}</button><span class="label">${t('onT_'+g,{m:Math.round(180/60)})}</span></div>
+    <p class="label">${t('onWhere')}</p>
   </div>`;
-  $('#onew').onclick=oCreate;
+  const go=()=>{const n=cleanNick($('#onick').value); if(!n){$('#onick').focus();$('#onick').placeholder=t('nickNeed');return;} NICK=n; try{localStorage.setItem('sdp-nick',n);}catch(e){} mmStart(g);};
+  $('#osearch').onclick=go; $('#onick').onkeydown=e=>{if(e.key==='Enter')go();};
+  T.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function mmStop(){ if(!MM) return; clearInterval(MM.iv); if(MM.unsub) MM.unsub(); if(MM.lobby) MM.lobby.leave(); MM=null; }
+async function mmStart(g,note){
+  mmStop(); netQuit(true); stopLocal(); OSCR=g; markGame(g);
+  const m=MM={game:g,nick:NICK,state:'conn',want:null,wantAt:0,skip:{},t0:Date.now(),lobby:null,note:note||'',counts:{},n:0};
+  renderSearch();
+  let lob; try{ lob=await netJoin('lobby'); }catch(e){ if(MM===m){m.state='fail';renderSearch();} return; }
+  if(MM!==m){ lob.leave(); return; }
+  m.lobby=lob; m.state='search';
+  lob.presence({v:1,q:g,n:m.nick,t:m.t0,w:null,go:null});
+  m.unsub=lob.onPeers(mmTick); m.iv=setInterval(mmTick,1000); renderSearch();
+}
+function mmTick(){
+  const m=MM; if(!m||m.state!=='search'||!m.lobby) return;
+  const L=m.lobby, me=myPeer(L); if(!me) return;
+  const ps=L.peers().filter(p=>!p.me&&p.pr&&p.pr.v===1&&ONGAMES.includes(p.pr.q));
+  const counts={}; ps.forEach(p=>{if(!p.pr.go)counts[p.pr.q]=(counts[p.pr.q]||0)+1;});
+  const all=ps.filter(p=>p.pr.q===m.game), now=Date.now();
+  const pa=m.want&&all.find(p=>p.peer===m.want);
+  if(pa&&pa.pr.w===me) return mmFound(pa,me);
+  if(m.want&&(!pa||pa.pr.go||(pa.pr.w&&pa.pr.w!==me)||now-m.wantAt>10000)){ if(pa&&now-m.wantAt>10000) m.skip[m.want]=now+20000; m.want=null; L.presence({w:null}); }
+  if(!m.want){
+    const free=all.filter(p=>!p.pr.go&&(!p.pr.w||p.pr.w===me)&&!((m.skip[p.peer]||0)>now));
+    const c=free.find(p=>p.pr.w===me)||free.sort((a,b)=>((+a.pr.t||0)-(+b.pr.t||0))||(a.peer<b.peer?-1:1))[0];
+    if(c){ m.want=c.peer; m.wantAt=now; L.presence({w:c.peer}); }
+  }
+  const key=JSON.stringify(counts);
+  if(key!==m.ck){ m.ck=key; m.counts=counts; renderSearch(); }
+}
+function renderSearch(){
+  const m=MM; if(!m) return;
+  if(m.state==='fail'){
+    T.innerHTML=`<div class="cover"><div class="eyebrow">${t('gOnline',{g:gname(m.game)})}</div><h2>${t('onFail')}</h2><p class="lede">${t('onFailDesc')}</p>
+      <div class="row" style="justify-content:center"><button class="btn" id="oretry">${t('retry')}</button><button class="btn ghost" id="ocancel">${t('cancel')}</button></div></div>`;
+    $('#oretry').onclick=()=>mmStart(m.game); $('#ocancel').onclick=()=>onlineIntro(m.game); return;
+  }
+  const n=m.counts[m.game]||0;
+  const others=ONGAMES.filter(k=>k!==m.game&&m.counts[k]);
+  T.innerHTML=`<div class="cover"><div class="eyebrow">${t('gOnline',{g:gname(m.game)})}</div>
+    <div class="pulse" aria-hidden="true"></div>
+    <h2>${m.state==='conn'?t('connecting'):t('searching')}</h2>
+    <p class="lede">${t('searchingDesc',{g:gname(m.game),n:esc(m.nick)})}</p>
+    ${m.note?`<p class="label" style="color:var(--flip)">${t(m.note)}</p>`:''}
+    ${m.state==='search'?`<p class="label" id="ostat">${n?t('waitingN',{n}):t('waitingNone')}</p>`:''}
+    ${others.length?`<div class="row" style="justify-content:center"><span class="label">${t('waitingElse')}</span>${others.map(k=>`<button class="btn ghost" data-sw="${k}">${gname(k)} (${m.counts[k]})</button>`).join('')}</div>`:''}
+    <button class="btn ghost" id="ocancel">${t('cancel')}</button></div>`;
+  $('#ocancel').onclick=()=>onlineIntro(m.game);
+  T.querySelectorAll('[data-sw]').forEach(b=>b.onclick=()=>mmStart(b.dataset.sw));
+}
+function mmFound(pa,me){
+  const m=MM, L=m.lobby; m.state='found'; clearInterval(m.iv); if(m.unsub) m.unsub();
+  L.presence({go:1}); setTimeout(()=>L.leave(),4000); // resto ancora un po' in sala, così l'altro vede l'intesa
+  MM=null;
+  const host=me<pa.peer, a=host?me:pa.peer, b=host?pa.peer:me;
+  matchStart({game:m.game,nick:m.nick,host,opp:{peer:pa.peer,nick:cleanNick(pa.pr.n)||t('opponent')},name:'m'+hashStr(a+'|'+b)+hashStr(b+'|'+a)});
+}
+
+// ---- Partita online ----
+async function matchStart(o){
+  const mt=MT={...o,me:0,seed:0,hs:0,mn:0,ord:[],req:[],applied:0,taken:0,rm:[false,false],t0:Date.now(),seen:Date.now(),oppHere:false,started:false,gone:false,lag:false,quit:null,room:null};
+  T.innerHTML=`<div class="cover"><div class="eyebrow">${t('gOnline',{g:gname(o.game)})}</div><h2>${t('foundOpp',{n:esc(o.opp.nick)})}</h2><p class="lede">${t('starting')}</p></div>`;
+  let rm; try{ rm=await netJoin(o.name); }catch(e){ if(MT===mt){MT=null;mmStart(o.game,'noShow');} return; }
+  if(MT!==mt){ rm.leave(); return; }
+  mt.room=rm;
+  rm.presence({v:1,n:o.nick,role:o.host?'h':'g',mn:0,r:[]});
+  mt.unsub=rm.onPeers(mtSync); mt.iv=setInterval(mtTick,1000); mtSync();
+}
+function oppOf(){ return MT&&MT.room&&MT.room.peers().find(p=>!p.me&&p.peer===MT.opp.peer); }
+function mtSync(){
+  if(!MT||!MT.room) return;
+  const op=oppOf();
+  if(op){ MT.seen=Date.now(); MT.oppHere=true; if(MT.lag){MT.lag=false;rerender();} }
+  if(MT.host){
+    if(!MT.started&&op) hostNewGame();
+    if(op&&op.pr.mn===MT.mn&&Array.isArray(op.pr.r)&&op.pr.r.length>MT.taken){
+      for(const e of op.pr.r.slice(MT.taken)) if(Array.isArray(e)&&typeof e[0]==='string') MT.ord.push([1-MT.me,...JSON.parse(JSON.stringify(e))]);
+      MT.taken=op.pr.r.length; hostPub(); pump();
+    }
+  } else if(op){
+    const p=op.pr;
+    if(typeof p.sd==='number'&&typeof p.mn==='number'&&p.mn>0&&(!MT.started||p.mn!==MT.mn)){
+      MT.mn=p.mn; MT.seed=p.sd; MT.hs=p.hs?1:0; MT.me=1-MT.hs; MT.req=[]; MT.ord=[];
+      MT.room.presence({mn:MT.mn,r:[]}); startLocal();
+    }
+    if(MT.started&&p.mn===MT.mn&&Array.isArray(p.o)&&p.o.length>MT.applied){ MT.ord=JSON.parse(JSON.stringify(p.o)); pump(); }
+  }
+  // Filo Teso: chi deve dimostrare mostra i fili mentre li disegna
+  if(op&&F&&F.mode==='on'&&F.phase==='proof'&&F.prover!==MT.me&&Array.isArray(op.pr.dr)&&JSON.stringify(op.pr.dr)!==F.drKey){ F.drKey=JSON.stringify(op.pr.dr); F.paths=decPaths(op.pr.dr); drawBoard(); }
+}
+function hostPub(){ MT.room.presence({g:MT.game,sd:MT.seed,hs:MT.hs,mn:MT.mn,o:MT.ord}); }
+function hostNewGame(){
+  if(!MT||!MT.host) return;
+  MT.mn++; MT.seed=(Math.random()*2147483647)|0; MT.hs=Math.random()<.5?0:1; MT.me=MT.hs; MT.ord=[]; MT.taken=0;
+  startLocal(); hostPub();
+}
+function startLocal(){
+  MT.started=true; MT.applied=0; MT.rm=[false,false]; MT.quit=null; MT.starting=true;
   try{
-    const col=ON.db.collection('matches');
-    const [a,b,c]=await Promise.all([col.where('host','==',ON.uid).limit(50).get(),col.where('guest','==',ON.uid).limit(50).get(),col.where('open','==',true).limit(30).get()]);
-    const mine=[...a.docs,...b.docs].map(d=>({id:d.id,...d.data()})).sort((x,y)=>(y.created||0)-(x.created||0));
-    const open=c.docs.map(d=>({id:d.id,...d.data()})).filter(m=>m.host!==ON.uid);
-    const nm=await names([...mine,...open].flatMap(m=>[m.host,m.guest]));
-    const mEl=$('#omine'), oEl=$('#oopen'); if(!mEl) return;
-    mEl.innerHTML=mine.length?mine.map(m=>{const opp=m.host===ON.uid?m.guest:m.host;return `<div><span>${opp?t('vsN',{n:esc(nm[opp])}):t('waitingOpp')}</span><span class="label">${new Date(m.created||0).toLocaleDateString(LOCALES[LANG])}</span><button class="btn ghost" data-om="${esc(m.id)}" style="margin-left:auto;padding:4px 10px">${t('openBtn')}</button></div>`;}).join(''):`<p class="label">${t('noMatches')}</p>`;
-    oEl.innerHTML=open.length?open.map(m=>`<div><span>${t('seeksOpp',{n:esc(nm[m.host])})}</span><button class="btn" data-om="${esc(m.id)}" style="margin-left:auto;padding:4px 10px">${t('join')}</button></div>`).join(''):`<p class="label">${t('noOpen')}</p>`;
-    T.querySelectorAll('[data-om]').forEach(x=>x.onclick=()=>oOpen(x.dataset.om));
-  }catch(e){ const mEl=$('#omine'); if(mEl) mEl.innerHTML=`<p class="label">${t('cantRead')}</p>`; const oEl=$('#oopen'); if(oEl) oEl.innerHTML=''; }
+    withSeed(MT.seed,()=>{
+      if(MT.game==='rib') newGame('on');
+      else if(MT.game==='co') cNew('on');
+      else if(MT.game==='mb') mNew('on');
+      else { const k=fsize; fsize=ON_FS; try{ fNew('on'); } finally{ fsize=k; } }
+    });
+  } finally { MT.starting=false; }
+  OSCR=null; markGame(MT.game); rerender(); pump();
 }
-
-async function oCreate(){
-  const id=rid(10);
-  try{
-    await ON.db.doc('matches/'+id).set({game:'codice',host:ON.uid,guest:null,open:true,created:Date.now(),commits:{},g:{},reveal:{}});
-    oOpen(id);
-  }catch(e){
-    T.insertAdjacentHTML('beforeend',`<p class="msg">${e&&e.code==='quota_exceeded'?t('quotaFull'):t('noPermCreate')}</p>`);
+function pump(){
+  while(MT&&MT.started&&MT.applied<MT.ord.length){
+    const i=MT.applied++, e=MT.ord[i];
+    if(!Array.isArray(e)||(e[0]!==0&&e[0]!==1)) continue;
+    const f=ACTS[e[1]]; if(!f) continue;
+    try{ withSeed((MT.seed^Math.imul(i+1,2654435761))|0,()=>f(e[0],...e.slice(2))); }catch(err){ console.error(err); }
   }
 }
-
-function oOpen(id){
-  if(!/^[a-z0-9]{4,20}$/.test(id)) return oLobby();
-  oClose(); G=null; F=null; C=null; M=null; markGame('co');
-  O={id,data:null,input:[],notes:Array(10).fill(0),mycode:null,busy:false,answering:-1,revealing:false,loaded:false,msg:''};
-  try{ history.replaceState(null,'','#co-'+id); }catch(e){}
-  T.innerHTML=`<p class="ctr">${t('loadingMatch')}</p>`;
-  O.timer=setTimeout(()=>{ if(O&&!O.loaded){ T.innerHTML=`<p class="ctr">${t('matchNoLoad')}</p>`; } },10000);
-  ON.db.doc(`data/users/${ON.uid}/co-${id}`).get().then(s=>{ if(O&&O.id===id&&s.exists){O.mycode=s.data();oRender();setTimeout(oAuto,0);} }).catch(()=>{});
-  const my=O;
-  O.unsub=ON.db.doc('matches/'+id).onSnapshot(s=>{
-    if(O!==my) return;
-    if(!s.metadata.fromCache){O.loaded=true;clearTimeout(O.timer);}
-    O.data=s.exists?s.data():null; oRender(); setTimeout(oAuto,0);
-  },()=>{ if(O===my){ T.innerHTML=`<p class="ctr">${t('matchUnreach')}</p>`; } });
+// Ogni mossa del giocatore passa da qui: l'host la mette in fila, l'ospite la chiede all'host.
+function act(name,...args){
+  if(!MT||!MT.started||MT.gone||MT.quit!=null) return;
+  if(MT.host){ MT.ord.push([MT.me,name,...args]); hostPub(); pump(); }
+  else { MT.req.push([name,...args]); MT.room.presence({mn:MT.mn,r:MT.req}); }
 }
-
-function oState(){
-  const d=O.data, me=ON.uid;
-  const role=d.host===me?'host':d.guest===me?'guest':'spect';
-  const ks=Object.keys(d.g||{}).map(Number).sort((a,b)=>a-b);
-  const list=ks.map(k=>({k,...d.g[k]}));
-  const answered=list.filter(x=>typeof x.ex==='number');
-  const pending=list.find(x=>typeof x.ex!=='number');
-  const hc=answered.filter(x=>x.by===d.host).length, gc=answered.filter(x=>x.by===d.guest).length;
-  const hs=answered.some(x=>x.by===d.host&&x.ex===CL), gs=answered.some(x=>x.by===d.guest&&x.ex===CL);
-  const both=d.guest&&d.commits&&d.commits[d.host]&&d.commits[d.guest];
-  const ended=both&&!pending&&hc===gc&&(hs||gs||gc>=CMAX);
-  const nextBy=answered.length%2===0?d.host:d.guest;
-  return {role,list,answered,pending,hc,gc,hs,gs,both,ended,nextBy,next:ks.length?ks[ks.length-1]+1:0};
+function netQuit(resign){
+  const m=MT; if(!m) return;
+  if(resign&&m.started&&!m.gone&&m.quit==null&&onObj()&&onObj().phase!=='end') act('q');
+  MT=null; clearInterval(m.iv); if(m.unsub) m.unsub();
+  [G,C,M,F].forEach(o=>{ if(o&&o.mode==='on'){ if(o===G)G=null; if(o===C)C=null; if(o===M)M=null; if(o===F)F=null; } });
+  if(m.room) setTimeout(()=>m.room.leave(),350);
 }
+function mtTick(){
+  const m=MT; if(!m) return;
+  const op=oppOf(), now=Date.now();
+  if(op) m.seen=now;
+  if(!m.started){ if(now-m.t0>20000){ netQuit(false); mmStart(m.game,'noShow'); } return; }
+  const lag=!op&&now-m.seen>4000;
+  if(!m.gone&&m.quit==null&&!op&&now-m.seen>15000){ m.gone=true; rerender(); return; }
+  if(lag!==m.lag){ m.lag=lag; rerender(); }
+  // Avanzamento automatico se uno dei due resta fermo sul resoconto
+  if(G&&G.mode==='on'&&G.phase==='reveal'&&!G.ready[m.me]&&now-G.revealAt>30000&&G.autoR!==G.round){ G.autoR=G.round; act('rn',G.round); }
+  if(M&&M.mode==='on'&&M.phase==='result'&&!M.ready[m.me]&&now-M.resAt>30000&&M.autoK!==M.k){ M.autoK=M.k; act('mn',M.k); }
+}
+const onObj=()=>[G,C,M,F].find(o=>o&&o.mode==='on');
+function rerender(){ if(G) render(); else if(C) renderC(); else if(M) renderM(); else if(F) renderF(); }
+const youP=(mode,p)=>(mode==='cpu'&&p===0)||(mode==='on'&&!!MT&&p===MT.me);
+const away=(mode,p)=>(mode==='cpu'&&p===1)||(mode==='on'&&!!MT&&p!==MT.me);
+const wmsg=(mode,w,names)=>w<0?t('tie'):mode==='cpu'?(w===0?t('youWon'):t('cpuWon')):(mode==='on'&&MT&&w===MT.me)?t('youWon'):t('wins',{n:names[w]});
+const validCode=c=>Array.isArray(c)&&c.length===CL&&c.every(d=>Number.isInteger(d)&&d>=0&&d<=9)&&new Set(c).size===CL;
+const encPaths=p=>Object.keys(p).map(s=>[+s,...p[s]]);
+const decPaths=a=>{const o={};(Array.isArray(a)?a:[]).forEach(x=>{if(Array.isArray(x)&&x.length>1&&x.every(Number.isInteger)&&x[0]>=0&&x[0]<SYM.length)o[x[0]]=x.slice(1).filter(c=>c>=0&&c<FN*FN);});return o;};
 
-// Azioni automatiche: rispondere ai tentativi sul mio codice e rivelarlo a fine partita
-async function oAuto(){
-  if(!O||!O.data||O.busy) return;
-  const st=oState(), d=O.data;
-  if(st.pending&&st.pending.by!==ON.uid&&(st.role==='host'||st.role==='guest')&&O.mycode&&O.answering!==st.pending.k){
-    O.answering=st.pending.k; O.busy=true;
-    const f=cfb(O.mycode.code,st.pending.g);
-    try{ await ON.db.doc('matches/'+O.id).update({g:{[st.pending.k]:{ex:f.ex,sum:f.sum}}}); }catch(e){ O.answering=-1; }
-    O.busy=false; return;
+// Barra della partita online, sopra il tavolo
+function decorate(){
+  const o=onObj(); if(!o||!MT) return;
+  const op=1-MT.me, on=esc(MT.opp.nick), ended=o.phase==='end'||MT.gone||MT.quit!=null;
+  let st='';
+  if(MT.quit===op) st=t('oppQuit',{n:on}); else if(MT.quit===MT.me) st=t('youQuit'); else if(MT.gone) st=t('oppGone',{n:on}); else if(MT.lag) st=t('oppLag',{n:on});
+  else if(o.phase==='end'&&MT.rm[op]&&!MT.rm[MT.me]) st=t('rmAsk',{n:on});
+  T.insertAdjacentHTML('afterbegin',`<div class="onbar"><span class="live ${MT.gone||MT.lag?'off':''}" aria-hidden="true"></span><span>${t('onVs',{n:on})}</span>${st?`<b class="onst">${st}</b>`:''}<button class="btn ghost" id="oquit">${ended?t('newOpp'):t('onResign')}</button></div>`);
+  $('#oquit').onclick=()=>{const g=MT.game; if(ended){netQuit(false);mmStart(g);} else {netQuit(true);onlineIntro(g);} };
+  const again=T.querySelector('#again,#cagain,#magain,#fagain');
+  if(again){ const blocked=MT.gone||MT.quit!=null;
+    again.textContent=MT.rm[MT.me]?t('rmWait',{n:on}):MT.rm[op]?t('rmAccept'):t('rematch');
+    again.disabled=blocked||MT.rm[MT.me]; again.onclick=()=>act('rm'); }
+  const menu=T.querySelector('#menu,#cmenu,#mmenu,#fmenu');
+  if(menu) menu.remove();
+}
+function withBar(fn){ return function(...a){ const r=fn.apply(this,a); if(MT&&MT.started&&onObj()) decorate(); return r; }; }
+
+// ---- Mosse online di ogni gioco (applicate allo stesso modo su entrambi i dispositivi) ----
+const ACTS={
+  q(seat){ if(!MT) return; MT.quit=seat; const o=onObj(); if(o) o.deadline=null; rerender(); },
+  rm(seat){ const o=onObj(); if(!MT||!o||o.phase!=='end'||MT.gone||MT.quit!=null) return; MT.rm[seat]=true; if(MT.rm[0]&&MT.rm[1]&&MT.host) setTimeout(hostNewGame,600); rerender(); },
+  // Ribaltone
+  rp(seat,card,round,late){
+    if(!G||G.mode!=='on'||G.phase!=='pick'||G.round!==round||G.choice[seat]!=null||!G.hands[seat].includes(card)) return;
+    G.choice[seat]=card; G.lateOn[seat]=!!late;
+    if(G.choice[0]!=null&&G.choice[1]!=null){
+      const [a,b]=G.choice, prize=G.prizes[G.round], r=resolve(a,b), flip=r!==0&&Math.abs(a-b)>=5;
+      G.hist.push({prize,pot:G.pot,a,b,r,flip,late:G.lateOn.slice()});
+      if(r){G.score[r-1]+=prize+G.pot;G.wins[r-1]++;G.pot=0;} else G.pot+=prize;
+      G.hands[0]=G.hands[0].filter(x=>x!==a); G.hands[1]=G.hands[1].filter(x=>x!==b);
+      G.round++; G.phase='reveal'; G.choice=[null,null]; G.lateOn=[false,false]; G.ready=[false,false]; G.revealAt=Date.now(); G.deadline=null; G.sel=null;
+    }
+    render();
+  },
+  rn(seat,round){ if(!G||G.mode!=='on'||G.phase!=='reveal'||G.round!==round) return; G.ready[seat]=true;
+    if(G.ready[0]&&G.ready[1]){ G.phase=G.round>=9?'end':'pick'; G.sel=null; G.deadline=null; } render(); },
+  // Codice Ombra
+  cs(seat,code){ if(!C||C.mode!=='on'||C.phase!=='setup'||C.codes[seat]||!validCode(code)) return; C.codes[seat]=code.slice();
+    if(C.codes[0]&&C.codes[1]){ C.phase='play'; C.cur=0; C.input=[]; C.deadline=null; } renderC(); },
+  cg(seat,g,n){ if(!C||C.mode!=='on'||C.phase!=='play'||C.cur!==seat||C.hist[seat].length!==n) return; cGuess(seat,validCode(g)?g.slice():null); },
+  // Mercato dei Bugiardi
+  mo(seat,i,decl,k){ if(!M||M.mode!=='on'||M.phase!=='sell'||M.seller!==seat||M.k!==k||!Number.isInteger(i)||i<0||i>=M.hands[seat].length||!ALL.includes(decl)) return; mOffer(i,decl); },
+  mr(seat,ch,k){ if(!M||M.mode!=='on'||M.phase!=='buy'||M.seller===seat||M.k!==k||!['buy','call','leave'].includes(ch)) return; if(ch==='buy'&&M.coins[seat]<M.offer.decl) return; mResolve(ch); },
+  mn(seat,k){ if(!M||M.mode!=='on'||M.phase!=='result'||M.k!==k) return; M.ready[seat]=true; if(M.ready[0]&&M.ready[1]){ M.ready=[false,false]; mNext(); } else renderM(); },
+  // Filo Teso
+  fp(seat,turn,mv){
+    if(!F||F.mode!=='on'||F.phase!=='place'||F.cur!==seat||F.turn!==turn||!Array.isArray(mv)) return;
+    F.placed.forEach(c=>F.discs.delete(c)); F.placed=[];
+    const req=reqDiscs();
+    for(const x of mv.slice(0,req)){ const c=x&&x[0], s=x&&x[1];
+      if(!Number.isInteger(c)||c<0||c>=FN*FN||!Number.isInteger(s)||s<0||s>=SYM.length) continue;
+      if(F.walls.has(c)||F.discs.has(c)||remain(s)<=0) continue;
+      F.discs.set(c,s); F.placed.push(c); }
+    fConfirm();
+  },
+  fd(seat,turn){ if(!F||F.mode!=='on'||F.cur!==seat||F.turn!==turn) return;
+    if(!((F.phase==='place'&&F.turn>0&&fPairs(F.discs).length>0)||F.phase==='declare')) return; fDeclare(seat); },
+  fv(seat,turn){ if(!F||F.mode!=='on'||F.phase!=='declare'||F.cur!==seat||F.turn!==turn) return;
+    F.prover=seat; F.doubter=1-seat; F.phase='proof'; F.paths={}; F.drawSym=null; F.deadline=null; renderF(); },
+  fq(seat,arr){ if(!F||F.mode!=='on'||F.phase!=='proof'||F.prover!==seat) return; F.paths=decPaths(arr);
+    if(!fVerify()) fEnd(seat,()=>ty('linkedAll',{n:F.names[seat]},youP('on',seat))); else renderF(); },
+  fg(seat){ if(!F||F.mode!=='on'||F.phase!=='proof'||F.prover!==seat) return; fEnd(F.doubter,()=>ty('gaveUp',{n:F.names[seat]},youP('on',seat))); },
+  ft(seat){ if(!F||F.mode!=='on'||F.phase!=='proof'||F.prover!==seat) return; fEnd(F.doubter,()=>ty('timeUpLinks',{n:F.names[seat]},youP('on',seat))); }
+};
+
+// ---- Viste online di Ribaltone e Codice Ombra ----
+const RIB_ON=30;
+function renderRibOn(){
+  const me=MT?MT.me:0, op=1-me, prize=G.prizes[G.round];
+  const potLine=G.pot?`<div class="pot">${t('inPot',{p:G.pot,t:prize+G.pot})}</div>`:'';
+  if(G.phase==='reveal'){
+    const h=G.hist[G.hist.length-1], wName=h.r===1?G.names[0]:G.names[1];
+    T.innerHTML=header()+`
+    <div class="stage">
+      <div class="card c1 ${h.r===1?'win':''}"><span class="num">${h.a}</span><span class="lab">${esc(G.names[0])}</span></div>
+      <div class="card prize"><span class="num">${h.prize}</span><span class="lab">${t('prizeLab')}${h.pot?` +${h.pot}`:''}</span></div>
+      <div class="card c2 ${h.r===2?'win':''}"><span class="num">${h.b}</span><span class="lab">${esc(G.names[1])}</span></div>
+    </div>
+    ${(h.late[0]||h.late[1])?`<p class="label" style="text-align:center">${t('timeUpFor',{n:[0,1].filter(i=>h.late[i]).map(i=>G.names[i]).join(t('and'))})}</p>`:''}
+    <div class="verdict">${h.r===0?`<span class="big">${t('tie')}</span><span class="label">${t(G.round>=9?'toPotLast':'toPot')}</span>`
+      : `${h.flip?`<span class="big flip">${t('flipBang')}</span><span class="label">${t('flipDiff',{d:Math.abs(h.a-h.b)})}</span>`:'<span class="big">&nbsp;</span>'}<span class="big">${ty('takes',{n:wName,p:h.prize+h.pot},h.r-1===me)}</span>`}</div>
+    <div class="row" style="justify-content:center">${G.ready[me]?`<span class="label">${t('waitFor',{n:G.names[op]})}</span>`:`<button class="btn" id="next">${G.round>=9?t('seeResult'):t('nextRound')}</button>`}</div>
+    ${histTable()}`;
+    const nx=$('#next'); if(nx) nx.onclick=()=>act('rn',G.round);
+    return;
   }
-  if(st.ended&&(st.role==='host'||st.role==='guest')&&O.mycode&&!(d.reveal&&d.reveal[ON.uid])&&!O.revealing){
-    O.revealing=true;
-    try{ await ON.db.doc('matches/'+O.id).update({reveal:{[ON.uid]:{code:O.mycode.code,salt:O.mycode.salt}}}); }catch(e){ O.revealing=false; }
-  }
+  const sent=G.choice[me]!=null?G.choice[me]:(G.sentR===G.round?G.sel:null);
+  if(sent==null&&!G.deadline) G.deadline=Date.now()+RIB_ON*1000;
+  T.innerHTML=header()+`
+    <div class="stage"><div class="card prize"><span class="num">${prize}</span><span class="lab">${t('prizeLab')}</span></div></div>
+    ${potLine}
+    ${sent==null?`<div style="display:flex;flex-direction:column;gap:8px">
+      <div class="label">${t('chooseCard')}${G.choice[op]!=null?' · '+t('oppChose',{n:G.names[op]}):''}</div>
+      <div class="hand">${ALL.map(n=>`<button class="hc ${G.sel===n?'sel':''}" data-c="${n}" ${G.hands[me].includes(n)?'':'disabled'} aria-label="${t('cardN',{n})}">${n}</button>`).join('')}</div>
+      <div class="row"><button class="btn" id="play" ${G.sel?'':'disabled'}>${t('playCard')}${G.sel?' '+G.sel:''}</button><span class="timer" id="timer" aria-label="${t('secsLeft')}">${Math.max(0,Math.ceil((G.deadline-Date.now())/1000))} s</span></div>
+      <p class="label">${t('ribTimeNote')}</p></div>`
+    :`<p class="ctr">${t('ribPlayed',{c:sent})} ${G.choice[op]!=null?'':t('waitFor',{n:G.names[op]})}</p>`}
+    <div style="display:flex;flex-direction:column;gap:6px"><span class="label">${t('cardsLeftOf',{n:G.names[op]})}</span>${mini(G.hands[op])}</div>
+    <div style="display:flex;flex-direction:column;gap:6px"><span class="label">${t('prizesLeft')}</span>${mini(G.prizes.slice(G.round+1))}</div>
+    ${histTable()}`;
+  T.querySelectorAll('.hc').forEach(b=>b.onclick=()=>{G.sel=+b.dataset.c;render();});
+  const pl=$('#play'); if(pl) pl.onclick=()=>{ if(!G.sel) return; G.sentR=G.round; G.deadline=null; act('rp',G.sel,G.round,0); render(); };
 }
+setInterval(()=>{
+  if(!G||G.mode!=='on'||G.phase!=='pick'||!G.deadline||!MT||G.choice[MT.me]!=null||G.sentR===G.round) return;
+  const left=Math.max(0,Math.ceil((G.deadline-Date.now())/1000));
+  const el=document.getElementById('timer'); if(el){el.textContent=left+' s';el.classList.toggle('low',left<=5);}
+  if(left<=0){ const h=G.hands[MT.me], c=h.includes(G.sel)?G.sel:pick(h); G.sel=c; G.sentR=G.round; G.deadline=null; act('rp',c,G.round,1); render(); }
+},250);
 
-async function oRender(){
-  if(!O) return;
-  const d=O.data;
-  if(!d){ if(O.loaded) T.innerHTML=`<div class="cover"><h2>${t('matchNotFound')}</h2><button class="btn" id="olob">${t('backOnline')}</button></div>`; const b=$('#olob'); if(b) b.onclick=oLobby; return; }
-  const st=oState(), me=ON.uid;
-  const nm=await names([d.host,d.guest]);
-  if(!O||O.data!==d) return;
-  const link=`${ART_URL}#co-${O.id}`;
-  const opp=st.role==='host'?d.guest:d.host;
-  const head=`<div class="score">
-    <div class="pl a ${!st.ended&&st.both&&st.nextBy===d.host?'on':''}"><div class="n">${esc(nm[d.host])}</div><div class="v" style="font-size:1rem">${t('guessesN',{n:st.hc})}</div></div>
-    <div class="mid"><span>Online</span><strong>${st.ended?t('end'):st.both?t('roundN',{n:Math.min(st.gc+1,CMAX)}):t('setupPh')}</strong></div>
-    <div class="pl b ${!st.ended&&st.both&&st.nextBy===d.guest?'on':''}"><div class="n">${d.guest?esc(nm[d.guest]):t('waiting')}</div><div class="v" style="font-size:1rem">${t('guessesN',{n:st.gc})}</div></div></div>`;
-  let body='';
-  if(st.role==='spect'){
-    body=d.guest?`<p class="ctr">${t('matchFull')}</p>`
-      :`<p class="ctr">${t('challengesYou',{n:esc(nm[d.host]),g:gname('co')})}</p><div class="row" style="justify-content:center"><button class="btn" id="ojoin">${t('accept')}</button></div>`;
-  } else if(!d.guest){
-    body=`<p class="ctr">${t('created')}</p>
-    <div class="row" style="justify-content:center"><input id="olink" readonly value="${esc(link)}" style="flex:1;min-width:0;max-width:440px;background:var(--panel2);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:9px;font-family:var(--f-mono);font-size:.8rem"><button class="btn" id="ocopy">${t('copyLink')}</button></div>
-    ${onlineNote()}${oSetupHTML(st)}`;
-  } else if(!st.both){
-    body=oSetupHTML(st);
-  } else if(!st.ended){
-    const myTurn=st.nextBy===me&&!st.pending;
-    let turnTxt;
-    if(st.pending) turnTxt=st.pending.by===me?t('sentWait',{n:esc(nm[opp])}):(O.mycode?t('answering'):t('missingCode'));
-    else turnTxt=myTurn?t('yourTurnGuess',{n:esc(nm[opp])}):t('theirTurn',{n:esc(nm[opp])});
-    body=`<div class="row" style="justify-content:space-between"><span class="label">${t('yourCode')} <span class="mycode">${O.mycode?O.mycode.code.join(''):'?'}</span></span>${st.hs&&st.role==='guest'&&myTurn?`<span class="label" style="color:var(--flip)">${t('lastChance')}</span>`:''}</div>
-    <p class="ctr">${turnTxt}</p>
-    ${myTurn?`${keypad(O.input,'ok')}<div class="row" style="justify-content:center"><button class="btn" id="ogo" ${O.input.length===CL?'':'disabled'}>${t('tryCode')}</button></div>
-      <div style="display:flex;flex-direction:column;gap:6px"><span class="label">${t('notesLocal')}</span><div class="notes">${[0,1,2,3,4,5,6,7,8,9].map(x=>`<button data-on="${x}" class="n${O.notes[x]}">${x}<small>${['','✕','✓'][O.notes[x]]}</small></button>`).join('')}</div></div>`:''}`;
+function renderCOn(){
+  const me=MT?MT.me:0, op=1-me, ph=C.phase; let body='';
+  if(ph==='setup'){
+    const mine=C.codes[me]||C.sentCode;
+    body=!mine?`<p class="ctr">${t('chooseCodeOnline',{cl:CL})}</p>${keypad()}
+      <div class="row" style="justify-content:center"><button class="btn" id="cset" ${C.input.length===CL?'':'disabled'}>${t('confirmCode')}</button><button class="btn ghost" id="crand">${t('randomCode')}</button></div>`
+     :`<div class="cover"><div class="eyebrow">${t('codeSaved')}</div><h2>${t('waitFor',{n:C.names[op]})}</h2><p class="lede">${t('codeOf_you')} <span class="mycode">${mine.join('')}</span></p></div>`;
   } else {
-    const w=st.hs&&st.gs?null:st.hs?d.host:st.gs?d.guest:null;
-    const rv=d.reveal||{};
-    const checks=[];
-    for(const p of [d.host,d.guest]){ const r=rv[p]; if(!r) continue; const ok=(await sha(r.code.join('')+':'+r.salt))===d.commits[p] && st.answered.filter(x=>x.by!==p).every(x=>{const f=cfb(r.code,x.g);return f.ex===x.ex&&f.sum===x.sum;}); checks.push({p,ok,code:r.code.join('')}); }
-    if(!O||O.data!==d) return;
-    body=`<div class="cover" style="padding:10px"><div class="eyebrow">${t('gameOver')}</div><h2>${w===null?t('tie'):w===me?t('youWon'):t('wins',{n:esc(nm[w])})}</h2>
-      <p class="label">${checks.map(c=>`${ty('codeOf',{n:esc(nm[c.p])},c.p===me)} <span class="mycode">${c.code}</span> ${c.ok?t('answersOk'):t('answersBad')}`).join(' · ')||t('waitReveal')}</p></div>`;
+    const my=C.cur===me&&C.sentN!==C.hist[me].length, last=C.hist[op][C.hist[op].length-1];
+    if(my&&!C.deadline) C.deadline=Date.now()+CSECS*1000;
+    body=`<div class="row" style="justify-content:space-between"><span class="label">${t('codeOf_you')} <span class="mycode">${C.codes[me].join('')}</span></span>${C.solved[0]&&C.cur===1?`<span class="label" style="color:var(--flip)">${t('lastChanceFor',{n:C.names[1]})}</span>`:''}</div>
+    ${my?`<p class="ctr">${t('guessTurnOn',{o:C.names[op]})}${last&&!last.timeout?` <span class="label">${t('lastGuessOf',{o:C.names[op],g:last.g.join(''),ex:last.ex,s:last.sum})}</span>`:''}</p>
+      ${keypad()}
+      <div class="row" style="justify-content:center"><button class="btn" id="cgo" ${C.input.length===CL?'':'disabled'}>${t('tryCode')}</button><span class="timer" id="ctimer">${Math.max(0,Math.ceil((C.deadline-Date.now())/1000))} s</span></div>`
+     :`<p class="ctr">${t('oppTurnCo',{n:C.names[op]})}</p>`}
+    <div style="display:flex;flex-direction:column;gap:6px"><span class="label">${t('notesOf_you')}</span>
+      <div class="notes">${[0,1,2,3,4,5,6,7,8,9].map(d=>`<button data-n="${d}" class="n${C.notes[me][d]}">${d}<small>${['','✕','✓'][C.notes[me][d]]}</small></button>`).join('')}</div></div>
+    <div class="cols">
+      <div><span class="label">${t('guessesOf_you')}</span>${glist(C.hist[me])}</div>
+      <div><span class="label">${t('guessesOf',{n:C.names[op]})}</span>${glist(C.hist[op])}</div>
+    </div>`;
   }
-  if(st.both||st.list.length){
-    const gl=by=>glist(st.list.filter(x=>x.by===by).map(x=>typeof x.ex==='number'?x:{g:x.g,ex:'…',sum:'…'}));
-    body+=`<div class="cols"><div><span class="label">${ty('guessesOf',{n:esc(nm[d.host])},d.host===me)}</span>${gl(d.host)}</div><div><span class="label">${ty('guessesOf',{n:d.guest?esc(nm[d.guest]):t('opponentLow')},!!d.guest&&d.guest===me)}</span>${gl(d.guest)}</div></div>`;
-  }
-  body+=`<p class="msg">${esc(O.msg||'')}</p><div class="row" style="justify-content:center"><button class="btn ghost" id="olob">${t('allOnline')}</button></div>`;
-  T.innerHTML=head+body;
-  oBind(st);
+  T.innerHTML=cHeader()+body;
+  T.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;
+    if(k==='del')C.input.pop(); else if(k==='clr')C.input=[]; else if(C.input.length<CL&&!C.input.includes(+k))C.input.push(+k);
+    renderC();});
+  T.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{const d=+b.dataset.n,n=C.notes[me];n[d]=(n[d]+1)%3;renderC();});
+  const s=$('#cset'); if(s) s.onclick=()=>{ if(C.input.length!==CL) return; C.sentCode=C.input.slice(); act('cs',C.sentCode); C.input=[]; renderC(); };
+  const r=$('#crand'); if(r) r.onclick=()=>{C.input=pick(CODES).slice();renderC();};
+  const g=$('#cgo'); if(g) g.onclick=()=>{ if(C.input.length!==CL) return; const n=C.hist[me].length; C.sentN=n; C.deadline=null; act('cg',C.input.slice(),n); renderC(); };
 }
-
-function oSetupHTML(st){
-  if(st.role==='spect') return '';
-  if(O.data.commits&&O.data.commits[ON.uid]) return `<p class="ctr">${t('codeReady')}${O.mycode?`: <span class="mycode">${O.mycode.code.join('')}</span>`:''}. ${O.data.guest?t('waitOppCode'):''}</p>`;
-  return `<p class="ctr">${t('chooseCodeOnline',{cl:CL})}</p>${keypad(O.input,'ok')}
-  <div class="row" style="justify-content:center"><button class="btn" id="oset" ${O.input.length===CL?'':'disabled'}>${t('confirmCode')}</button><button class="btn ghost" id="orand">${t('randomCode')}</button></div>`;
-}
-
-function oBind(st){
-  T.querySelectorAll('[data-ok]').forEach(b=>b.onclick=()=>{const k=b.dataset.ok;
-    if(k==='del')O.input.pop(); else if(k==='clr')O.input=[]; else if(O.input.length<CL&&!O.input.includes(+k))O.input.push(+k);
-    oRender();});
-  T.querySelectorAll('[data-on]').forEach(b=>b.onclick=()=>{const x=+b.dataset.on;O.notes[x]=(O.notes[x]+1)%3;oRender();});
-  const q=id=>document.getElementById(id);
-  if(q('olob')) q('olob').onclick=oLobby;
-  if(q('ocopy')) q('ocopy').onclick=async()=>{const i=q('olink');try{await navigator.clipboard.writeText(i.value);q('ocopy').textContent=t('copied');}catch(e){i.select();}};
-  if(q('orand')) q('orand').onclick=()=>{O.input=pick(CODES).slice();oRender();};
-  if(q('oset')) q('oset').onclick=async()=>{
-    const code=O.input.slice(), salt=rid(16), id=O.id;
-    try{
-      await ON.db.doc(`data/users/${ON.uid}/co-${id}`).set({code,salt});
-      O.mycode={code,salt}; O.input=[];
-      await ON.db.doc('matches/'+id).update({commits:{[ON.uid]:await sha(code.join('')+':'+salt)}});
-    }catch(e){O.msg=t('cantSave');oRender();}
-  };
-  if(q('ogo')) q('ogo').onclick=async()=>{
-    const g=O.input.slice(); O.input=[];
-    try{ await ON.db.doc('matches/'+O.id).update({g:{[st.next]:{by:ON.uid,g}}}); }catch(e){O.msg=t('notSent');oRender();}
-  };
-  if(q('ojoin')) q('ojoin').onclick=async()=>{
-    const ref=ON.db.doc('matches/'+O.id);
-    try{
-      const l=await ref.acquire({holder:ON.uid,ttlMs:5000});
-      if(!l.acquired){O.msg=t('someoneJoining');return oRender();}
-      const s=await ref.get();
-      if(s.exists&&!s.data().guest) await ref.update({guest:ON.uid,open:false});
-    }catch(e){O.msg=t('cantJoin');oRender();}
-  };
-}
-
 
 // ================= MERCATO DEI BUGIARDI =================
 let M=null, mtimed=true;
@@ -1485,7 +1783,7 @@ function mNew(mode){
   const deck=shuffle(ALL.flatMap(v=>[v,v,v]));
   const h0=deck.splice(0,MHAND), h1=deck.splice(0,MHAND);
   M={mode,names:pn(mode),deck,hands:[h0,h1],coins:[MSTART,MSTART],
-     stalls:[[],[]],discard:[],seller:0,phase:mode==='2p'?'coverSell':'sell',offer:null,sel:null,decl:null,last:null,deadline:null,thinking:false};
+     stalls:[[],[]],discard:[],seller:0,k:0,ready:[false,false],phase:mode==='2p'?'coverSell':'sell',offer:null,sel:null,decl:null,last:null,deadline:null,thinking:false};
   markGame('mb'); renderM(); T.scrollIntoView({behavior:'smooth',block:'start'});
 }
 
@@ -1509,10 +1807,11 @@ function mIntro(){
 }
 
 const mCpu=p=>M.mode==='cpu'&&p===1;
+const mAway=p=>away(M.mode,p);
 function stallHTML(p){
   const st=M.stalls[p].slice().sort((a,b)=>a-b), ser=series(st)||[];
   let mark=M.phase==='result'&&M.arrived&&M.arrived.p===p?M.arrived.v:null;
-  return `<div style="display:flex;flex-direction:column;gap:6px;min-width:0"><span class="label">${ty('stallOf',{n:M.names[p]},M.mode==='cpu'&&p===0)}</span>
+  return `<div style="display:flex;flex-direction:column;gap:6px;min-width:0"><span class="label">${ty('stallOf',{n:M.names[p]},youP(M.mode,p))}</span>
     <div class="stall">${st.length?st.map(v=>{const nw=v===mark;if(nw)mark=null;return `<span class="pc ${ser.includes(v)?'ser':''} ${nw?'arr':''}" ${nw?`title="${t('justArrived')}"`:''}>${v}</span>`;}).join(''):`<span class="label">${t('empty')}</span>`}</div></div>`;
 }
 function mHeader(){
@@ -1528,7 +1827,7 @@ function renderM(){
   if(!M){mIntro();return;}
   const s=M.seller, b=1-s, ph=M.phase;
   const actor=ph==='sell'?s:b;
-  if((ph==='sell'||ph==='buy')&&mtimed&&!mCpu(actor)&&!M.deadline) M.deadline=Date.now()+MSECS*1000;
+  if((ph==='sell'||ph==='buy')&&(mtimed||M.mode==='on')&&!mAway(actor)&&!M.deadline&&M.sentK!==M.k) M.deadline=Date.now()+MSECS*1000;
   let body='';
   if(ph==='coverSell'||ph==='coverBuy'){
     const p=ph==='coverSell'?s:b;
@@ -1536,36 +1835,36 @@ function renderM(){
       <p class="lede">${ph==='coverSell'?t('nowSells',{n:M.names[p]}):t('preparedOffer',{n:M.names[s]})}</p>
       <button class="btn" id="mready">${t('iAmShow',{n:M.names[p]})}</button></div>`;
   } else if(ph==='sell'){
-    if(mCpu(s)) body=`<p class="ctr">${t('cpuChoosesOffer')}</p>`;
+    if(mAway(s)) body=mCpu(s)?`<p class="ctr">${t('cpuChoosesOffer')}</p>`:`<p class="ctr">${t('oppSells',{n:M.names[s]})}</p><div style="display:flex;flex-direction:column;gap:6px;align-items:center"><span class="label">${t('yourHand')}</span><div class="stall">${M.hands[b].slice().sort((x,y)=>x-y).map(v=>`<span class="pc">${v}</span>`).join('')||`<span class="label">${t('empty')}</span>`}</div></div>`;
     else {
       const h=M.hands[s];
-      body=`<p class="ctr">${ty('sellPrompt',{s:M.names[s],b:M.names[b]},M.mode==='cpu')}</p>
+      body=`<p class="ctr">${M.mode==='on'?t('sellPromptOn',{b:M.names[b]}):ty('sellPrompt',{s:M.names[s],b:M.names[b]},M.mode==='cpu')}</p>
       <div class="hand" style="grid-template-columns:repeat(${Math.max(h.length,4)},minmax(0,1fr));max-width:${Math.max(h.length,4)*80}px">${h.map((v,i)=>`<button class="hc ${M.sel===i?'sel':''}" data-mh="${i}" aria-label="${t('cardN',{n:v})}">${v}</button>`).join('')}</div>
       <div style="display:flex;flex-direction:column;gap:6px;align-items:center"><span class="label">${t('declareIs')}</span>
         <div class="keys" style="grid-template-columns:repeat(9,minmax(0,1fr))">${ALL.map(v=>`<button data-md="${v}" aria-pressed="${M.decl===v}">${v}</button>`).join('')}</div></div>
-      <div class="row" style="justify-content:center"><button class="btn" id="moffer" ${M.sel!==null&&M.decl?'':'disabled'}>${M.sel!==null&&M.decl?(M.hands[s][M.sel]===M.decl?t('offerTruth'):t('offerLie')):t('offerCard')}</button>${mTimer()}</div>`;
+      <div class="row" style="justify-content:center"><button class="btn" id="moffer" ${M.sel!==null&&M.decl&&M.sentK!==M.k?'':'disabled'}>${M.sel!==null&&M.decl?(M.hands[s][M.sel]===M.decl?t('offerTruth'):t('offerLie')):t('offerCard')}</button>${mTimer()}</div>`;
     }
   } else if(ph==='buy'){
     const d=M.offer.decl;
-    if(mCpu(b)) body=`<div class="stage"><div class="card back"><span class="num">?</span><span class="lab">${t('declares',{d})}</span></div></div><p class="ctr">${t('cpuEvaluates')}</p>`;
+    if(mAway(b)) body=`<div class="stage"><div class="card back"><span class="num">?</span><span class="lab">${t('declares',{d})}</span></div></div><p class="ctr">${mCpu(b)?t('cpuEvaluates'):t('oppDecides',{n:M.names[b]})}</p>`;
     else body=`<div class="stage"><div class="card back"><span class="num">?</span><span class="lab">${t('declares',{d})}</span></div></div>
-      <p class="ctr">${ty('saysIs',{s:M.names[s],d,b:M.names[b]},M.mode==='cpu')}</p>
+      <p class="ctr">${M.mode==='on'?t('saysIsOn',{s:M.names[s],d}):ty('saysIs',{s:M.names[s],d,b:M.names[b]},M.mode==='cpu')}</p>
       <div class="row" style="justify-content:center"><button class="btn" id="mbuy" ${M.coins[b]>=d?'':'disabled'}>${t('buyFor',{d})}</button><button class="btn ghost" id="mcall">${t('liar')}</button><button class="btn ghost" id="mleave">${t('leave1')}</button>${mTimer()}</div>
       <div style="display:flex;flex-direction:column;gap:6px;align-items:center"><span class="label">${t('yourHand')}</span><div class="stall">${M.hands[b].slice().sort((x,y)=>x-y).map(v=>`<span class="pc">${v}</span>`).join('')||`<span class="label">${t('empty')}</span>`}</div></div>`;
   } else if(ph==='result'){
     const L=M.last;
     body=`<div class="stage"><div class="card ${L.card===L.decl?'':'c2'}"><span class="num">${L.card}</span><span class="lab">${t('declared',{d:L.decl})}</span></div></div>
       <div class="verdict"><span class="big ${L.card!==L.decl?'flip':''}">${L.card===L.decl?t('wasTruth'):t('wasLie')}</span><span class="label">${V(L.msg)}</span></div>
-      <div class="row" style="justify-content:center"><button class="btn" id="mnext">${mOver()?t('seeResult'):t('next')}</button></div>`;
+      <div class="row" style="justify-content:center">${M.mode==='on'&&MT&&M.ready[MT.me]?`<span class="label">${t('waitFor',{n:M.names[1-MT.me]})}</span>`:`<button class="btn" id="mnext">${mOver()?t('seeResult'):t('next')}</button>`}</div>`;
   } else {
     if(M.mode==='cpu'&&!M.rec){M.rec=true;recordResult('mb',mlevel,M.winner);}
-    body=`<div class="cover" style="padding:12px"><div class="eyebrow">${t('gameOver')}</div><h2>${M.winner<0?t('tie'):M.mode==='cpu'?(M.winner===0?t('youWon'):t('cpuWon')):t('wins',{n:M.names[M.winner]})}</h2><p class="lede">${V(M.why)}</p>
+    body=`<div class="cover" style="padding:12px"><div class="eyebrow">${t('gameOver')}</div><h2>${wmsg(M.mode,M.winner,M.names)}</h2><p class="lede">${V(M.why)}</p>
       <div class="row" style="justify-content:center"><button class="btn" id="magain">${t('rematch')}</button><button class="btn ghost" id="mmenu">${t('btnRules')}</button></div></div>`;
   }
   const disc=M.discard.length?`<div style="display:flex;flex-direction:column;gap:6px"><span class="label">${t('discards')}</span><div class="stall">${M.discard.slice().sort((a,b)=>a-b).map(v=>`<span class="pc dim">${v}</span>`).join('')}</div></div>`:'';
   const showBoard=!(ph==='coverSell'||ph==='coverBuy');
   T.innerHTML=mHeader()+body+(showBoard?`<div class="cols">${stallHTML(0)}${stallHTML(1)}</div>${disc}`:'')
-    +(ph==='end'?'':`<div class="row">${M.mode==='cpu'?lvSeg(mlevel,'mlv'):''}<span class="label">${t('time')}</span><div class="seg" role="group" aria-label="${t('time')}"><button data-mt="1" aria-pressed="${mtimed}">${t('perMove',{s:MSECS})}</button><button data-mt="0" aria-pressed="${!mtimed}">${t('off')}</button></div></div>`);
+    +(ph==='end'||M.mode==='on'?'':`<div class="row">${M.mode==='cpu'?lvSeg(mlevel,'mlv'):''}<span class="label">${t('time')}</span><div class="seg" role="group" aria-label="${t('time')}"><button data-mt="1" aria-pressed="${mtimed}">${t('perMove',{s:MSECS})}</button><button data-mt="0" aria-pressed="${!mtimed}">${t('off')}</button></div></div>`);
   bindM();
   if((ph==='sell'&&mCpu(s))||(ph==='buy'&&mCpu(b))){ if(!M.thinking){M.thinking=true;setTimeout(ph==='sell'?cpuSell:cpuBuy,900);} }
 }
@@ -1577,11 +1876,12 @@ function bindM(){
   T.querySelectorAll('[data-mlv]').forEach(x=>x.onclick=()=>{mlevel=x.dataset.mlv;try{localStorage.setItem('mb-level',mlevel)}catch(e){}renderM();});
   T.querySelectorAll('[data-mt]').forEach(x=>x.onclick=()=>{mtimed=x.dataset.mt==='1';try{localStorage.setItem('mb-time',mtimed?'1':'0')}catch(e){}M.deadline=null;renderM();});
   if(q('mready')) q('mready').onclick=()=>{M.phase=M.phase==='coverSell'?'sell':'buy';renderM();};
-  if(q('moffer')) q('moffer').onclick=()=>mOffer(M.sel,M.decl);
-  if(q('mbuy')) q('mbuy').onclick=()=>mResolve('buy');
-  if(q('mcall')) q('mcall').onclick=()=>mResolve('call');
-  if(q('mleave')) q('mleave').onclick=()=>mResolve('leave');
-  if(q('mnext')) q('mnext').onclick=mNext;
+  const on=M.mode==='on', snd=(...a)=>{M.sentK=M.k;M.deadline=null;act(...a);renderM();};
+  if(q('moffer')) q('moffer').onclick=()=>on?snd('mo',M.sel,M.decl,M.k):mOffer(M.sel,M.decl);
+  if(q('mbuy')) q('mbuy').onclick=()=>on?snd('mr','buy',M.k):mResolve('buy');
+  if(q('mcall')) q('mcall').onclick=()=>on?snd('mr','call',M.k):mResolve('call');
+  if(q('mleave')) q('mleave').onclick=()=>on?snd('mr','leave',M.k):mResolve('leave');
+  if(q('mnext')) q('mnext').onclick=()=>on?act('mn',M.k):mNext();
   if(q('magain')) q('magain').onclick=()=>mNew(M.mode);
   if(q('mmenu')) q('mmenu').onclick=()=>{M=null;renderM();};
 }
@@ -1589,7 +1889,7 @@ function bindM(){
 function mOffer(i,decl){
   const s=M.seller, card=M.hands[s][i];
   M.hands[s].splice(i,1);
-  M.offer={card,decl}; M.sel=null; M.decl=null; M.deadline=null; M.thinking=false;
+  M.offer={card,decl}; M.sel=null; M.decl=null; M.deadline=null; M.thinking=false; M.k++;
   M.phase=M.mode==='2p'?'coverBuy':'buy';
   renderM();
 }
@@ -1603,7 +1903,7 @@ function mResolve(ch){
     else{n=pay(b,s,MPEN);M.stalls[s].push(card);M.arrived={p:s,v:card};k='callWrong';}
   } else {n=pay(b,s,1);M.discard.push(card);k='leave';}
   const cpuM=M.mode==='cpu', msg=()=>MBMSG[LANG]({k,s,b,n,card,cpu:cpuM,nm:M.names});
-  M.last={card,decl,ch,msg}; M.offer=null; M.deadline=null; M.thinking=false;
+  M.last={card,decl,ch,msg}; M.offer=null; M.deadline=null; M.thinking=false; M.k++; M.resAt=Date.now(); M.ready=[false,false];
   if(M.deck.length) M.hands[s].push(M.deck.pop());
   M.phase='result'; renderM();
 }
@@ -1612,7 +1912,7 @@ function mNext(){
   const a=series(M.stalls[0]),b=series(M.stalls[1]);
   if(a||b){
     M.winner=a&&b?-1:a?0:1;
-    const ser=(a||b).join(', ');M.why=()=>M.winner<0?t('bothSeries'):ty('completedSeries',{n:M.names[M.winner],s:ser},M.mode==='cpu'&&M.winner===0);
+    const ser=(a||b).join(', ');M.why=()=>M.winner<0?t('bothSeries'):ty('completedSeries',{n:M.names[M.winner],s:ser},youP(M.mode,M.winner));
     M.phase='end'; return renderM();
   }
   if(!M.hands[0].length&&!M.hands[1].length){
@@ -1621,7 +1921,7 @@ function mNext(){
     M.phase='end'; return renderM();
   }
   let ns=1-M.seller; if(!M.hands[ns].length) ns=M.seller;
-  M.seller=ns; M.phase=M.mode==='2p'?'coverSell':'sell'; renderM();
+  M.seller=ns; M.k++; M.phase=M.mode==='2p'?'coverSell':'sell'; renderM();
 }
 
 // Computer venditore: offre la carta che aiuta meno te, e spesso mente con un valore che ti farebbe gola
@@ -1663,6 +1963,10 @@ setInterval(()=>{
   const left=Math.max(0,Math.ceil((M.deadline-Date.now())/1000));
   const el=document.getElementById('mtimer'); if(el){el.textContent=left+' s';el.classList.toggle('low',left<=10);}
   if(left<=0){ M.deadline=null;
+    if(M.mode==='on'){ if(!MT||M.sentK===M.k) return; M.sentK=M.k;
+      if(M.phase==='sell'&&M.seller===MT.me){const i=M.sel!==null?M.sel:Math.floor(Math.random()*M.hands[M.seller].length);act('mo',i,M.decl||M.hands[M.seller][i],M.k);}
+      else if(M.phase==='buy'&&M.seller!==MT.me) act('mr','leave',M.k);
+      renderM(); return; }
     if(M.phase==='sell'){const i=M.sel!==null?M.sel:Math.floor(Math.random()*M.hands[M.seller].length);mOffer(i,M.decl||M.hands[M.seller][i]);}
     else if(M.phase==='buy') mResolve('leave'); }
 },250);
@@ -1748,20 +2052,24 @@ document.querySelectorAll('.game[data-game] button').forEach(b=>b.addEventListen
 markGame('rib');
 
 
-window.addEventListener('hashchange',()=>{const h=location.hash;if(h.startsWith('#co-')&&ON.db&&ON.uid&&(!O||O.id!==h.slice(4)))oOpen(h.slice(4));});
 $('#go-co-cpu').onclick=()=>cNew('cpu');
 $('#go-co-2p').onclick=()=>cNew('2p');
 $('#go-filo-cpu').onclick=()=>fNew('cpu');
 $('#go-filo-2p').onclick=()=>fNew('2p');
 $('#go-filo-rules').onclick=()=>{oClose();G=null;F=null;C=null;M=null;fIntro();T.scrollIntoView({behavior:'smooth',block:'start'});};
 $('#go-cpu').onclick=()=>newGame('cpu');
+ONGAMES.forEach(g=>{$('#go-'+g+'-on').onclick=()=>onlineIntro(g);});
+render=withBar(render); renderC=withBar(renderC); renderM=withBar(renderM); renderF=withBar(renderF);
+window.addEventListener('pagehide',()=>{mmStop();netQuit(true);});
 $('#go-2p').onclick=()=>newGame('2p');
 function setLang(l){
   if(!LANGS.includes(l)||l===LANG) return;
   LANG=l; try{localStorage.setItem('sdp-lang',l)}catch(e){}
   [G,F,C,M].forEach(o=>{if(o) o.names=pn(o.mode);});
+  if(MM){applyStatic();renderSearch();renderBoard();return;}
+  if(OSCR&&!onObj()){applyStatic();onlineIntro(OSCR);renderBoard();return;}
   applyStatic();
-  if(O) oRender(); else if(ACTIVE==='filo') renderF(); else if(ACTIVE==='co') renderC(); else if(ACTIVE==='mb') renderM(); else render();
+  if(ACTIVE==='filo') renderF(); else if(ACTIVE==='co') renderC(); else if(ACTIVE==='mb') renderM(); else render();
   renderBoard();
 }
 document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
