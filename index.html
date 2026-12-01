@@ -1,0 +1,1774 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta property="og:image" content="thumb.png">
+</head>
+<body>
+<title>Sala delle Prove</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="artifact-thumbnail" href="thumb.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: una sala da gioco notturna. Insegna in alto, quattro "tavoli" (i giochi) in fila, e sotto il tavolo verde dove si gioca.
+   Look unico scuro e voluto: panno verde, ottone, carte color avorio. */
+:root{
+  --bg:#0b1412; --felt:#10201c; --panel:#142722; --panel2:#1b332d; --line:#2a463e; --line2:#3a5d53;
+  --fg:#efe9dc; --muted:#9fb3aa; --brass:#e4b75e; --brass-ink:#1d1606;
+  --paper:#f3ecdc; --ink:#1c2522;
+  --p1:#7cc3f0; --p2:#f28e7d; --flip:#f2cd62;
+  --p1-ink:#1d6597; --p2-ink:#b2402f;
+  --f-display:"Big Shoulders Display", "Arial Narrow", "Roboto Condensed", sans-serif;
+  --f-body:"Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{background:var(--bg) radial-gradient(1200px 600px at 50% -200px, #17302a 0%, transparent 70%) no-repeat;color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.55;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:28px 56px}
+.wrap{max-width:1040px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1;text-transform:uppercase;letter-spacing:.01em}
+h2{font-size:1.9rem;font-weight:900}
+h3{font-size:1.2rem;font-weight:700}
+p{margin:0}
+.lede{color:var(--muted);max-width:62ch}
+.eyebrow{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--brass)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+
+/* Insegna */
+.marquee{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 32px;align-items:end;padding-bottom:22px;border-bottom:1px solid var(--line)}
+.marquee h1{font-size:clamp(3rem,11vw,6.4rem);font-weight:900;letter-spacing:-.005em;line-height:.86}
+.marquee h1 em{font-style:normal;color:var(--brass)}
+.marquee .lede{margin-top:14px}
+.tally{display:flex;gap:22px;font-family:var(--f-mono);font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.12em}
+.tally b{display:block;font-family:var(--f-display);font-size:2.2rem;line-height:1;color:var(--fg);letter-spacing:0}
+@media (max-width:640px){.marquee{grid-template-columns:1fr}.tally{gap:18px}}
+.side{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;gap:18px;align-self:stretch}
+.seg.lang button{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.1em;padding:6px 11px}
+@media (max-width:640px){.side{align-items:flex-start;flex-direction:column-reverse}}
+:root[lang=fr] .marquee h1,:root[lang=de] .marquee h1{line-height:.98}
+
+/* Tavoli dei giochi */
+.games{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media (max-width:960px){.games{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.games{grid-template-columns:1fr}}
+.game{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.game .emb{height:84px;border-radius:10px;background:var(--felt);border:1px solid var(--line);display:grid;place-items:center;overflow:hidden}
+.game .emb svg{width:100%;height:100%;display:block}
+.game.active{border-color:var(--brass);box-shadow:0 0 0 1px var(--brass) inset}
+.game.soon{opacity:.62}
+.game h2{font-size:1.75rem}
+.game p{color:var(--muted);font-size:.88rem}
+.meta{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-family:var(--f-mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border-radius:99px;border:1px solid var(--line2);color:var(--muted)}
+.tag.hot{border-color:var(--brass);color:var(--brass)}
+.game .row{margin-top:auto}
+.game .btn{padding:8px 12px;font-size:.88rem}
+
+.btn{background:var(--brass);color:var(--brass-ink);border:0;border-radius:999px;padding:10px 18px;font-weight:700;letter-spacing:.01em}
+.btn:hover:not(:disabled){filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--line2)}
+.btn.ghost:hover:not(:disabled){border-color:var(--brass);filter:none}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+
+/* Tavolo di gioco */
+.table{position:relative;background:var(--felt) radial-gradient(circle at 50% 0%, #1a3a32 0%, transparent 65%);border:1px solid var(--line2);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:20px;box-shadow:0 0 0 6px var(--panel), 0 0 0 7px var(--line), 0 24px 60px -30px #000}
+.table:empty{display:none}
+.rules{display:grid;gap:10px;color:var(--muted);font-size:.95rem;padding-left:1.1em;margin:0;max-width:70ch}
+.rules li::marker{color:var(--brass)}
+.rules b{color:var(--fg)}
+.score{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:stretch}
+.pl{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-width:0}
+.pl .n{font-size:.8rem;font-weight:600;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:uppercase;letter-spacing:.06em}
+.pl .v{font-family:var(--f-display);font-size:2.2rem;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.05}
+.pl.a .v{color:var(--p1)} .pl.b .v{color:var(--p2)} .pl.b{text-align:right}
+.pl.on{border-color:var(--brass);box-shadow:0 0 0 1px var(--brass) inset}
+.mid{display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--f-mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:center}
+.mid strong{font-family:var(--f-display);font-size:1.5rem;letter-spacing:.02em;color:var(--fg)}
+
+/* Carte (Ribaltone) */
+.stage{display:flex;gap:18px;align-items:center;justify-content:center;flex-wrap:wrap}
+.card{width:96px;aspect-ratio:5/7;max-width:100%;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-family:var(--f-display);font-weight:900;background:var(--paper);color:var(--ink);border:1px solid var(--paper);box-shadow:0 10px 24px -12px #000}
+.card .num{font-size:3.4rem;line-height:1}
+.card .lab{font-family:var(--f-mono);font-weight:500;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;opacity:.65;margin-top:4px}
+.card.prize{background:var(--brass);color:var(--brass-ink);border-color:var(--brass)}
+.card.c1{color:var(--p1-ink);box-shadow:0 0 0 3px var(--p1), 0 10px 24px -12px #000} .card.c2{color:var(--p2-ink);box-shadow:0 0 0 3px var(--p2), 0 10px 24px -12px #000}
+.card.win{outline:3px solid var(--flip);outline-offset:4px}
+.pot{font-family:var(--f-mono);font-size:.85rem;color:var(--flip);text-align:center}
+.verdict{text-align:center;display:flex;flex-direction:column;gap:6px;align-items:center}
+.verdict .big{font-family:var(--f-display);font-size:1.9rem;font-weight:900;text-transform:uppercase}
+.verdict .flip{color:var(--flip)}
+.hand{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px;width:100%;max-width:640px;margin:0 auto}
+.hc{aspect-ratio:5/7;border-radius:8px;border:1px solid var(--paper);background:var(--paper);color:var(--ink);font-family:var(--f-display);font-size:1.7rem;font-weight:900;padding:0}
+.hc:hover:not(:disabled){transform:translateY(-4px)}
+.hc:disabled{opacity:.14;cursor:default}
+.hc.sel{background:var(--brass);border-color:var(--brass);color:var(--brass-ink);transform:translateY(-6px)}
+@media (prefers-reduced-motion:no-preference){.hc{transition:transform .14s ease}}
+.mini{display:flex;gap:4px;flex-wrap:wrap}
+.mini span{width:24px;height:30px;border-radius:4px;display:grid;place-items:center;font-family:var(--f-mono);font-size:.8rem;background:var(--panel);border:1px solid var(--line)}
+.mini span.used{opacity:.22;text-decoration:line-through}
+.label{font-size:.82rem;color:var(--muted)}
+.hist{overflow-x:auto}
+.hist table{border-collapse:collapse;width:100%;font-family:var(--f-mono);font-size:.8rem;font-variant-numeric:tabular-nums}
+.hist th,.hist td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+.hist th{color:var(--muted);font-weight:500;text-transform:uppercase;font-size:.68rem;letter-spacing:.08em}
+.cover{text-align:center;padding:36px 10px;display:flex;flex-direction:column;gap:14px;align-items:center}
+.cover h2{font-size:2.4rem}
+.seg{display:inline-flex;border:1px solid var(--line2);border-radius:999px;overflow:hidden}
+.seg button{background:transparent;border:0;padding:7px 14px;color:var(--muted);font-size:.85rem}
+.seg button[aria-pressed="true"]{background:var(--brass);color:var(--brass-ink);font-weight:700}
+.foot{color:var(--muted);font-size:.8rem;border-top:1px solid var(--line);padding-top:16px}
+.timer{font-family:var(--f-mono);font-variant-numeric:tabular-nums;font-size:.95rem;padding:5px 12px;border-radius:99px;border:1px solid var(--line2);color:var(--fg)}
+.timer.low{color:var(--bg);background:var(--p2);border-color:var(--p2)}
+
+/* Filo Teso */
+.fboard{position:relative;width:min(100%,400px);aspect-ratio:1;max-width:100%;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(6,1fr);background:var(--bg);border:1px solid var(--line2);border-radius:12px;touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden;margin:0 auto}
+.fboard.s9{width:min(100%,560px)} .fboard.s12{width:min(100%,640px)}
+.fboard.s9 .disc{font-size:clamp(.7rem,2.8vw,1.05rem);width:74%}
+.fboard.s12 .disc{font-size:clamp(.6rem,2.2vw,.95rem);width:78%}
+.fc{box-shadow:inset 0 0 0 .5px var(--line);display:grid;place-items:center;position:relative}
+.fc.wall{background:repeating-linear-gradient(45deg,var(--line2) 0 3px,var(--panel) 3px 8px)}
+.fboard.placing .fc:not(.wall){cursor:pointer}
+.fboard.placing .fc:not(.wall):hover{background:var(--panel)}
+.disc{position:relative;z-index:2;width:68%;aspect-ratio:1;border-radius:50%;background:var(--dc);color:var(--ink);display:grid;place-items:center;font-family:var(--f-mono);font-weight:700;font-size:clamp(.85rem,3.6vw,1.2rem);box-shadow:0 2px 0 rgba(0,0,0,.35)}
+.disc.new{box-shadow:0 0 0 3px var(--fg)}
+.disc.ghost{background:var(--bg);color:var(--dc);border:2px dashed var(--dc)}
+.disc.last{box-shadow:0 0 0 2px var(--brass)}
+.fboard svg{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.fboard polyline{fill:none;stroke-width:.34;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
+.pal{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.pal button{border:2px solid transparent;border-radius:99px;padding:4px 10px;background:var(--panel);font-family:var(--f-mono);display:flex;gap:6px;align-items:center}
+.pal button[aria-pressed="true"]{border-color:var(--fg)}
+.pal button:disabled{opacity:.3;cursor:default}
+.pal .dot{width:14px;height:14px;border-radius:50%;background:var(--dc)}
+.fstat{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;font-family:var(--f-mono);font-size:.82rem}
+.fstat span{padding:2px 8px;border-radius:6px;border:1px solid var(--line2)}
+.fstat .ok{border-color:var(--p1);color:var(--p1)}
+.msg{color:var(--p2);text-align:center;min-height:1.4em}
+.ctr{text-align:center}
+.board{display:flex;flex-direction:column;gap:16px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}
+.bhead{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:end}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tabs button{border:1px solid var(--line2);background:transparent;border-radius:999px;padding:5px 12px;font-size:.82rem;color:var(--muted)}
+.tabs button[aria-pressed="true"]{background:var(--brass);border-color:var(--brass);color:var(--brass-ink);font-weight:700}
+.lbwrap{overflow-x:auto}
+.lb{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:.9rem}
+.lb th{font-family:var(--f-mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:500;padding:6px 8px;border-bottom:1px solid var(--line2);text-align:center}
+.lb td{padding:8px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+.lb td:first-child{color:var(--muted);font-family:var(--f-mono)}
+.lb tr.me td{color:var(--brass)}
+.lb b{font-family:var(--f-display);font-size:1.25rem}
+.stall{display:flex;gap:4px;flex-wrap:wrap;min-height:42px;align-items:center}
+.pc{width:30px;height:42px;border-radius:5px;background:var(--paper);color:var(--ink);font-family:var(--f-display);font-weight:900;font-size:1.25rem;display:grid;place-items:center}
+.pc.ser{box-shadow:0 0 0 2px var(--flip)}
+.pc.dim{opacity:.45}
+.pc.arr{outline:2px solid var(--brass);outline-offset:2px}
+.card.back{background:repeating-linear-gradient(45deg,var(--panel2) 0 6px,var(--panel) 6px 12px);border:2px solid var(--brass);color:var(--brass)}
+.card.back .lab{opacity:1}
+.keys button[aria-pressed="true"]{background:var(--brass);color:var(--brass-ink);border-color:var(--brass)}
+
+/* Codice Ombra */
+.slots{display:flex;gap:8px;justify-content:center}
+.slot{width:min(58px,17vw);height:70px;border-radius:10px;border:1px solid var(--line2);background:var(--bg);font-family:var(--f-display);font-size:2.6rem;font-weight:900;display:grid;place-items:center}
+.slot.f{border-color:var(--brass);color:var(--brass)}
+.keys{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;width:100%;max-width:400px;margin:0 auto}
+.keys button{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:10px 0;font-family:var(--f-mono);font-size:1.2rem;font-weight:700}
+.keys button:disabled{opacity:.25;cursor:default}
+.keys button:hover:not(:disabled){border-color:var(--brass)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.cols>div{min-width:0;display:flex;flex-direction:column;gap:6px}
+.glist{display:flex;flex-direction:column;gap:4px;font-family:var(--f-mono);font-size:.88rem;font-variant-numeric:tabular-nums}
+.glist div{display:flex;gap:10px;align-items:center;padding:5px 10px;border-radius:8px;background:var(--panel);border:1px solid var(--line)}
+.glist .g{font-size:1.05rem;letter-spacing:.2em;min-width:4ch}
+.glist .ex{color:var(--p1)} .glist .sm{color:var(--flip)} .glist .ok{color:var(--ink);background:var(--p1);padding:0 6px;border-radius:4px}
+.notes{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+.notes button{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:6px 0 4px;font-family:var(--f-mono);display:flex;flex-direction:column;align-items:center;line-height:1.1}
+.notes small{font-size:.7rem;color:var(--muted);min-height:1em}
+.notes .n1{opacity:.4} .notes .n1 small{color:var(--p2)}
+.notes .n2{border-color:var(--p1)} .notes .n2 small{color:var(--p1)}
+.mycode{font-family:var(--f-mono);letter-spacing:.25em;font-size:1.05rem;color:var(--brass)}
+@media (max-width:480px){.card{width:76px}.card .num{font-size:2.6rem}.hc{font-size:1.2rem}.pl .v{font-size:1.6rem}.table{padding:14px;border-radius:16px}.score{gap:6px}.mid strong{font-size:1.1rem}}
+</style>
+
+<div class="wrap">
+  <header class="marquee">
+    <div>
+      <div class="eyebrow" data-i18n="eyebrowTop">Logica · bluff · deduzione</div>
+      <h1 data-i18n="h1">Sala delle<br><em>Prove</em></h1>
+      <p class="lede" data-i18n="lede">Giochi brevi in cui vince chi legge meglio l'avversario. Da soli contro il computer oppure in due sullo stesso dispositivo.</p>
+    </div>
+    <div class="side">
+      <div class="seg lang" role="group" aria-label="Lingua" data-i18n-aria="langAria"><button data-lang="it" aria-pressed="true" title="Italiano">IT</button><button data-lang="en" aria-pressed="false" title="English">EN</button><button data-lang="fr" aria-pressed="false" title="Français">FR</button><button data-lang="de" aria-pressed="false" title="Deutsch">DE</button></div>
+      <div class="tally" aria-label="Riepilogo" data-i18n-aria="summary">
+        <div><b>4</b><span data-i18n="tGames">giochi</span></div>
+        <div><b>2</b><span data-i18n="tModes">modi di giocare</span></div>
+      </div>
+    </div>
+  </header>
+
+  <section class="games" aria-label="Giochi" data-i18n-aria="gamesAria">
+    <article class="game" data-game="rib">
+      <div class="emb" aria-hidden="true"><svg viewBox="0 0 200 84"><g transform="translate(62 12) rotate(-10)"><rect width="40" height="56" rx="5" fill="#f3ecdc"/><text x="20" y="38" text-anchor="middle" font-family="Big Shoulders Display, sans-serif" font-weight="900" font-size="30" fill="#1d6597">9</text></g><g transform="translate(112 16) rotate(9)"><rect width="40" height="56" rx="5" fill="#f3ecdc"/><text x="20" y="38" text-anchor="middle" font-family="Big Shoulders Display, sans-serif" font-weight="900" font-size="30" fill="#b2402f">4</text></g><path d="M58 64 C 40 40, 52 18, 70 14" fill="none" stroke="#f2cd62" stroke-width="2.5" stroke-linecap="round"/><path d="M64 10 L71 14 L66 20" fill="none" stroke="#f2cd62" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="meta"><span class="tag hot">Bluff</span><span class="tag" data-i18n="tagRounds">9 round</span></div>
+      <h2 data-i18n="g_rib">Ribaltone</h2>
+      <p data-i18n="d_rib">Nove carte a testa, nove premi. Vince la carta più alta, ma se esageri di 5 o più vince quella bassa.</p>
+      <div class="row"><button class="btn" id="go-cpu" data-i18n="btnCpu">Contro il computer</button><button class="btn ghost" id="go-2p" data-i18n="btn2p">In due</button><button class="btn ghost" id="go-rules" data-i18n="btnRules">Regole</button></div>
+    </article>
+    <article class="game" data-game="filo">
+      <div class="emb" aria-hidden="true"><svg viewBox="0 0 200 84"><g stroke="#2a463e" stroke-width="1">
+        <path d="M60 4V80M80 4V80M100 4V80M120 4V80M140 4V80M44 20H156M44 40H156M44 60H156"/></g>
+        <rect x="100" y="20" width="20" height="20" fill="#3a5d53"/><rect x="60" y="60" width="20" height="20" fill="#3a5d53"/>
+        <polyline points="70,30 70,50 90,50 90,70 130,70 130,30" fill="none" stroke="#7cc3f0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="70" cy="30" r="8" fill="#7cc3f0"/><circle cx="130" cy="30" r="8" fill="#7cc3f0"/><circle cx="150" cy="50" r="8" fill="#f28e7d"/></svg></div>
+      <div class="meta"><span class="tag hot" data-i18n="tagLogic">Logica</span><span class="tag" data-i18n="tagSizes">9×9 o 12×12</span></div>
+      <h2 data-i18n="g_filo">Filo Teso</h2>
+      <p data-i18n="d_filo">Posate dischi a turno: ogni coppia deve restare collegabile senza incroci. Quando pensi sia impossibile, sfida l'altro a dimostrarlo.</p>
+      <div class="row"><button class="btn" id="go-filo-cpu" data-i18n="btnCpu">Contro il computer</button><button class="btn ghost" id="go-filo-2p" data-i18n="btn2p">In due</button><button class="btn ghost" id="go-filo-rules" data-i18n="btnRules">Regole</button></div>
+    </article>
+    <article class="game" data-game="co">
+      <div class="emb" aria-hidden="true"><svg viewBox="0 0 200 84"><g font-family="Big Shoulders Display, sans-serif" font-weight="900" font-size="28" text-anchor="middle">
+        <rect x="31" y="20" width="24" height="34" rx="5" fill="#0b1412" stroke="#3a5d53"/><text x="43" y="47" fill="#9fb3aa">?</text>
+        <rect x="59" y="20" width="24" height="34" rx="5" fill="#0b1412" stroke="#e4b75e"/><text x="71" y="47" fill="#e4b75e">7</text>
+        <rect x="87" y="20" width="24" height="34" rx="5" fill="#0b1412" stroke="#3a5d53"/><text x="99" y="47" fill="#9fb3aa">?</text>
+        <rect x="115" y="20" width="24" height="34" rx="5" fill="#0b1412" stroke="#e4b75e"/><text x="127" y="47" fill="#e4b75e">2</text>
+        <rect x="143" y="20" width="24" height="34" rx="5" fill="#0b1412" stroke="#3a5d53"/><text x="155" y="47" fill="#9fb3aa">?</text></g>
+        <text x="100" y="74" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#9fb3aa" data-i18n="co_emb">2 al posto · somma 9</text></svg></div>
+      <div class="meta"><span class="tag hot" data-i18n="tagDed">Deduzione</span><span class="tag" data-i18n="tagDigits">5 cifre</span></div>
+      <h2 data-i18n="g_co">Codice Ombra</h2>
+      <p data-i18n="d_co">Nascondi un codice di 5 cifre diverse e scopri quello dell'avversario prima che lui scopra il tuo.</p>
+      <div class="row"><button class="btn" id="go-co-cpu" data-i18n="btnCpu">Contro il computer</button><button class="btn ghost" id="go-co-2p" data-i18n="btn2p">In due</button><button class="btn ghost" id="go-co-rules" data-i18n="btnRules">Regole</button></div>
+    </article>
+    <article class="game" data-game="mb">
+      <div class="emb" aria-hidden="true"><svg viewBox="0 0 200 84"><g transform="translate(80 14)"><rect width="40" height="56" rx="5" fill="#1b332d" stroke="#3a5d53"/><path d="M6 6h28v44H6z" fill="none" stroke="#2a463e" stroke-dasharray="3 3"/><text x="20" y="38" text-anchor="middle" font-family="Big Shoulders Display, sans-serif" font-weight="900" font-size="28" fill="#e4b75e">?</text></g></svg></div>
+      <div class="meta"><span class="tag hot">Bluff</span><span class="tag" data-i18n="tagCards">Carte e monete</span></div>
+      <h2 data-i18n="g_mb">Mercato dei Bugiardi</h2>
+      <p data-i18n="d_mb">Vendi carte coperte dichiarandone il valore. L'altro compra, lascia o ti accusa di mentire: vince chi fa per primo una serie di tre.</p>
+      <div class="row"><button class="btn" id="go-mb-cpu" data-i18n="btnCpu">Contro il computer</button><button class="btn ghost" id="go-mb-2p" data-i18n="btn2p">In due</button><button class="btn ghost" id="go-mb-rules" data-i18n="btnRules">Regole</button></div>
+    </article>
+  </section>
+
+  <section class="table" id="table" aria-live="polite"></section>
+
+  <section class="board" id="board" aria-label="Classifica" data-i18n-aria="lbAria"></section>
+
+  <p class="foot" data-i18n="foot">Versione 0.9. Le partite locali restano su questo dispositivo; le sfide online sono salvate con la pagina.</p>
+</div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const T=$('#table');
+
+// ================= LINGUA =================
+// Testi in [italiano, inglese, francese, tedesco]. L'italiano resta la lingua predefinita.
+const TR={"eyebrowTop":["Logica · bluff · deduzione","Logic · bluff · deduction","Logique · bluff · déduction","Logik · Bluff · Deduktion"],
+"h1":["Sala delle<br><em>Prove</em>","Hall of<br><em>Trials</em>","Salle des<br><em>Épreuves</em>","Halle der<br><em>Prüfungen</em>"],
+"lede":["Giochi brevi in cui vince chi legge meglio l'avversario. Da soli contro il computer oppure in due sullo stesso dispositivo.","Short games won by whoever reads their opponent best. Play alone against the computer or with two players on the same device.","Des jeux courts où gagne celui qui lit le mieux son adversaire. Seul contre l'ordinateur ou à deux sur le même appareil.","Kurze Spiele, in denen gewinnt, wer den Gegner am besten durchschaut. Allein gegen den Computer oder zu zweit am selben Gerät."],
+"summary":["Riepilogo","Summary","Résumé","Übersicht"],
+"tGames":["giochi","games","jeux","Spiele"],
+"tModes":["modi di giocare","ways to play","façons de jouer","Spielweisen"],
+"gamesAria":["Giochi","Games","Jeux","Spiele"],
+"langAria":["Lingua","Language","Langue","Sprache"],
+"tagLogic":["Logica","Logic","Logique","Logik"],
+"tagDed":["Deduzione","Deduction","Déduction","Deduktion"],
+"tagRounds":["9 round","9 rounds","9 manches","9 Runden"],
+"tagSizes":["9×9 o 12×12","9×9 or 12×12","9×9 ou 12×12","9×9 oder 12×12"],
+"tagDigits":["5 cifre","5 digits","5 chiffres","5 Ziffern"],
+"tagCards":["Carte e monete","Cards and coins","Cartes et pièces","Karten und Münzen"],
+"g_rib":["Ribaltone","Turnabout","Volte-face","Kehrtwende"],
+"g_filo":["Filo Teso","Taut Thread","Fil Tendu","Straffer Faden"],
+"g_co":["Codice Ombra","Shadow Code","Code Ombre","Schattencode"],
+"g_mb":["Mercato dei Bugiardi","Liars' Market","Marché des Menteurs","Lügnermarkt"],
+"d_rib":["Nove carte a testa, nove premi. Vince la carta più alta, ma se esageri di 5 o più vince quella bassa.","Nine cards each, nine prizes. The higher card wins, but overshoot by 5 or more and the lower one wins.","Neuf cartes chacun, neuf lots. La carte la plus haute gagne, mais si tu dépasses de 5 ou plus, c'est la plus basse qui l'emporte.","Neun Karten pro Person, neun Preise. Die höhere Karte gewinnt, doch liegt sie 5 oder mehr darüber, gewinnt die niedrigere."],
+"d_filo":["Posate dischi a turno: ogni coppia deve restare collegabile senza incroci. Quando pensi sia impossibile, sfida l'altro a dimostrarlo.","Take turns placing discs: every pair must stay connectable without crossings. When you think it can't be done, challenge the other to prove it.","Posez des disques à tour de rôle : chaque paire doit rester reliable sans croisement. Quand tu crois que c'est impossible, défie l'autre de le prouver.","Legt abwechselnd Scheiben: Jedes Paar muss ohne Kreuzungen verbindbar bleiben. Hältst du es für unmöglich, fordere den anderen heraus, es zu beweisen."],
+"d_co":["Nascondi un codice di 5 cifre diverse e scopri quello dell'avversario prima che lui scopra il tuo.","Hide a code of 5 different digits and crack your opponent's before they crack yours.","Cache un code de 5 chiffres différents et perce celui de l'adversaire avant qu'il ne perce le tien.","Verstecke einen Code aus 5 verschiedenen Ziffern und knacke den des Gegners, bevor er deinen knackt."],
+"d_mb":["Vendi carte coperte dichiarandone il valore. L'altro compra, lascia o ti accusa di mentire: vince chi fa per primo una serie di tre.","Sell face-down cards and declare their value. The other buys, passes or calls you a liar: the first to build a run of three wins.","Vends des cartes face cachée en annonçant leur valeur. L'autre achète, passe ou t'accuse de mentir : le premier à faire une suite de trois gagne.","Verkaufe verdeckte Karten und nenne ihren Wert. Der andere kauft, lehnt ab oder nennt dich Lügner: Wer zuerst eine Dreierreihe hat, gewinnt."],
+"btnCpu":["Contro il computer","Vs computer","Contre l'ordinateur","Gegen den Computer"],
+"btn2p":["In due","Two players","À deux","Zu zweit"],
+"btnRules":["Regole","Rules","Règles","Regeln"],
+"co_emb":["2 al posto · somma 9","2 in place · sum 9","2 bien placés · somme 9","2 richtig · Summe 9"],
+"lbAria":["Classifica","Leaderboard","Classement","Rangliste"],
+"foot":["Versione 0.9. Le partite locali restano su questo dispositivo; le sfide online sono salvate con la pagina.","Version 0.9. Local games stay on this device; online challenges are saved with the page.","Version 0.9. Les parties locales restent sur cet appareil ; les défis en ligne sont enregistrés avec la page.","Version 0.9. Lokale Partien bleiben auf diesem Gerät; Online-Herausforderungen werden mit der Seite gespeichert."],
+"you":["Tu","You","Toi","Du"],
+"cpu":["Computer","Computer","l'ordinateur","Computer"],
+"p1":["Giocatore 1","Player 1","Joueur 1","Spieler 1"],
+"p2":["Giocatore 2","Player 2","Joueur 2","Spieler 2"],
+"timePerTurn":["Tempo per turno","Time per turn","Temps par tour","Zeit pro Zug"],
+"off":["off","off","non","aus"],
+"cpuLevel":["Livello del computer","Computer level","Niveau de l'ordinateur","Computerstufe"],
+"level":["Livello","Level","Niveau","Stufe"],
+"lv_facile":["facile","easy","facile","leicht"],
+"lv_medio":["medio","medium","moyen","mittel"],
+"lv_difficile":["difficile","hard","difficile","schwer"],
+"rulesOf":["Regole di {g}","{g} rules","Règles de {g}","Regeln: {g}"],
+"playCpu":["Gioca contro il computer","Play against the computer","Jouer contre l'ordinateur","Gegen den Computer spielen"],
+"play2p":["2 giocatori sullo stesso dispositivo","2 players on the same device","2 joueurs sur le même appareil","2 Spieler am selben Gerät"],
+"time":["Tempo","Time","Temps","Zeit"],
+"end":["Fine","End","Fin","Ende"],
+"roundN":["Round {n}","Round {n}","Manche {n}","Runde {n}"],
+"tie":["Pareggio","Tie","Égalité","Unentschieden"],
+"youWon":["Hai vinto","You won","Tu as gagné","Du hast gewonnen"],
+"cpuWon":["Ha vinto il computer","The computer won","L'ordinateur a gagné","Der Computer hat gewonnen"],
+"wins":["Vince {n}","{n} wins","{n} gagne","{n} gewinnt"],
+"gameOver":["Fine partita","Game over","Fin de partie","Spielende"],
+"rematch":["Rivincita","Rematch","Revanche","Revanche"],
+"rulesModes":["Regole e modalità","Rules and modes","Règles et modes","Regeln und Modi"],
+"passDevice":["Passa il dispositivo a {n}","Pass the device to {n}","Passe l'appareil à {n}","Gib das Gerät an {n}"],
+"seeResult":["Vedi il risultato","See the result","Voir le résultat","Ergebnis ansehen"],
+"cardN":["Carta {n}","Card {n}","Carte {n}","Karte {n}"],
+"and":[" e "," and "," et "," und "],
+"rib_r1":["Ogni giocatore ha le carte da <b>1 a 9</b>, ognuna si usa una sola volta. Ci sono <b>9 premi</b> (valori da 1 a 9) in ordine casuale.","Each player has cards <b>1 to 9</b>, each used only once. There are <b>9 prizes</b> (values 1 to 9) in random order.","Chaque joueur a les cartes de <b>1 à 9</b>, chacune utilisable une seule fois. Il y a <b>9 lots</b> (valeurs de 1 à 9) dans un ordre aléatoire.","Jeder Spieler hat die Karten <b>1 bis 9</b>, jede nur einmal spielbar. Es gibt <b>9 Preise</b> (Werte 1 bis 9) in zufälliger Reihenfolge."],
+"rib_r2":["A ogni round si scopre un premio e i due scelgono una carta in segreto. <b>La carta più alta vince il premio.</b>","Each round a prize is revealed and both players secretly choose a card. <b>The higher card wins the prize.</b>","À chaque manche, un lot est révélé et chacun choisit une carte en secret. <b>La carte la plus haute remporte le lot.</b>","In jeder Runde wird ein Preis aufgedeckt und beide wählen geheim eine Karte. <b>Die höhere Karte gewinnt den Preis.</b>"],
+"rib_r3":["<b>Ribaltone:</b> se la differenza tra le carte è <b>5 o più</b>, vince la carta più bassa.","<b>Turnabout:</b> if the cards differ by <b>5 or more</b>, the lower card wins.","<b>Volte-face :</b> si l'écart entre les cartes est de <b>5 ou plus</b>, la carte la plus basse gagne.","<b>Kehrtwende:</b> Liegen die Karten <b>5 oder mehr</b> auseinander, gewinnt die niedrigere."],
+"rib_r4":["In caso di pareggio il premio resta nel <b>piatto</b> e si somma al round successivo.","On a tie the prize stays in the <b>pot</b> and is added to the next round.","En cas d'égalité, le lot reste dans le <b>pot</b> et s'ajoute à la manche suivante.","Bei Gleichstand bleibt der Preis im <b>Topf</b> und kommt zur nächsten Runde dazu."],
+"rib_r5":["Dopo 9 round vince chi ha più punti. Le carte giocate sono pubbliche: tieni d'occhio cosa resta all'avversario.","After 9 rounds the player with the most points wins. Played cards are public: keep an eye on what your opponent has left.","Après 9 manches, celui qui a le plus de points gagne. Les cartes jouées sont publiques : surveille ce qu'il reste à l'adversaire.","Nach 9 Runden gewinnt, wer die meisten Punkte hat. Gespielte Karten sind offen: Behalte im Blick, was dem Gegner bleibt."],
+"round":["Round","Round","Manche","Runde"],
+"prize":["Premio","Prize","Lot","Preis"],
+"prizeLab":["premio","prize","lot","Preis"],
+"outcome":["Esito","Result","Résultat","Ergebnis"],
+"tieLow":["pareggio","tie","égalité","unentschieden"],
+"flipLow":["ribaltone, ","turnabout, ","volte-face, ","Kehrtwende, "],
+"cardChosen":["Carta scelta","Card chosen","Carte choisie","Karte gewählt"],
+"dontLook":["Non guardare la scelta dell'altro.","Don't look at the other player's choice.","Ne regarde pas le choix de l'autre.","Schau nicht auf die Wahl des anderen."],
+"iAmShowHand":["Sono {n}, mostra la mia mano","I'm {n}, show my hand","Je suis {n}, montre ma main","Ich bin {n}, zeig meine Hand"],
+"inPot":["Nel piatto: +{p} (in palio {t})","In the pot: +{p} ({t} at stake)","Dans le pot : +{p} ({t} en jeu)","Im Topf: +{p} ({t} im Spiel)"],
+"timeUpFor":["Tempo scaduto per {n}: carta giocata automaticamente.","Time ran out for {n}: a card was played automatically.","Temps écoulé pour {n} : carte jouée automatiquement.","Zeit abgelaufen für {n}: Karte automatisch gespielt."],
+"timeUpFor_you":["Tempo scaduto: carta giocata automaticamente.","Time ran out: a card was played automatically.","Temps écoulé : carte jouée automatiquement.","Zeit abgelaufen: Karte automatisch gespielt."],
+"toPot":["Il premio va nel piatto.","The prize goes into the pot.","Le lot va dans le pot.","Der Preis kommt in den Topf."],
+"toPotLast":["Il premio va nel piatto e si perde: era l'ultimo round.","The prize goes into the pot and is lost: it was the last round.","Le lot va dans le pot et se perd : c'était la dernière manche.","Der Preis kommt in den Topf und verfällt: Es war die letzte Runde."],
+"flipBang":["Ribaltone!","Turnabout!","Volte-face !","Kehrtwende!"],
+"flipDiff":["Differenza {d}: vince la carta più bassa.","Difference {d}: the lower card wins.","Écart de {d} : la carte la plus basse gagne.","Differenz {d}: Die niedrigere Karte gewinnt."],
+"takes":["{n} prende {p}","{n} takes {p}","{n} prend {p}","{n} nimmt {p}"],
+"takes_you":["Prendi {p}","You take {p}","Tu prends {p}","Du nimmst {p}"],
+"nextRound":["Prossimo round","Next round","Manche suivante","Nächste Runde"],
+"ribTurn":["Tocca a {n}: scegli una carta in segreto","{n}'s turn: pick a card in secret","À {n} de jouer : choisis une carte en secret","{n} ist dran: Wähle geheim eine Karte"],
+"chooseCard":["Scegli la tua carta","Choose your card","Choisis ta carte","Wähle deine Karte"],
+"playCard":["Gioca la carta","Play card","Jouer la carte","Karte spielen"],
+"secsLeft":["Secondi rimasti","Seconds left","Secondes restantes","Verbleibende Sekunden"],
+"ribTimeNote":["Se il tempo scade si gioca la carta selezionata, o una a caso se non ne hai scelta nessuna.","If time runs out, the selected card is played, or a random one if you haven't chosen.","Si le temps s'écoule, la carte sélectionnée est jouée, ou une au hasard si tu n'en as choisi aucune.","Läuft die Zeit ab, wird die gewählte Karte gespielt, oder eine zufällige, wenn du keine gewählt hast."],
+"noTimeLimit":["Nessun limite di tempo.","No time limit.","Pas de limite de temps.","Kein Zeitlimit."],
+"cardsLeftOf":["Carte rimaste a {n}","Cards left for {n}","Cartes restantes de {n}","Verbleibende Karten von {n}"],
+"prizesLeft":["Premi ancora da scoprire","Prizes still to reveal","Lots encore à révéler","Noch verdeckte Preise"],
+"perfectTie":["Pareggio perfetto","Perfect tie","Égalité parfaite","Perfektes Unentschieden"],
+"scoreLine":["{a} a {b}","{a} to {b}","{a} à {b}","{a} zu {b}"],
+"tiebreak":[", spareggio sui round vinti ({a} a {b})",", tiebreak on rounds won ({a} to {b})",", départage aux manches gagnées ({a} à {b})",", Entscheidung nach gewonnenen Runden ({a} zu {b})"],
+"filo_r1":["Il tabellone è <b>{s}×{s}</b> con alcune <b>caselle bloccate</b> a caso. Ci sono {s} coppie di dischi, ognuna con un colore e una lettera.","The board is <b>{s}×{s}</b> with some random <b>blocked cells</b>. There are {s} pairs of discs, each with a colour and a letter.","Le plateau fait <b>{s}×{s}</b> avec quelques <b>cases bloquées</b> au hasard. Il y a {s} paires de disques, chacune avec une couleur et une lettre.","Das Brett ist <b>{s}×{s}</b> groß, mit einigen zufällig <b>gesperrten Feldern</b>. Es gibt {s} Scheibenpaare, jedes mit einer Farbe und einem Buchstaben."],
+"filo_r2":["Chi inizia posa <b>1 disco</b>. Da lì in poi ogni turno si posano <b>2 dischi</b>, di qualsiasi lettera ancora disponibile.","The first player places <b>1 disc</b>. After that, each turn places <b>2 discs</b>, of any letter still available.","Le premier joueur pose <b>1 disque</b>. Ensuite, à chaque tour on pose <b>2 disques</b>, de n'importe quelle lettre encore disponible.","Wer beginnt, legt <b>1 Scheibe</b>. Danach werden pro Zug <b>2 Scheiben</b> gelegt, mit beliebigen noch verfügbaren Buchstaben."],
+"filo_r3":["Ogni coppia deve poter essere unita da un <b>filo di almeno 6 caselle</b>, dischi compresi. I fili non si incrociano, non passano su altri dischi né su caselle bloccate.","Every pair must be joinable by a <b>thread of at least 6 cells</b>, discs included. Threads don't cross and don't pass over other discs or blocked cells.","Chaque paire doit pouvoir être reliée par un <b>fil d'au moins 6 cases</b>, disques compris. Les fils ne se croisent pas et ne passent ni sur d'autres disques ni sur des cases bloquées.","Jedes Paar muss durch einen <b>Faden von mindestens 6 Feldern</b> verbunden werden können, Scheiben eingeschlossen. Fäden kreuzen sich nicht und laufen weder über andere Scheiben noch über gesperrte Felder."],
+"filo_r4":["Nel tuo turno, invece di posare, puoi dichiarare <b>\"Impossibile\"</b>. L'avversario deve allora disegnare tutti i fili entro il tempo: se ci riesce vince lui, altrimenti vinci tu.","On your turn, instead of placing, you can declare <b>\"Impossible\"</b>. Your opponent must then draw all the threads in time: if they succeed they win, otherwise you win.","À ton tour, au lieu de poser, tu peux déclarer <b>« Impossible »</b>. L'adversaire doit alors tracer tous les fils dans le temps imparti : s'il y parvient il gagne, sinon c'est toi.","In deinem Zug kannst du statt zu legen <b>„Unmöglich“</b> erklären. Der Gegner muss dann alle Fäden in der Zeit zeichnen: Schafft er es, gewinnt er, sonst gewinnst du."],
+"filo_r5":["Nella sfida contano anche le lettere con <b>un solo disco</b>: chi dimostra deve posare il disco mancante dove vuole e collegarlo. Il filo parte dal disco e finisce nella casella dove va il secondo.","In the challenge, letters with <b>only one disc</b> count too: the prover must place the missing disc anywhere and connect it. The thread starts at the disc and ends on the cell where the second one goes.","Dans le défi, les lettres avec <b>un seul disque</b> comptent aussi : celui qui prouve doit poser le disque manquant où il veut et le relier. Le fil part du disque et se termine sur la case où va le second.","In der Herausforderung zählen auch Buchstaben mit <b>nur einer Scheibe</b>: Wer beweist, muss die fehlende Scheibe beliebig legen und verbinden. Der Faden beginnt an der Scheibe und endet auf dem Feld, wo die zweite hinkommt."],
+"filo_r6":["Se non si possono più posare dischi, chi è di turno deve scegliere: dichiarare impossibile o dimostrare lui stesso che è possibile.","If no more discs can be placed, the player whose turn it is must choose: declare it impossible or prove it possible themselves.","S'il n'est plus possible de poser de disques, le joueur dont c'est le tour doit choisir : déclarer l'impossibilité ou prouver lui-même que c'est possible.","Können keine Scheiben mehr gelegt werden, muss der Spieler am Zug wählen: für unmöglich erklären oder selbst beweisen, dass es geht."],
+"boardL":["Tabellone","Board","Plateau","Brett"],
+"boardSize":["Grandezza del tabellone","Board size","Taille du plateau","Brettgröße"],
+"noPairs":["Nessuna coppia completa","No complete pairs","Aucune paire complète","Keine vollständigen Paare"],
+"cellsOk":["{n} caselle ✓","{n} cells ✓","{n} cases ✓","{n} Felder ✓"],
+"challenge":["Sfida","Challenge","Défi","Duell"],
+"turnN":["Turno {n}","Turn {n}","Tour {n}","Zug {n}"],
+"discCount":["Dischi: {n}","Discs: {n}","Disques : {n}","Scheiben: {n}"],
+"filoTimeOpt":["45 s a turno, {m} min per la sfida","45 s per turn, {m} min for the challenge","45 s par tour, {m} min pour le défi","45 s pro Zug, {m} Min. für das Duell"],
+"cpuThinking":["Il computer sta pensando…","The computer is thinking…","L'ordinateur réfléchit…","Der Computer denkt nach…"],
+"placePrompt":["Tocca a <b>{n}</b>: scegli una lettera e posa {d} ({a}/{r}). Tocca un disco appena posato per toglierlo.","<b>{n}</b>'s turn: pick a letter and place {d} ({a}/{r}). Tap a disc you just placed to remove it.","À <b>{n}</b> de jouer : choisis une lettre et pose {d} ({a}/{r}). Touche un disque que tu viens de poser pour le retirer.","<b>{n}</b> ist dran: Wähle einen Buchstaben und lege {d} ({a}/{r}). Tippe auf eine gerade gelegte Scheibe, um sie zu entfernen."],
+"placePrompt_you":["Tocca a te: scegli una lettera e posa {d} ({a}/{r}). Tocca un disco appena posato per toglierlo.","Your turn: pick a letter and place {d} ({a}/{r}). Tap a disc you just placed to remove it.","À toi de jouer : choisis une lettre et pose {d} ({a}/{r}). Touche un disque que tu viens de poser pour le retirer.","Du bist dran: Wähle einen Buchstaben und lege {d} ({a}/{r}). Tippe auf eine gerade gelegte Scheibe, um sie zu entfernen."],
+"disc1":["1 disco","1 disc","1 disque","1 Scheibe"],
+"nDiscs":["{n} dischi","{n} discs","{n} disques","{n} Scheiben"],
+"confirmMove":["Conferma mossa","Confirm move","Valider le coup","Zug bestätigen"],
+"declareImp":["Dichiaro: impossibile!","I declare: impossible!","Je déclare : impossible !","Ich erkläre: unmöglich!"],
+"noMoreDiscs":["Non si possono più posare dischi.","No more discs can be placed.","On ne peut plus poser de disques.","Es können keine Scheiben mehr gelegt werden."],
+"cpuDeciding":["Il computer sta decidendo…","The computer is deciding…","L'ordinateur décide…","Der Computer entscheidet…"],
+"nChoose":["<b>{n}</b>, scegli:","<b>{n}</b>, choose:","<b>{n}</b>, choisis :","<b>{n}</b>, wähle:"],
+"nChoose_you":["Scegli tu:","Your choice:","À toi de choisir :","Du wählst:"],
+"impossible":["Impossibile","Impossible","Impossible","Unmöglich"],
+"possibleProve":["È possibile, lo dimostro","It's possible, I'll prove it","C'est possible, je le prouve","Es geht, ich beweise es"],
+"saysImp":["<b>{n}</b> dice che è impossibile.","<b>{n}</b> says it's impossible.","<b>{n}</b> dit que c'est impossible.","<b>{n}</b> sagt, es ist unmöglich."],
+"saysImp_you":["Hai detto che è impossibile.","You said it's impossible.","Tu as dit que c'est impossible.","Du hast gesagt, es ist unmöglich."],
+"cpuSearching":["Il computer cerca i collegamenti…","The computer is looking for the connections…","L'ordinateur cherche les liaisons…","Der Computer sucht die Verbindungen…"],
+"drawAll":["<b>{n}</b>, disegna tutti i fili: trascina da un disco, o toccalo e poi tocca le caselle vicine. Per le lettere con un solo disco, il filo finisce dove posi il disco mancante.","<b>{n}</b>, draw all the threads: drag from a disc, or tap it and then tap neighbouring cells. For letters with only one disc, the thread ends where you place the missing disc.","<b>{n}</b>, trace tous les fils : fais glisser depuis un disque, ou touche-le puis touche les cases voisines. Pour les lettres avec un seul disque, le fil se termine là où tu poses le disque manquant.","<b>{n}</b>, zeichne alle Fäden: Ziehe von einer Scheibe aus oder tippe sie an und dann die Nachbarfelder. Bei Buchstaben mit nur einer Scheibe endet der Faden dort, wo du die fehlende Scheibe legst."],
+"confirmLinks":["Conferma i collegamenti","Confirm connections","Valider les liaisons","Verbindungen bestätigen"],
+"clearAll":["Cancella tutto","Clear all","Tout effacer","Alles löschen"],
+"giveUp":["Mi arrendo","I give up","J'abandonne","Ich gebe auf"],
+"linkedAll":["{n} ha collegato tutte le coppie: era possibile.","{n} connected every pair: it was possible.","{n} a relié toutes les paires : c'était possible.","{n} hat alle Paare verbunden: Es war möglich."],
+"linkedAll_you":["Hai collegato tutte le coppie: era possibile.","You connected every pair: it was possible.","Tu as relié toutes les paires : c'était possible.","Du hast alle Paare verbunden: Es war möglich."],
+"gaveUp":["{n} si è arreso.","{n} gave up.","{n} a abandonné.","{n} hat aufgegeben."],
+"gaveUp_you":["Ti sei arreso.","You gave up.","Tu as abandonné.","Du hast aufgegeben."],
+"timeUpLinks":["Tempo scaduto: {n} non ha completato i collegamenti.","Time's up: {n} didn't complete the connections.","Temps écoulé : {n} n'a pas terminé les liaisons.","Zeit abgelaufen: {n} hat die Verbindungen nicht fertiggestellt."],
+"timeUpLinks_you":["Tempo scaduto: non hai completato i collegamenti.","Time's up: you didn't complete the connections.","Temps écoulé : tu n'as pas terminé les liaisons.","Zeit abgelaufen: Du hast die Verbindungen nicht fertiggestellt."],
+"missSingle":["Manca il filo della lettera {l}: deve finire dove posi il secondo disco.","The thread for letter {l} is missing: it must end where you place the second disc.","Il manque le fil de la lettre {l} : il doit se terminer là où tu poses le second disque.","Der Faden für Buchstabe {l} fehlt: Er muss dort enden, wo du die zweite Scheibe legst."],
+"missPair":["Manca il filo della coppia {l}.","The thread for pair {l} is missing.","Il manque le fil de la paire {l}.","Der Faden für Paar {l} fehlt."],
+"notReach":["Il filo {l} non arriva al secondo disco.","Thread {l} doesn't reach the second disc.","Le fil {l} n'atteint pas le second disque.","Faden {l} erreicht die zweite Scheibe nicht."],
+"mustStart":["Il filo {l} deve partire dal disco {l}.","Thread {l} must start from disc {l}.","Le fil {l} doit partir du disque {l}.","Faden {l} muss bei Scheibe {l} beginnen."],
+"tooShort":["Il filo {l} è lungo {n} caselle: ne servono almeno {m}.","Thread {l} is {n} cells long: it needs at least {m}.","Le fil {l} fait {n} cases : il en faut au moins {m}.","Faden {l} ist {n} Felder lang: Es braucht mindestens {m}."],
+"skips":["Il filo {l} salta una casella.","Thread {l} skips a cell.","Le fil {l} saute une case.","Faden {l} überspringt ein Feld."],
+"cross":["Due fili si incrociano.","Two threads cross.","Deux fils se croisent.","Zwei Fäden kreuzen sich."],
+"badCell":["Il filo {l} passa su una casella non permessa.","Thread {l} passes over a forbidden cell.","Le fil {l} passe sur une case interdite.","Faden {l} läuft über ein verbotenes Feld."],
+"solExisted":["Però una soluzione esisteva: eccola sul tabellone.","But a solution existed: here it is on the board.","Pourtant une solution existait : la voici sur le plateau.","Es gab aber eine Lösung: Hier ist sie auf dem Brett."],
+"reallyImp":["Il computer conferma: era davvero impossibile.","The computer confirms: it really was impossible.","L'ordinateur confirme : c'était vraiment impossible.","Der Computer bestätigt: Es war wirklich unmöglich."],
+"cpuUnsure":["Nemmeno il computer è riuscito a stabilire se fosse possibile.","Not even the computer could tell whether it was possible.","Même l'ordinateur n'a pas pu établir si c'était possible.","Selbst der Computer konnte nicht feststellen, ob es möglich war."],
+"cpuFound":["Il computer ha trovato tutti i collegamenti: era possibile.","The computer found every connection: it was possible.","L'ordinateur a trouvé toutes les liaisons : c'était possible.","Der Computer hat alle Verbindungen gefunden: Es war möglich."],
+"cpuFailed":["Il computer non è riuscito a collegare le coppie.","The computer couldn't connect the pairs.","L'ordinateur n'a pas réussi à relier les paires.","Der Computer konnte die Paare nicht verbinden."],
+"andReallyImp":["Ed era davvero impossibile.","And it really was impossible.","Et c'était vraiment impossible.","Und es war wirklich unmöglich."],
+"cpuDeclPossible":["Il computer dichiara che è possibile e mostra i collegamenti.","The computer declares it possible and shows the connections.","L'ordinateur déclare que c'est possible et montre les liaisons.","Der Computer erklärt es für möglich und zeigt die Verbindungen."],
+"co_r1":["Ogni giocatore sceglie in segreto un <b>codice di {cl} cifre tutte diverse</b> (da 0 a 9).","Each player secretly picks a <b>code of {cl} different digits</b> (0 to 9).","Chaque joueur choisit en secret un <b>code de {cl} chiffres tous différents</b> (de 0 à 9).","Jeder Spieler wählt geheim einen <b>Code aus {cl} verschiedenen Ziffern</b> (0 bis 9)."],
+"co_r2":["A turno si prova a indovinare il codice dell'altro. La risposta dice <b>quante cifre sono al posto giusto</b> e la <b>somma delle cifre giuste ma fuori posto</b>.","Take turns guessing the other's code. The answer tells you <b>how many digits are in the right place</b> and the <b>sum of the right digits in the wrong place</b>.","À tour de rôle, on essaie de deviner le code de l'autre. La réponse indique <b>combien de chiffres sont bien placés</b> et la <b>somme des bons chiffres mal placés</b>.","Abwechselnd versucht ihr, den Code des anderen zu erraten. Die Antwort nennt, <b>wie viele Ziffern an der richtigen Stelle</b> sind, und die <b>Summe der richtigen Ziffern an falscher Stelle</b>."],
+"co_r3":["Esempio: codice 42718, tentativo 72940 → 1 al posto giusto (il 2), somma fuori posto 11 (7 + 4).","Example: code 42718, guess 72940 → 1 in place (the 2), out-of-place sum 11 (7 + 4).","Exemple : code 42718, essai 72940 → 1 bien placé (le 2), somme des mal placés 11 (7 + 4).","Beispiel: Code 42718, Versuch 72940 → 1 richtig (die 2), Summe falsch platziert 11 (7 + 4)."],
+"co_r4":["Chi inizia ha un piccolo vantaggio, quindi se indovina lui l'altro ha <b>un ultimo tentativo</b> per pareggiare. Dopo {m} tentativi a testa è pareggio.","The first player has a small edge, so if they crack it the other gets <b>one last guess</b> to tie. After {m} guesses each, it's a tie.","Le premier joueur a un léger avantage : s'il trouve, l'autre a <b>un dernier essai</b> pour égaliser. Après {m} essais chacun, c'est l'égalité.","Wer beginnt, hat einen kleinen Vorteil: Errät er den Code, hat der andere <b>einen letzten Versuch</b> zum Ausgleich. Nach {m} Versuchen pro Person ist es unentschieden."],
+"co_r5":["Usa il blocco appunti per segnare le cifre escluse (✕) e quelle sicure (✓).","Use the notepad to mark excluded digits (✕) and certain ones (✓).","Utilise le bloc-notes pour marquer les chiffres exclus (✕) et ceux qui sont sûrs (✓).","Markiere im Notizblock ausgeschlossene (✕) und sichere Ziffern (✓)."],
+"digitN":["Cifra {n}","Digit {n}","Chiffre {n}","Ziffer {n}"],
+"delete":["Cancella","Delete","Effacer","Löschen"],
+"clear":["Svuota","Clear","Vider","Leeren"],
+"noGuesses":["Nessun tentativo.","No guesses.","Aucun essai.","Keine Versuche."],
+"timeUp":["tempo scaduto","time up","temps écoulé","Zeit abgelaufen"],
+"guessed":["indovinato","cracked","trouvé","geknackt"],
+"inPlace":["{n} al posto","{n} in place","{n} bien placés","{n} richtig"],
+"sumN":["somma {n}","sum {n}","somme {n}","Summe {n}"],
+"guessesN":["Tentativi: {n}","Guesses: {n}","Essais : {n}","Versuche: {n}"],
+"setupPh":["Preparazione","Setup","Préparation","Vorbereitung"],
+"chooseCode":["<b>{n}</b>, scegli il tuo codice segreto: {cl} cifre tutte diverse.","<b>{n}</b>, choose your secret code: {cl} different digits.","<b>{n}</b>, choisis ton code secret : {cl} chiffres tous différents.","<b>{n}</b>, wähle deinen Geheimcode: {cl} verschiedene Ziffern."],
+"dontShow":[" Non farlo vedere all'altro."," Don't let the other player see it."," Ne le montre pas à l'autre."," Lass den anderen nicht hinsehen."],
+"confirmCode":["Conferma il codice","Confirm code","Valider le code","Code bestätigen"],
+"randomCode":["Codice a caso","Random code","Code au hasard","Zufallscode"],
+"codeSaved":["Codice salvato","Code saved","Code enregistré","Code gespeichert"],
+"codesReady":["Codici pronti","Codes ready","Codes prêts","Codes bereit"],
+"nowChooses":["Ora sceglie il suo codice segreto.","Now they choose their secret code.","À son tour de choisir son code secret.","Jetzt wird der zweite Geheimcode gewählt."],
+"startsFirst":["Si comincia: tocca a {n} fare il primo tentativo.","Let's begin: {n} makes the first guess.","C'est parti : {n} fait le premier essai.","Los geht's: {n} macht den ersten Versuch."],
+"iAmContinue":["Sono {n}, continua","I'm {n}, continue","Je suis {n}, continuer","Ich bin {n}, weiter"],
+"holdToSee":["Tieni premuto per vedere il tuo codice","Hold to see your code","Maintiens pour voir ton code","Gedrückt halten, um deinen Code zu sehen"],
+"yourCode":["Il tuo codice:","Your code:","Ton code :","Dein Code:"],
+"codeOf":["Codice di {n}:","{n}'s code:","Code de {n} :","Code von {n}:"],
+"codeOf_you":["Il tuo codice:","Your code:","Ton code :","Dein Code:"],
+"lastChanceFor":["Ultima possibilità per {n}!","Last chance for {n}!","Dernière chance pour {n} !","Letzte Chance für {n}!"],
+"cpuReasoning":["Il computer sta ragionando…","The computer is reasoning…","L'ordinateur réfléchit…","Der Computer überlegt…"],
+"guessTurn":["Tocca a <b>{p}</b>: prova a indovinare il codice di {o}.","<b>{p}</b>'s turn: try to guess {o}'s code.","À <b>{p}</b> de jouer : essaie de deviner le code de {o}.","<b>{p}</b> ist dran: Versuche, den Code von {o} zu erraten."],
+"guessTurn_you":["Tocca a te: prova a indovinare il codice del computer.","Your turn: try to guess the computer's code.","À toi de jouer : essaie de deviner le code de l'ordinateur.","Du bist dran: Versuche, den Code des Computers zu erraten."],
+"lastGuessOf":["Ultimo tentativo di {o}: {g} → {ex} al posto, somma {s}.","{o}'s last guess: {g} → {ex} in place, sum {s}.","Dernier essai de {o} : {g} → {ex} bien placés, somme {s}.","Letzter Versuch von {o}: {g} → {ex} richtig, Summe {s}."],
+"tryCode":["Prova il codice","Try code","Essayer le code","Code testen"],
+"notesOf":["Appunti di {n} sul codice avversario (tocca per segnare ✕ esclusa, ✓ sicura)","{n}'s notes on the opponent's code (tap to mark ✕ excluded, ✓ certain)","Notes de {n} sur le code adverse (touche pour marquer ✕ exclu, ✓ sûr)","Notizen von {n} zum gegnerischen Code (tippen: ✕ ausgeschlossen, ✓ sicher)"],
+"notesOf_you":["I tuoi appunti sul codice avversario (tocca per segnare ✕ esclusa, ✓ sicura)","Your notes on the opponent's code (tap to mark ✕ excluded, ✓ certain)","Tes notes sur le code adverse (touche pour marquer ✕ exclu, ✓ sûr)","Deine Notizen zum gegnerischen Code (tippen: ✕ ausgeschlossen, ✓ sicher)"],
+"guessesOf":["Tentativi di {n}","{n}'s guesses","Essais de {n}","Versuche von {n}"],
+"guessesOf_you":["I tuoi tentativi","Your guesses","Tes essais","Deine Versuche"],
+"bothGuessed":["Entrambi hanno indovinato in {n} tentativi.","Both cracked it in {n} guesses.","Les deux ont trouvé en {n} essais.","Beide haben es in {n} Versuchen geknackt."],
+"guessedIn":["{n} ha indovinato in {k} tentativi.","{n} cracked it in {k} guesses.","{n} a trouvé en {k} essais.","{n} hat es in {k} Versuchen geknackt."],
+"guessedIn_you":["Hai indovinato in {k} tentativi.","You cracked it in {k} guesses.","Tu as trouvé en {k} essais.","Du hast es in {k} Versuchen geknackt."],
+"noneGuessed":["Nessuno ha indovinato in {m} tentativi.","Nobody cracked it in {m} guesses.","Personne n'a trouvé en {m} essais.","Niemand hat es in {m} Versuchen geknackt."],
+"opponent":["Avversario","Opponent","Adversaire","Gegner"],
+"opponentLow":["avversario","opponent","adversaire","Gegner"],
+"onlineNote":["Per giocare online l'avversario deve poter aprire questa pagina: condividila dal menu <b>Condividi</b> in alto, invitandolo per email come <b>Editor</b> (con un invito da semplice visualizzatore può guardare ma non giocare). Poi mandagli il link della partita, oppure gli basta aprire la pagina: troverà la tua sfida in \"Sfide aperte\".","To play online your opponent must be able to open this page: share it from the <b>Share</b> menu at the top, inviting them by email as an <b>Editor</b> (with a viewer-only invite they can watch but not play). Then send them the match link, or they can just open the page: they will find your challenge under \"Open challenges\".","Pour jouer en ligne, l'adversaire doit pouvoir ouvrir cette page : partage-la depuis le menu <b>Partager</b> en haut, en l'invitant par e-mail comme <b>Éditeur</b> (avec une simple invitation en lecture, il peut regarder mais pas jouer). Envoie-lui ensuite le lien de la partie, ou il lui suffit d'ouvrir la page : il trouvera ton défi dans « Défis ouverts ».","Um online zu spielen, muss dein Gegner diese Seite öffnen können: Teile sie oben über das Menü <b>Teilen</b> und lade ihn per E-Mail als <b>Bearbeiter</b> ein (mit reiner Leseeinladung kann er zuschauen, aber nicht spielen). Schick ihm dann den Link zur Partie, oder er öffnet einfach die Seite: Deine Herausforderung steht unter „Offene Herausforderungen“."],
+"connecting":["Collegamento in corso…","Connecting…","Connexion…","Verbinde…"],
+"onlineChallenge":["Sfida online","Online challenge","Défi en ligne","Online-Herausforderung"],
+"onlineNA":["Online non disponibile qui","Online not available here","En ligne indisponible ici","Online hier nicht verfügbar"],
+"onlineNAdesc":["Le sfide online funzionano aprendo la pagina su claude.ai, con un account e il permesso di modificarla.","Online challenges work when the page is opened on claude.ai, with an account and permission to edit it.","Les défis en ligne fonctionnent en ouvrant la page sur claude.ai, avec un compte et l'autorisation de la modifier.","Online-Herausforderungen funktionieren, wenn die Seite auf claude.ai mit einem Konto und Bearbeitungsrecht geöffnet wird."],
+"gOnline":["{g} online","{g} online","{g} en ligne","{g} online"],
+"onlineDesc":["Uno contro uno da due dispositivi diversi. Non serve essere collegati nello stesso momento: le mosse restano salvate e ognuno risponde quando apre la pagina.","One on one from two different devices. You don't need to be online at the same time: moves are saved and each player answers when they open the page.","Un contre un depuis deux appareils différents. Pas besoin d'être connectés en même temps : les coups sont enregistrés et chacun répond quand il ouvre la page.","Eins gegen eins auf zwei Geräten. Ihr müsst nicht gleichzeitig online sein: Die Züge werden gespeichert und jeder antwortet, wenn er die Seite öffnet."],
+"createChallenge":["Crea una sfida","Create a challenge","Créer un défi","Herausforderung erstellen"],
+"yourMatches":["Le tue partite","Your matches","Tes parties","Deine Partien"],
+"loading":["Caricamento…","Loading…","Chargement…","Wird geladen…"],
+"openChallenges":["Sfide aperte","Open challenges","Défis ouverts","Offene Herausforderungen"],
+"vsN":["contro {n}","vs {n}","contre {n}","gegen {n}"],
+"waitingOpp":["in attesa di un avversario","waiting for an opponent","en attente d'un adversaire","wartet auf einen Gegner"],
+"openBtn":["Apri","Open","Ouvrir","Öffnen"],
+"noMatches":["Nessuna partita.","No matches.","Aucune partie.","Keine Partien."],
+"seeksOpp":["{n} cerca un avversario","{n} is looking for an opponent","{n} cherche un adversaire","{n} sucht einen Gegner"],
+"join":["Unisciti","Join","Rejoindre","Beitreten"],
+"noOpen":["Nessuna sfida aperta.","No open challenges.","Aucun défi ouvert.","Keine offenen Herausforderungen."],
+"cantRead":["Non riesco a leggere le partite in questo momento.","Can't read the matches right now.","Impossible de lire les parties pour le moment.","Die Partien können gerade nicht gelesen werden."],
+"quotaFull":["Lo spazio per le partite è pieno.","Match storage is full.","L'espace des parties est plein.","Der Speicher für Partien ist voll."],
+"noPermCreate":["Non hai il permesso di creare partite su questa pagina: chiedi al proprietario di invitarti come Editor.","You don't have permission to create matches on this page: ask the owner to invite you as an Editor.","Tu n'as pas l'autorisation de créer des parties sur cette page : demande au propriétaire de t'inviter comme Éditeur.","Du darfst auf dieser Seite keine Partien erstellen: Bitte den Besitzer, dich als Bearbeiter einzuladen."],
+"loadingMatch":["Caricamento della partita…","Loading match…","Chargement de la partie…","Partie wird geladen…"],
+"matchNoLoad":["La partita non si carica. Controlla la connessione o di avere accesso alla pagina.","The match won't load. Check your connection or that you have access to the page.","La partie ne se charge pas. Vérifie la connexion ou ton accès à la page.","Die Partie lädt nicht. Prüfe die Verbindung oder deinen Zugriff auf die Seite."],
+"matchUnreach":["Partita non raggiungibile.","Match unreachable.","Partie inaccessible.","Partie nicht erreichbar."],
+"matchNotFound":["Partita non trovata","Match not found","Partie introuvable","Partie nicht gefunden"],
+"backOnline":["Torna alle sfide online","Back to online challenges","Retour aux défis en ligne","Zurück zu den Online-Herausforderungen"],
+"waiting":["In attesa…","Waiting…","En attente…","Warte…"],
+"matchFull":["Questa partita è già al completo.","This match is already full.","Cette partie est déjà complète.","Diese Partie ist schon voll."],
+"challengesYou":["<b>{n}</b> ti sfida a {g}.","<b>{n}</b> challenges you to {g}.","<b>{n}</b> te défie à {g}.","<b>{n}</b> fordert dich zu {g} heraus."],
+"accept":["Accetta la sfida","Accept the challenge","Accepter le défi","Herausforderung annehmen"],
+"created":["Sfida creata. In attesa che l'avversario si unisca.","Challenge created. Waiting for the opponent to join.","Défi créé. En attente de l'adversaire.","Herausforderung erstellt. Warte, bis der Gegner beitritt."],
+"copyLink":["Copia il link","Copy link","Copier le lien","Link kopieren"],
+"copied":["Copiato","Copied","Copié","Kopiert"],
+"sentWait":["Tentativo inviato. In attesa della risposta di {n}: arriva appena apre la pagina.","Guess sent. Waiting for {n}'s answer: it arrives as soon as they open the page.","Essai envoyé. En attente de la réponse de {n} : elle arrive dès qu'il ouvre la page.","Versuch gesendet. Warte auf die Antwort von {n}: Sie kommt, sobald die Seite geöffnet wird."],
+"answering":["Rispondo al tentativo…","Answering the guess…","Réponse à l'essai…","Beantworte den Versuch…"],
+"missingCode":["Manca il tuo codice su questo dispositivo.","Your code is not on this device.","Ton code n'est pas sur cet appareil.","Dein Code ist nicht auf diesem Gerät."],
+"yourTurnGuess":["Tocca a te: prova a indovinare il codice di {n}.","Your turn: try to guess {n}'s code.","À toi de jouer : essaie de deviner le code de {n}.","Du bist dran: Versuche, den Code von {n} zu erraten."],
+"theirTurn":["Tocca a {n}. Puoi chiudere la pagina: la partita resta salvata.","It's {n}'s turn. You can close the page: the match stays saved.","C'est au tour de {n}. Tu peux fermer la page : la partie reste enregistrée.","{n} ist dran. Du kannst die Seite schließen: Die Partie bleibt gespeichert."],
+"lastChance":["Ultima possibilità!","Last chance!","Dernière chance !","Letzte Chance!"],
+"notesLocal":["Appunti (solo su questo dispositivo)","Notes (this device only)","Notes (sur cet appareil uniquement)","Notizen (nur auf diesem Gerät)"],
+"answersOk":["✓ risposte corrette","✓ answers correct","✓ réponses correctes","✓ Antworten korrekt"],
+"answersBad":["⚠ risposte non coerenti con il codice","⚠ answers don't match the code","⚠ réponses incohérentes avec le code","⚠ Antworten passen nicht zum Code"],
+"waitReveal":["In attesa che i codici vengano svelati…","Waiting for the codes to be revealed…","En attente de la révélation des codes…","Warte auf die Aufdeckung der Codes…"],
+"allOnline":["Tutte le sfide online","All online challenges","Tous les défis en ligne","Alle Online-Herausforderungen"],
+"codeReady":["Il tuo codice è pronto","Your code is ready","Ton code est prêt","Dein Code ist bereit"],
+"waitOppCode":["In attesa che l'avversario scelga il suo.","Waiting for the opponent to choose theirs.","En attente du choix de l'adversaire.","Warte, bis der Gegner seinen wählt."],
+"chooseCodeOnline":["Scegli il tuo codice segreto: {cl} cifre tutte diverse. Resta visibile solo a te.","Choose your secret code: {cl} different digits. Only you can see it.","Choisis ton code secret : {cl} chiffres tous différents. Toi seul peux le voir.","Wähle deinen Geheimcode: {cl} verschiedene Ziffern. Nur du siehst ihn."],
+"cantSave":["Non riesco a salvare: serve il permesso di modifica sulla pagina.","Can't save: you need edit permission on the page.","Impossible d'enregistrer : il faut l'autorisation de modifier la page.","Speichern nicht möglich: Du brauchst Bearbeitungsrechte für die Seite."],
+"notSent":["Tentativo non inviato, riprova.","Guess not sent, try again.","Essai non envoyé, réessaie.","Versuch nicht gesendet, versuch es noch mal."],
+"someoneJoining":["Qualcun altro si sta unendo, riprova tra un attimo.","Someone else is joining, try again in a moment.","Quelqu'un d'autre rejoint la partie, réessaie dans un instant.","Jemand anderes tritt gerade bei, versuch es gleich noch mal."],
+"cantJoin":["Non puoi unirti: chiedi di essere invitato alla pagina come Editor.","You can't join: ask to be invited to the page as an Editor.","Tu ne peux pas rejoindre : demande à être invité sur la page comme Éditeur.","Du kannst nicht beitreten: Lass dich als Bearbeiter zur Seite einladen."],
+"mb_r1":["Il mazzo ha le carte da <b>1 a 9</b>, tre copie di ognuna. Ognuno ha <b>{h} carte</b> in mano e <b>{c} monete</b>.","The deck has cards <b>1 to 9</b>, three copies of each. Each player has <b>{h} cards</b> in hand and <b>{c} coins</b>.","Le paquet contient les cartes de <b>1 à 9</b>, en trois exemplaires. Chacun a <b>{h} cartes</b> en main et <b>{c} pièces</b>.","Das Deck hat die Karten <b>1 bis 9</b>, je dreimal. Jeder hat <b>{h} Karten</b> auf der Hand und <b>{c} Münzen</b>."],
+"mb_r2":["A turno si fa il <b>venditore</b>: offri all'altro una carta coperta e dichiari il suo valore. Puoi mentire.","Players take turns as the <b>seller</b>: offer the other a face-down card and declare its value. You may lie.","À tour de rôle, on est <b>vendeur</b> : tu offres à l'autre une carte face cachée et tu annonces sa valeur. Tu peux mentir.","Abwechselnd ist man <b>Verkäufer</b>: Biete dem anderen eine verdeckte Karte an und nenne ihren Wert. Du darfst lügen."],
+"mb_r3":["Chi compra sceglie: <b>Compra</b> (paga il valore dichiarato e mette la carta nella sua bancarella, anche se era una bugia), <b>Bugiardo!</b> (si scopre la carta) oppure <b>Lascia</b> (paga 1 moneta e la carta va negli scarti).","The buyer chooses: <b>Buy</b> (pays the declared value and puts the card in their stall, even if it was a lie), <b>Liar!</b> (the card is revealed) or <b>Pass</b> (pays 1 coin and the card is discarded).","L'acheteur choisit : <b>Acheter</b> (il paie la valeur annoncée et met la carte dans son étal, même si c'était un mensonge), <b>Menteur !</b> (la carte est révélée) ou <b>Passer</b> (il paie 1 pièce et la carte va à la défausse).","Der Käufer wählt: <b>Kaufen</b> (zahlt den genannten Wert und legt die Karte in seinen Stand, auch wenn es gelogen war), <b>Lügner!</b> (die Karte wird aufgedeckt) oder <b>Ablehnen</b> (zahlt 1 Münze und die Karte kommt auf die Ablage)."],
+"mb_r4":["Se gridi \"Bugiardo!\" e avevi ragione, il venditore ti paga <b>{p} monete</b> e la carta va a te gratis. Se invece era vera, paghi tu {p} monete e la carta va nella bancarella del venditore.","If you shout \"Liar!\" and you were right, the seller pays you <b>{p} coins</b> and you get the card for free. If it was true, you pay {p} coins and the card goes to the seller's stall.","Si tu cries « Menteur ! » et que tu avais raison, le vendeur te paie <b>{p} pièces</b> et la carte est à toi gratuitement. Si c'était vrai, tu paies {p} pièces et la carte va dans l'étal du vendeur.","Rufst du „Lügner!“ und hast recht, zahlt dir der Verkäufer <b>{p} Münzen</b> und du bekommst die Karte gratis. War es wahr, zahlst du {p} Münzen und die Karte kommt in den Stand des Verkäufers."],
+"mb_r5":["Vince subito chi mette in bancarella una <b>serie di 3 numeri consecutivi</b> (per esempio 4, 5, 6). Se le carte finiscono prima, vince chi ha più monete.","The first to put a <b>run of 3 consecutive numbers</b> in their stall (e.g. 4, 5, 6) wins at once. If the cards run out first, the one with more coins wins.","Gagne immédiatement celui qui place dans son étal une <b>suite de 3 nombres consécutifs</b> (par exemple 4, 5, 6). Si les cartes s'épuisent avant, celui qui a le plus de pièces gagne.","Wer zuerst eine <b>Reihe aus 3 aufeinanderfolgenden Zahlen</b> (z. B. 4, 5, 6) im Stand hat, gewinnt sofort. Gehen vorher die Karten aus, gewinnt, wer mehr Münzen hat."],
+"mb_r6":["Le bancarelle e gli scarti sono scoperti: conta le carte già uscite per smascherare le bugie.","Stalls and discards are face up: count the cards already played to catch the lies.","Les étals et la défausse sont visibles : compte les cartes déjà sorties pour démasquer les mensonges.","Stände und Ablage liegen offen: Zähle die gespielten Karten, um Lügen zu entlarven."],
+"stallOf":["Bancarella di {n}","{n}'s stall","Étal de {n}","Stand von {n}"],
+"stallOf_you":["La tua bancarella","Your stall","Ton étal","Dein Stand"],
+"justArrived":["Appena arrivata","Just arrived","Vient d'arriver","Gerade angekommen"],
+"empty":["vuota","empty","vide","leer"],
+"coin1":["moneta","coin","pièce","Münze"],
+"coinsW":["monete","coins","pièces","Münzen"],
+"deck":["Mazzo","Deck","Pioche","Deck"],
+"selling":["Si vende","Selling","On vend","Verkauf"],
+"offerReady":["Offerta pronta","Offer ready","Offre prête","Angebot bereit"],
+"nowSells":["Ora vende {n}: le carte in mano sono segrete.","{n} sells now: the cards in hand are secret.","C'est {n} qui vend : les cartes en main sont secrètes.","Jetzt verkauft {n}: Die Handkarten sind geheim."],
+"preparedOffer":["{n} ha preparato un'offerta.","{n} has prepared an offer.","{n} a préparé une offre.","{n} hat ein Angebot vorbereitet."],
+"iAmShow":["Sono {n}, mostra","I'm {n}, show","Je suis {n}, montre","Ich bin {n}, zeigen"],
+"cpuChoosesOffer":["Il computer sceglie cosa offrirti…","The computer is choosing what to offer you…","L'ordinateur choisit quoi t'offrir…","Der Computer wählt, was er dir anbietet…"],
+"sellPrompt":["<b>{s}</b>, scegli la carta da offrire e il valore da dichiarare a {b}.","<b>{s}</b>, choose the card to offer and the value to declare to {b}.","<b>{s}</b>, choisis la carte à offrir et la valeur à annoncer à {b}.","<b>{s}</b>, wähle die Karte, die du anbietest, und den Wert, den du {b} nennst."],
+"sellPrompt_you":["Scegli la carta da offrire e il valore da dichiarare al computer.","Choose the card to offer and the value to declare to the computer.","Choisis la carte à offrir et la valeur à annoncer à l'ordinateur.","Wähle die Karte, die du anbietest, und den Wert, den du dem Computer nennst."],
+"declareIs":["Dichiaro che è un…","I declare it's a…","J'annonce que c'est un…","Ich sage, es ist eine…"],
+"offerTruth":["Offri (verità)","Offer (truth)","Offrir (vérité)","Anbieten (Wahrheit)"],
+"offerLie":["Offri (bugia)","Offer (lie)","Offrir (mensonge)","Anbieten (Lüge)"],
+"offerCard":["Offri la carta","Offer the card","Offrir la carte","Karte anbieten"],
+"declares":["dichiara {d}","declares {d}","annonce {d}","sagt {d}"],
+"cpuEvaluates":["Il computer valuta la tua offerta…","The computer is weighing your offer…","L'ordinateur évalue ton offre…","Der Computer prüft dein Angebot…"],
+"saysIs":["<b>{s}</b> dice: \"È un <b>{d}</b>\". Cosa fai, {b}?","<b>{s}</b> says: \"It's a <b>{d}</b>.\" What do you do, {b}?","<b>{s}</b> dit : « C'est un <b>{d}</b>. » Que fais-tu, {b} ?","<b>{s}</b> sagt: „Es ist eine <b>{d}</b>.“ Was machst du, {b}?"],
+"saysIs_you":["Il computer dice: \"È un <b>{d}</b>\". Cosa fai?","The computer says: \"It's a <b>{d}</b>.\" What do you do?","L'ordinateur dit : « C'est un <b>{d}</b>. » Que fais-tu ?","Der Computer sagt: „Es ist eine <b>{d}</b>.“ Was machst du?"],
+"buyFor":["Compra per {d} monete","Buy for {d} coins","Acheter pour {d} pièces","Für {d} Münzen kaufen"],
+"liar":["Bugiardo!","Liar!","Menteur !","Lügner!"],
+"leave1":["Lascia (1 moneta)","Pass (1 coin)","Passer (1 pièce)","Ablehnen (1 Münze)"],
+"yourHand":["La tua mano (ti aiuta a contare le carte uscite)","Your hand (helps you count the cards played)","Ta main (t'aide à compter les cartes sorties)","Deine Hand (hilft beim Zählen der gespielten Karten)"],
+"declared":["dichiarato {d}","declared {d}","annoncé {d}","genannt {d}"],
+"wasTruth":["Era la verità","It was the truth","C'était la vérité","Es war die Wahrheit"],
+"wasLie":["Era una bugia","It was a lie","C'était un mensonge","Es war gelogen"],
+"next":["Avanti","Next","Suivant","Weiter"],
+"discards":["Scarti","Discards","Défausse","Ablage"],
+"perMove":["{s} s a mossa","{s} s per move","{s} s par coup","{s} s pro Zug"],
+"bothSeries":["Entrambi hanno completato una serie.","Both completed a run.","Les deux ont complété une suite.","Beide haben eine Reihe vervollständigt."],
+"completedSeries":["{n} ha completato la serie {s}.","{n} completed the run {s}.","{n} a complété la suite {s}.","{n} hat die Reihe {s} vervollständigt."],
+"completedSeries_you":["Hai completato la serie {s}.","You completed the run {s}.","Tu as complété la suite {s}.","Du hast die Reihe {s} vervollständigt."],
+"cardsOut":["Carte finite. Monete: {a} {x}, {b} {y}.","Out of cards. Coins: {a} {x}, {b} {y}.","Plus de cartes. Pièces : {a} {x}, {b} {y}.","Keine Karten mehr. Münzen: {a} {x}, {b} {y}."],
+"player":["Giocatore","Player","Joueur","Spieler"],
+"lbLocalOnly":["Il risultato è salvato solo su questo dispositivo: per entrare nella classifica condivisa serve l'invito alla pagina come Editor.","The result is saved on this device only: to join the shared leaderboard you need an invite to the page as an Editor.","Le résultat est enregistré uniquement sur cet appareil : pour entrer dans le classement partagé, il faut une invitation à la page comme Éditeur.","Das Ergebnis ist nur auf diesem Gerät gespeichert: Für die gemeinsame Rangliste brauchst du eine Einladung zur Seite als Bearbeiter."],
+"lbNeedClaude":["La classifica condivisa si vede aprendo la pagina su claude.ai con il tuo account.","The shared leaderboard is visible when you open the page on claude.ai with your account.","Le classement partagé est visible en ouvrant la page sur claude.ai avec ton compte.","Die gemeinsame Rangliste siehst du, wenn du die Seite auf claude.ai mit deinem Konto öffnest."],
+"lbUnreach":["Classifica non raggiungibile in questo momento.","Leaderboard unreachable right now.","Classement inaccessible pour le moment.","Rangliste gerade nicht erreichbar."],
+"lbSlow":["La classifica non risponde ancora: controlla la connessione.","The leaderboard isn't responding yet: check your connection.","Le classement ne répond pas encore : vérifie la connexion.","Die Rangliste antwortet noch nicht: Prüfe die Verbindung."],
+"lbEmpty":["Ancora nessun risultato. Vinci una partita contro il computer per comparire qui.","No results yet. Win a game against the computer to appear here.","Aucun résultat pour l'instant. Gagne une partie contre l'ordinateur pour apparaître ici.","Noch keine Ergebnisse. Gewinne eine Partie gegen den Computer, um hier zu erscheinen."],
+"colW":["V","W","V","S"],
+"colL":["S","L","D","N"],
+"colD":["P","D","N","U"],
+"points":["Punti","Points","Points","Punkte"],
+"game":["Gioco","Game","Jeu","Spiel"],
+"wonPct":["Vinte","Win %","% gagnées","Siegquote"],
+"leaderboard":["Classifica","Leaderboard","Classement","Rangliste"],
+"lbTitle":["Chi batte il computer","Who beats the computer","Qui bat l'ordinateur","Wer schlägt den Computer"],
+"lbByGame":["Classifica per gioco","Leaderboard by game","Classement par jeu","Rangliste nach Spiel"],
+"overall":["Generale","Overall","Général","Gesamt"],
+"lbAll":["Tutti gli invitati alla pagina","Everyone invited to the page","Tous les invités de la page","Alle Eingeladenen der Seite"],
+"lbMine":["Le tue statistiche su questo dispositivo","Your stats on this device","Tes statistiques sur cet appareil","Deine Statistik auf diesem Gerät"],
+"lbNote":["Si guadagnano punti solo battendo il computer: 1 a livello facile, 3 a medio, 5 a difficile. Le partite in due non contano.","Points are earned only by beating the computer: 1 on easy, 3 on medium, 5 on hard. Two-player games don't count.","On gagne des points uniquement en battant l'ordinateur : 1 en facile, 3 en moyen, 5 en difficile. Les parties à deux ne comptent pas.","Punkte gibt es nur für Siege gegen den Computer: 1 auf leicht, 3 auf mittel, 5 auf schwer. Partien zu zweit zählen nicht."]};
+['drawAll','chooseCode'].forEach(k=>{TR[k+'_you']=TR[k].map(x=>{x=x.replace('<b>{n}</b>, ','');return x[0].toUpperCase()+x.slice(1);});});
+const LANGS=['it','en','fr','de'], LOCALES={it:'it-IT',en:'en-GB',fr:'fr-FR',de:'de-DE'};
+let LANG='it';
+try{const l=localStorage.getItem('sdp-lang'); if(LANGS.includes(l)) LANG=l;}catch(e){}
+function t(k,p){const e=TR[k];let x=e?(e[LANGS.indexOf(LANG)]??e[0]):k;const cap=x[0]==='{';if(p)x=x.replace(/\{(\w+)\}/g,(m,v)=>p[v]!==undefined?p[v]:m);if(cap&&x)x=x[0].toUpperCase()+x.slice(1);return x;}
+const ty=(k,p,you)=>t(you&&TR[k+'_you']?k+'_you':k,p);
+const V=x=>typeof x==='function'?x():(x||'');
+const pn=mode=>mode==='cpu'?[t('you'),t('cpu')]:[t('p1'),t('p2')];
+const gname=k=>t('g_'+k);
+const lvl=l=>t('lv_'+l);
+let ACTIVE='rib';
+// Messaggi del Mercato dei Bugiardi: la grammatica cambia molto tra le lingue
+const MBMSG={
+  it:c=>{const y=p=>c.cpu&&p===0, v2=(p,tu,lui)=>y(p)?tu:lui, art=v=>(v===1||v===8)?"l'"+v:'il '+v,
+    dove=p=>c.cpu?(p===0?'nella tua bancarella':'nella bancarella del computer'):'nella bancarella di '+c.nm[p],
+    paga=(p,n)=>n?`${v2(p,'paghi','paga')} ${n} ${n===1?'moneta':'monete'}`:`${v2(p,'non hai','non ha')} monete da pagare`,
+    B=c.nm[c.b], S=c.nm[c.s], {b,s,n,card}=c;
+    return {buyT:`${B} ${v2(b,'compri','compra')} ${art(card)} per ${n} monete: va ${dove(b)}.`,
+      buyL:`${B} ${paga(b,n)}, ma era un ${card}. Va comunque ${dove(b)}.`,
+      callCaught:`Bugia smascherata: ${S} ${paga(s,n)} e ${art(card)} va gratis ${dove(b)}.`,
+      callWrong:`Accusa sbagliata: ${B} ${paga(b,n)} e ${art(card)} va ${dove(s)}.`,
+      leave:`${B} ${v2(b,'lasci','lascia')} stare${n?' e '+paga(b,n):''}: ${art(card)} va negli scarti.`}[c.k];},
+  en:c=>{const y=p=>c.cpu&&p===0, sub=p=>y(p)?'You':c.nm[p],
+    stall=p=>c.cpu?(p===0?'your stall':"the computer's stall"):c.nm[p]+"'s stall",
+    pay=(p,n)=>n?`${y(p)?'pay':'pays'} ${n} ${n===1?'coin':'coins'}`:`${y(p)?'have':'has'} no coins to pay`, {b,s,n,card}=c;
+    return {buyT:`${sub(b)} ${y(b)?'buy':'buys'} the ${card} for ${n} coins: it goes to ${stall(b)}.`,
+      buyL:`${sub(b)} ${pay(b,n)}, but it was a ${card}. It still goes to ${stall(b)}.`,
+      callCaught:`Lie exposed: ${sub(s)} ${pay(s,n)} and the ${card} goes free to ${stall(b)}.`,
+      callWrong:`Wrong accusation: ${sub(b)} ${pay(b,n)} and the ${card} goes to ${stall(s)}.`,
+      leave:`${sub(b)} ${y(b)?'pass':'passes'}${n?' and '+pay(b,n):''}: the ${card} is discarded.`}[c.k];},
+  fr:c=>{const y=p=>c.cpu&&p===0, sub=p=>y(p)?'Tu':c.nm[p][0].toUpperCase()+c.nm[p].slice(1),
+    stall=p=>c.cpu?(p===0?'dans ton étal':"dans l'étal de l'ordinateur"):"dans l'étal de "+c.nm[p],
+    pay=(p,n)=>n?`${y(p)?'paies':'paie'} ${n} ${n===1?'pièce':'pièces'}`:`${y(p)?"n'as":"n'a"} pas de pièces pour payer`, {b,s,n,card}=c;
+    return {buyT:`${sub(b)} ${y(b)?'achètes':'achète'} le ${card} pour ${n} pièces : il va ${stall(b)}.`,
+      buyL:`${sub(b)} ${pay(b,n)}, mais c'était un ${card}. Il va quand même ${stall(b)}.`,
+      callCaught:`Mensonge démasqué : ${sub(s)} ${pay(s,n)} et le ${card} va gratuitement ${stall(b)}.`,
+      callWrong:`Fausse accusation : ${sub(b)} ${pay(b,n)} et le ${card} va ${stall(s)}.`,
+      leave:`${sub(b)} ${y(b)?'passes':'passe'}${n?' et '+pay(b,n):''} : le ${card} va à la défausse.`}[c.k];},
+  de:c=>{const y=p=>c.cpu&&p===0, sub=p=>y(p)?'Du':c.nm[p],
+    stall=p=>c.cpu?(p===0?'in deinen Stand':'in den Stand des Computers'):'in den Stand von '+c.nm[p],
+    pay=(p,n)=>n?`${y(p)?'zahlst':'zahlt'} ${n} ${n===1?'Münze':'Münzen'}`:`${y(p)?'hast':'hat'} keine Münzen zum Zahlen`, {b,s,n,card}=c;
+    return {buyT:`${sub(b)} ${y(b)?'kaufst':'kauft'} die ${card} für ${n} Münzen: Sie kommt ${stall(b)}.`,
+      buyL:`${sub(b)} ${pay(b,n)}, aber es war eine ${card}. Sie kommt trotzdem ${stall(b)}.`,
+      callCaught:`Lüge entlarvt: ${sub(s)} ${pay(s,n)} und die ${card} kommt gratis ${stall(b)}.`,
+      callWrong:`Falsche Anschuldigung: ${sub(b)} ${pay(b,n)} und die ${card} kommt ${stall(s)}.`,
+      leave:`${sub(b)} ${y(b)?'lehnst':'lehnt'} ab${n?' und '+pay(b,n):''}: Die ${card} kommt auf die Ablage.`}[c.k];}
+};
+function applyStatic(){
+  document.documentElement.lang=LANG;
+  document.querySelectorAll('[data-i18n]').forEach(el=>{el.innerHTML=t(el.dataset.i18n);});
+  document.querySelectorAll('[data-i18n-aria]').forEach(el=>el.setAttribute('aria-label',t(el.dataset.i18nAria)));
+  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===LANG)));
+}
+const ALL=[1,2,3,4,5,6,7,8,9];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+
+// 0 = pareggio, 1 = vince A, 2 = vince B
+function resolve(a,b){ if(a===b) return 0; const hi=a>b?1:2; return Math.abs(a-b)>=5 ? (hi===1?2:1) : hi; }
+
+// IA: simulazioni Monte Carlo del resto della partita
+function aiChoose(my,opp,prize,pot,futurePrizes,myScore,oppScore,level){
+  if(level==='facile') return pick(my);
+  const sims = level==='difficile'?500:80;
+  let best=my[0],bestV=-1;
+  for(const c of my){
+    let tot=0;
+    for(let s=0;s<sims;s++){
+      let m=my.filter(x=>x!==c), o=opp.slice(), ms=myScore, os=oppScore, p=pot;
+      const oc=o.splice(Math.floor(Math.random()*o.length),1)[0];
+      let r=resolve(c,oc), val=prize+p;
+      if(r===1){ms+=val;p=0}else if(r===2){os+=val;p=0}else p=val;
+      const fp=shuffle(futurePrizes);
+      for(const pr of fp){
+        const a=m.splice(Math.floor(Math.random()*m.length),1)[0];
+        const b=o.splice(Math.floor(Math.random()*o.length),1)[0];
+        r=resolve(a,b); val=pr+p;
+        if(r===1){ms+=val;p=0}else if(r===2){os+=val;p=0}else p=val;
+      }
+      tot += ms>os?1:ms===os?.5:0;
+    }
+    const v=tot/sims + Math.random()*0.02;
+    if(v>bestV){bestV=v;best=c;}
+  }
+  return best;
+}
+
+let G=null, level='medio';
+try{ level=localStorage.getItem('rib-level')||'medio'; if(level==='normale')level='medio'; }catch(e){}
+let timeLimit=30;
+try{ const t=localStorage.getItem('rib-time'); if(t!==null) timeLimit=+t; }catch(e){}
+function timeSeg(){
+  return `<div class="row"><span class="label">${t('timePerTurn')}</span><div class="seg" role="group" aria-label="${t('timePerTurn')}">${[[0,t('off')],[15,'15 s'],[30,'30 s'],[60,'60 s']].map(([v,l])=>`<button data-tm="${v}" aria-pressed="${v===timeLimit}">${l}</button>`).join('')}</div></div>`;
+}
+setInterval(()=>{
+  if(!G||!G.deadline||(G.phase!=='pick0'&&G.phase!=='pick1')) return;
+  const left=Math.max(0,Math.ceil((G.deadline-Date.now())/1000));
+  const el=document.getElementById('timer');
+  if(el){el.textContent=left+' s';el.classList.toggle('low',left<=5);}
+  if(left<=0){
+    const who=G.phase==='pick1'?1:0;
+    if(!G.sel) G.sel=pick(G.hands[who]);
+    G.late=G.late||[]; G.late[who]=true;
+    play(who);
+  }
+},250);
+
+function newGame(mode){
+  oClose(); F=null; C=null; M=null;
+  G={mode, names: pn(mode),
+     hands:[ALL.slice(),ALL.slice()], prizes:shuffle(ALL), round:0, pot:0, score:[0,0], wins:[0,0],
+     choice:[null,null], phase:'pick0', hist:[], sel:null};
+  render();
+  T.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function intro(){
+  T.innerHTML=`
+  <div style="display:flex;flex-direction:column;gap:12px">
+    <div class="eyebrow">${t('rulesOf',{g:gname('rib')})}</div>
+    <ul class="rules">
+      <li>${t('rib_r1')}</li>
+      <li>${t('rib_r2')}</li>
+      <li>${t('rib_r3')}</li>
+      <li>${t('rib_r4')}</li>
+      <li>${t('rib_r5')}</li>
+    </ul>
+    <div class="row"><button class="btn" data-go="cpu">${t('playCpu')}</button><button class="btn ghost" data-go="2p">${t('play2p')}</button></div>
+  </div>`;
+  T.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>newGame(b.dataset.go));
+}
+
+function mini(hand){return `<div class="mini">${ALL.map(n=>`<span class="${hand.includes(n)?'':'used'}">${n}</span>`).join('')}</div>`;}
+
+function header(){
+  const prize=G.prizes[G.round];
+  return `
+  <div class="score">
+    <div class="pl a"><div class="n">${G.names[0]}</div><div class="v">${G.score[0]}</div></div>
+    <div class="mid"><span>${t('round')}</span><strong>${Math.min(G.round+1,9)} / 9</strong></div>
+    <div class="pl b"><div class="n">${G.names[1]}</div><div class="v">${G.score[1]}</div></div>
+  </div>`;
+}
+
+function histTable(){
+  if(!G.hist.length) return '';
+  return `<div class="hist"><table><thead><tr><th>${t('round')}</th><th>${t('prize')}</th><th>${G.names[0]}</th><th>${G.names[1]}</th><th>${t('outcome')}</th></tr></thead><tbody>
+  ${G.hist.map((h,i)=>`<tr><td>${i+1}</td><td>${h.prize}${h.pot?` +${h.pot}`:''}</td><td>${h.a}</td><td>${h.b}</td><td>${h.r===0?t('tieLow'):(h.flip?t('flipLow'):'')+(h.r===1?G.names[0]:G.names[1])}</td></tr>`).join('')}
+  </tbody></table></div>`;
+}
+
+function levelSeg(){
+  if(G.mode!=='cpu') return '';
+  return `<div class="row"><span class="label">${t('cpuLevel')}</span><div class="seg" role="group" aria-label="${t('level')}">${['facile','medio','difficile'].map(l=>`<button data-lv="${l}" aria-pressed="${l===level}">${lvl(l)}</button>`).join('')}</div></div>`;
+}
+
+function render(){
+  if(!G){intro();return;}
+  if(G.phase==='end') return renderEnd();
+  const prize=G.prizes[G.round];
+  const who = G.phase==='pick1'?1:0;
+  if(G.phase==='cover'){
+    T.innerHTML=header()+`<div class="cover"><div class="eyebrow">${t('cardChosen')}</div><h2>${t('passDevice',{n:G.names[1]})}</h2><p class="lede">${t('dontLook')}</p><button class="btn" id="ready">${t('iAmShowHand',{n:G.names[1]})}</button></div>`;
+    $('#ready').onclick=()=>{G.phase='pick1';G.sel=null;render();};
+    return;
+  }
+  if((G.phase==='pick0'||G.phase==='pick1') && timeLimit && !G.deadline) G.deadline=Date.now()+timeLimit*1000;
+  const potLine = G.pot?`<div class="pot">${t('inPot',{p:G.pot,t:prize+G.pot})}</div>`:'';
+  if(G.phase==='reveal'){
+    const h=G.hist[G.hist.length-1];
+    const wName=h.r===1?G.names[0]:G.names[1];
+    T.innerHTML=header()+`
+    <div class="stage">
+      <div class="card c1 ${h.r===1?'win':''}"><span class="num">${h.a}</span><span class="lab">${G.names[0]}</span></div>
+      <div class="card prize"><span class="num">${h.prize}</span><span class="lab">${t('prizeLab')}${h.pot?` +${h.pot}`:''}</span></div>
+      <div class="card c2 ${h.r===2?'win':''}"><span class="num">${h.b}</span><span class="lab">${G.names[1]}</span></div>
+    </div>
+    ${(h.late[0]||h.late[1])?`<p class="label" style="text-align:center">${G.mode==='cpu'?t('timeUpFor_you'):t('timeUpFor',{n:[0,1].filter(i=>h.late[i]).map(i=>G.names[i]).join(t('and'))})}</p>`:''}
+    <div class="verdict">${h.r===0?`<span class="big">${t('tie')}</span><span class="label">${t(G.round>=9?'toPotLast':'toPot')}</span>`
+      : `${h.flip?`<span class="big flip">${t('flipBang')}</span><span class="label">${t('flipDiff',{d:Math.abs(h.a-h.b)})}</span>`:'<span class="big">&nbsp;</span>'}<span class="big">${ty('takes',{n:wName,p:h.prize+h.pot},G.mode==='cpu'&&h.r===1)}</span>`}</div>
+    <div class="row" style="justify-content:center"><button class="btn" id="next">${G.round>=9?t('seeResult'):t('nextRound')}</button></div>
+    ${histTable()}`;
+    $('#next').onclick=()=>{G.phase=G.round>=9?'end':'pick0';G.sel=null;render();};
+    return;
+  }
+  // fase di scelta
+  const me=who, opp=1-who;
+  T.innerHTML=header()+`
+    <div class="stage"><div class="card prize"><span class="num">${prize}</span><span class="lab">${t('prizeLab')}</span></div></div>
+    ${potLine}
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div class="label">${G.mode==='2p'?t('ribTurn',{n:`<b style="color:var(${who?'--p2':'--p1'})">${G.names[me]}</b>`}):t('chooseCard')}</div>
+      <div class="hand">${ALL.map(n=>`<button class="hc ${G.sel===n?'sel':''}" data-c="${n}" ${G.hands[me].includes(n)?'':'disabled'} aria-label="${t('cardN',{n})}">${n}</button>`).join('')}</div>
+      <div class="row"><button class="btn" id="play" ${G.sel?'':'disabled'}>${t('playCard')}${G.sel?' '+G.sel:''}</button>${G.deadline?`<span class="timer" id="timer" aria-label="${t('secsLeft')}">${Math.max(0,Math.ceil((G.deadline-Date.now())/1000))} s</span>`:''}</div>
+      <p class="label">${timeLimit?t('ribTimeNote'):t('noTimeLimit')}</p>
+      <div class="row">${timeSeg()}${levelSeg()}</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:6px"><span class="label">${t('cardsLeftOf',{n:G.names[opp]})}</span>${mini(G.hands[opp])}</div>
+    <div style="display:flex;flex-direction:column;gap:6px"><span class="label">${t('prizesLeft')}</span>${mini(G.prizes.slice(G.round+1))}</div>
+    ${histTable()}`;
+  T.querySelectorAll('.hc').forEach(b=>b.onclick=()=>{G.sel=+b.dataset.c;render();});
+  T.querySelectorAll('[data-tm]').forEach(b=>b.onclick=()=>{timeLimit=+b.dataset.tm;try{localStorage.setItem('rib-time',timeLimit)}catch(e){}G.deadline=null;render();});
+  T.querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>{level=b.dataset.lv;try{localStorage.setItem('rib-level',level)}catch(e){}render();});
+  $('#play').onclick=()=>play(me);
+}
+
+function play(who){
+  G.deadline=null;
+  G.choice[who]=G.sel;
+  if(G.mode==='2p' && who===0){G.phase='cover';render();return;}
+  if(G.mode==='cpu'){
+    const prize=G.prizes[G.round];
+    G.choice[1]=aiChoose(G.hands[1],G.hands[0],prize,G.pot,G.prizes.slice(G.round+1),G.score[1],G.score[0],level);
+  }
+  const [a,b]=G.choice, prize=G.prizes[G.round];
+  const r=resolve(a,b), flip=r!==0 && Math.abs(a-b)>=5;
+  const late=G.late||[]; G.late=null;
+  G.hist.push({prize,pot:G.pot,a,b,r,flip,late});
+  if(r){G.score[r-1]+=prize+G.pot;G.wins[r-1]++;G.pot=0;} else G.pot+=prize;
+  G.hands[0]=G.hands[0].filter(x=>x!==a); G.hands[1]=G.hands[1].filter(x=>x!==b);
+  G.round++; G.phase='reveal'; G.choice=[null,null];
+  render();
+}
+
+function renderEnd(){
+  const [s0,s1]=G.score; let w=-1;
+  if(s0!==s1) w=s0>s1?0:1; else if(G.wins[0]!==G.wins[1]) w=G.wins[0]>G.wins[1]?0:1;
+  if(G.mode==='cpu'&&!G.rec){G.rec=true;recordResult('rib',level,w);}
+  const msg = w<0?t('perfectTie'):(G.mode==='cpu'?(w===0?t('youWon'):t('cpuWon')):t('wins',{n:G.names[w]}));
+  T.innerHTML=header()+`<div class="cover"><div class="eyebrow">${t('gameOver')}</div><h2>${msg}</h2>
+   <p class="lede">${t('scoreLine',{a:s0,b:s1})}${s0===s1&&w>=0?t('tiebreak',{a:G.wins[0],b:G.wins[1]}):''}.</p>
+   <div class="row" style="justify-content:center"><button class="btn" id="again">${t('rematch')}</button><button class="btn ghost" id="menu">${t('rulesModes')}</button></div></div>${histTable()}`;
+  $('#again').onclick=()=>newGame(G.mode);
+  $('#menu').onclick=()=>{G=null;render();};
+}
+
+// ================= FILO TESO =================
+const FMIN=6;
+const LVLS=['facile','medio','difficile'];
+const lvSeg=(cur,attr)=>`<span class="label">${t('cpuLevel')}</span><div class="seg" role="group" aria-label="${t('level')}">${LVLS.map(l=>`<button data-${attr}="${l}" aria-pressed="${l===cur}">${lvl(l)}</button>`).join('')}</div>`;
+let flevel='medio', mlevel='medio';
+try{flevel=localStorage.getItem('filo-level')||'medio';mlevel=localStorage.getItem('mb-level')||'medio';}catch(e){}
+const ALLSYM=[['A','#6fc2b4'],['B','#e08a9c'],['C','#f0c75e'],['D','#7ea6f2'],['E','#b68cf0'],['F','#f0955e'],['G','#9ad16b'],['H','#5ec8e6'],['I','#e66bc2'],['J','#d8d2c4'],['K','#c9a27a'],['L','#9b9bff']];
+let FN=9, SYM=ALLSYM.slice(0,9), F=null, ftimed=true, fsize=9;
+try{const t=localStorage.getItem('filo-time'); if(t!==null) ftimed=t==='1';}catch(e){}
+try{const z=+localStorage.getItem('filo-size'); if([6,9,12].includes(z)) fsize=z;}catch(e){}
+let NB=[];
+function buildNB(){NB=[];for(let i=0;i<FN*FN;i++){const r=Math.floor(i/FN),c=i%FN,o=[];if(r>0)o.push(i-FN);if(c<FN-1)o.push(i+1);if(r<FN-1)o.push(i+FN);if(c>0)o.push(i-1);NB.push(o);}}
+const proofSecs=()=>FN===6?120:FN===9?180:240;
+const adj=(a,b)=>NB[a].includes(b);
+const cnt=(d,s)=>{let n=0;d.forEach(v=>{if(v===s)n++;});return n;};
+// Tutte le lettere sul tabellone: b=-1 se c'è un solo disco (il secondo va posato nella sfida)
+function fPairs(discs){const m={};discs.forEach((s,i)=>{(m[s]=m[s]||[]).push(i);});return Object.keys(m).map(s=>({s:+s,a:m[s][0],b:m[s].length===2?m[s][1]:-1}));}
+
+// Risolutore: cerca percorsi disgiunti di almeno FMIN caselle per ogni coppia
+function fSolve(walls,discs,budget){
+  const occ=new Uint8Array(FN*FN); walls.forEach(i=>occ[i]=1); discs.forEach((s,i)=>occ[i]=1);
+  const md=p=>p.b<0?99:Math.abs(p.a%FN-p.b%FN)+Math.abs(Math.floor(p.a/FN)-Math.floor(p.b/FN));
+  const P=fPairs(discs).sort((x,y)=>md(x)-md(y));
+  let steps=0; const res=[]; const seen=new Int32Array(FN*FN); let stamp=0;
+  function reach(from,to){stamp++;const q=[from];seen[from]=stamp;while(q.length){const x=q.pop();for(const y of NB[x]){if(y===to)return true;if(occ[y]||seen[y]===stamp)continue;seen[y]=stamp;q.push(y);}}return false;}
+  function ok(k,cur){if(P[k].b>=0&&!reach(cur,P[k].b))return false;for(let j=k+1;j<P.length;j++)if(P[j].b>=0&&!reach(P[j].a,P[j].b))return false;return true;}
+  function route(k,cur,path){
+    if(++steps>budget) throw 0;
+    if(P[k].b<0&&path.length>=FMIN&&from(k+1)) return true; // qui si posa il disco mancante
+    let ns=NB[cur]; const tg=P[k].b;
+    if(tg>=0){ // prova prima le caselle che portano al bersaglio con la lunghezza giusta
+      const need=Math.max(1,FMIN-1-path.length), mdc=u=>Math.abs(u%FN-tg%FN)+Math.abs(Math.floor(u/FN)-Math.floor(tg/FN));
+      ns=ns.slice().sort((u,v)=>Math.abs(mdc(u)-need)-Math.abs(mdc(v)-need));
+    }
+    for(const y of ns){
+      if(y===P[k].b){ if(path.length+1>=FMIN){path.push(y); if(from(k+1)) return true; path.pop();} continue; }
+      if(occ[y]) continue;
+      occ[y]=1; path.push(y);
+      if(ok(k,y)&&route(k,y,path)) return true;
+      path.pop(); occ[y]=0;
+    }
+    return false;
+  }
+  function from(k){if(k===P.length)return true;const path=[P[k].a];res[k]=path;return route(k,P[k].a,path);}
+  try{ if(from(0)){const paths={};P.forEach((p,k)=>paths[p.s]=res[k].slice());return {st:'yes',paths,steps};} return {st:'no',steps}; }
+  catch(e){ return {st:'unknown',steps}; }
+}
+
+function fNew(mode){
+  oClose(); G=null; C=null; M=null;
+  FN=fsize; SYM=ALLSYM.slice(0,FN); buildNB();
+  const nw=Math.round(FN*FN*0.13)+Math.floor(Math.random()*3)-1;
+  let walls;
+  do{ walls=new Set(shuffle([...Array(FN*FN).keys()]).slice(0,nw)); }
+  while(!wallsOk(walls));
+  F={mode,names:pn(mode),walls,discs:new Map(),
+     turn:0,cur:0,placed:[],last:[],sel:0,phase:'place',count:[0,0],paths:{},drawSym:null,deadline:null,thinking:false};
+  renderF(); T.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function wallsOk(w){ // le caselle libere devono restare tutte collegate tra loro
+  const free=[...Array(FN*FN).keys()].filter(i=>!w.has(i)); const seen=new Set([free[0]]),q=[free[0]];
+  while(q.length){const x=q.pop();for(const y of NB[x])if(!w.has(y)&&!seen.has(y)){seen.add(y);q.push(y);}}
+  return seen.size===free.length;
+}
+const empties=()=>[...Array(FN*FN).keys()].filter(i=>!F.walls.has(i)&&!F.discs.has(i));
+const remain=s=>2-cnt(F.discs,s);
+function reqDiscs(){const base=F.turn===0?1:2;let tot=0;for(let s=0;s<SYM.length;s++)tot+=remain(s);return Math.min(base,tot+F.placed.length,empties().length+F.placed.length);}
+const isCpu=who=>F.mode==='cpu'&&who===1;
+const actor=()=>F.phase==='proof'?F.prover:F.cur;
+
+function fIntro(){
+  T.innerHTML=`
+  <div style="display:flex;flex-direction:column;gap:12px">
+    <div class="eyebrow">${t('rulesOf',{g:gname('filo')})}</div>
+    <ul class="rules">
+      <li>${t('filo_r1',{s:fsize})}</li>
+      <li>${t('filo_r2')}</li>
+      <li>${t('filo_r3')}</li>
+      <li>${t('filo_r4')}</li>
+      <li>${t('filo_r5')}</li>
+      <li>${t('filo_r6')}</li>
+    </ul>
+    <div class="row">${lvSeg(flevel,'flv')}</div>
+    <div class="row"><span class="label">${t('boardL')}</span><div class="seg" role="group" aria-label="${t('boardSize')}">${[6,9,12].map(z=>`<button data-fs="${z}" aria-pressed="${z===fsize}">${z}×${z}</button>`).join('')}</div></div>
+    <div class="row"><button class="btn" data-fgo="cpu">${t('playCpu')}</button><button class="btn ghost" data-fgo="2p">${t('play2p')}</button></div>
+  </div>`;
+  T.querySelectorAll('[data-fgo]').forEach(b=>b.onclick=()=>fNew(b.dataset.fgo));
+  T.querySelectorAll('[data-flv]').forEach(b=>b.onclick=()=>{flevel=b.dataset.flv;try{localStorage.setItem('filo-level',flevel)}catch(e){}fIntro();});
+  T.querySelectorAll('[data-fs]').forEach(b=>b.onclick=()=>{fsize=+b.dataset.fs;try{localStorage.setItem('filo-size',fsize)}catch(e){}fIntro();});
+}
+
+function boardHTML(){
+  let h=''; const ghost=new Map();
+  for(const p of fPairs(F.discs)){const path=F.paths[p.s];if(p.b<0&&path&&path.length>1)ghost.set(path[path.length-1],p.s);}
+  for(let i=0;i<FN*FN;i++){
+    if(ghost.has(i)){const g=ghost.get(i);h+=`<div class="fc"><span class="disc ghost" style="--dc:${SYM[g][1]}">${SYM[g][0]}</span></div>`;continue;}
+    const s=F.discs.get(i);
+    const cls=F.placed.includes(i)?'new':(F.last.includes(i)?'last':'');
+    h+=`<div class="fc ${F.walls.has(i)?'wall':''}">${s!==undefined?`<span class="disc ${cls}" style="--dc:${SYM[s][1]}">${SYM[s][0]}</span>`:''}</div>`;
+  }
+  let svg='';
+  for(const s in F.paths){const p=F.paths[s];if(p.length<2)continue;svg+=`<polyline points="${p.map(i=>`${i%FN+.5},${Math.floor(i/FN)+.5}`).join(' ')}" stroke="${SYM[s][1]}"></polyline>`;}
+  return h+`<svg viewBox="0 0 ${FN} ${FN}" aria-hidden="true">${svg}</svg>`;
+}
+function statHTML(){
+  const P=fPairs(F.discs); if(!P.length) return `<span>${t('noPairs')}</span>`;
+  return P.map(p=>{const path=F.paths[p.s]||[];const done=path.length>=FMIN&&(p.b<0||F.discs.get(path[path.length-1])===p.s);return `<span class="${done?'ok':''}" style="${done?'':'color:'+SYM[p.s][1]}">${SYM[p.s][0]} ${done?t('cellsOk',{n:path.length}):path.length+'/'+FMIN}</span>`;}).join('');
+}
+function fHeader(){
+  const turnTxt=F.phase==='end'?t('end'):F.phase==='proof'?t('challenge'):t('turnN',{n:F.turn+1});
+  return `<div class="score">
+    <div class="pl a ${F.phase!=='end'&&actor()===0?'on':''}"><div class="n">${F.names[0]}</div><div class="v" style="font-size:1rem">${t('discCount',{n:F.count[0]})}</div></div>
+    <div class="mid"><span>${gname('filo')}</span><strong>${turnTxt}</strong></div>
+    <div class="pl b ${F.phase!=='end'&&actor()===1?'on':''}"><div class="n">${F.names[1]}</div><div class="v" style="font-size:1rem">${t('discCount',{n:F.count[1]})}</div></div>
+  </div>`;
+}
+const timerHTML=()=>F.deadline?`<span class="timer" id="ftimer">${Math.max(0,Math.ceil((F.deadline-Date.now())/1000))} s</span>`:'';
+const ftimeSeg=()=>`<div class="row">${F&&F.mode==='cpu'?lvSeg(flevel,'flv'):''}<span class="label">${t('time')}</span><div class="seg" role="group" aria-label="${t('time')}"><button data-ft="1" aria-pressed="${ftimed}">${t('filoTimeOpt',{m:proofSecs()/60})}</button><button data-ft="0" aria-pressed="${!ftimed}">${t('off')}</button></div></div>`;
+
+function renderF(){
+  if(!F){fIntro();return;}
+  const who=actor(), cpu=isCpu(who);
+  if(F.phase==='place'&&reqDiscs()===0){F.phase='declare';}
+  if(!F.deadline&&ftimed&&!cpu&&F.phase!=='end') F.deadline=Date.now()+(F.phase==='proof'?proofSecs():F.phase==='declare'?30:45)*1000;
+  let body='';
+  if(F.phase==='place'){
+    const req=reqDiscs(), canDeclare=F.placed.length===0&&fPairs(F.discs).length>0&&F.turn>0;
+    body=`<p class="ctr">${cpu?t('cpuThinking'):ty('placePrompt',{n:F.names[who],d:req===1?t('disc1'):t('nDiscs',{n:req}),a:F.placed.length,r:req},F.mode==='cpu')}</p>
+    ${cpu?'':`<div class="pal">${SYM.map((s,i)=>`<button data-sym="${i}" aria-pressed="${F.sel===i}" ${remain(i)>0?'':'disabled'} style="--dc:${s[1]}"><span class="dot"></span>${s[0]} ×${remain(i)}</button>`).join('')}</div>`}
+    <div class="fboard placing" id="fb">${boardHTML()}</div>
+    ${cpu?'':`<div class="row" style="justify-content:center"><button class="btn" id="fok" ${F.placed.length===req?'':'disabled'}>${t('confirmMove')}</button><button class="btn ghost" id="fimp" ${canDeclare?'':'disabled'}>${t('declareImp')}</button>${timerHTML()}</div>`}`;
+  } else if(F.phase==='declare'){
+    body=`<p class="ctr">${t('noMoreDiscs')} ${cpu?t('cpuDeciding'):ty('nChoose',{n:F.names[who]},F.mode==='cpu')}</p>
+    <div class="fboard" id="fb">${boardHTML()}</div>
+    ${cpu?'':`<div class="row" style="justify-content:center"><button class="btn" id="fimp">${t('impossible')}</button><button class="btn ghost" id="fpos">${t('possibleProve')}</button>${timerHTML()}</div>`}`;
+  } else if(F.phase==='proof'){
+    body=`<p class="ctr">${ty('saysImp',{n:F.names[F.doubter]},F.mode==='cpu'&&F.doubter===0)} ${cpu?t('cpuSearching'):ty('drawAll',{n:F.names[F.prover]},F.mode==='cpu')}</p>
+    <div class="fboard" id="fb">${boardHTML()}</div>
+    <div class="fstat" id="fstat">${statHTML()}</div>
+    <p class="msg" id="fmsg"></p>
+    ${cpu?'':`<div class="row" style="justify-content:center"><button class="btn" id="fcheck">${t('confirmLinks')}</button><button class="btn ghost" id="fclear">${t('clearAll')}</button><button class="btn ghost" id="fgive">${t('giveUp')}</button>${timerHTML()}</div>`}`;
+  } else {
+    body=`<div class="cover" style="padding:10px"><div class="eyebrow">${t('gameOver')}</div><h2>${F.winner===0&&F.mode==='cpu'?t('youWon'):F.mode==='cpu'?t('cpuWon'):t('wins',{n:F.names[F.winner]})}</h2><p class="lede">${V(F.why)}</p>${V(F.after)?`<p class="label">${V(F.after)}</p>`:''}</div>
+    <div class="fboard" id="fb">${boardHTML()}</div>
+    <div class="row" style="justify-content:center"><button class="btn" id="fagain">${t('rematch')}</button><button class="btn ghost" id="fmenu">${t('rulesModes')}</button></div>`;
+  }
+  T.innerHTML=fHeader()+body+(F.phase==='end'?'':ftimeSeg());
+  const fb=$('#fb'); if(fb){fb.style.gridTemplateColumns=fb.style.gridTemplateRows=`repeat(${FN},1fr)`;fb.classList.add('s'+FN);}
+  bindF();
+  if(cpu&&F.phase!=='end'&&!F.thinking){F.thinking=true;setTimeout(cpuAct,600);}
+}
+
+function drawBoard(){const b=$('#fb');if(b)b.innerHTML=boardHTML();const s=$('#fstat');if(s)s.innerHTML=statHTML();const m=$('#fmsg');if(m)m.textContent='';}
+function cellAt(ev,el){const r=el.getBoundingClientRect();const c=Math.floor((ev.clientX-r.left)/r.width*FN),w=Math.floor((ev.clientY-r.top)/r.height*FN);return (c<0||w<0||c>=FN||w>=FN)?-1:w*FN+c;}
+function pathOf(cell){for(const s in F.paths){const i=F.paths[s].indexOf(cell);if(i>=0)return [+s,i];}return null;}
+function startDraw(cell){
+  const s=F.discs.get(cell);
+  if(s!==undefined){F.drawSym=s;F.paths[s]=[cell];return true;}
+  const po=pathOf(cell); if(po){F.drawSym=po[0];F.paths[po[0]]=F.paths[po[0]].slice(0,po[1]+1);return true;}
+  return extend(cell);
+}
+function extend(cell){
+  const s=F.drawSym; if(s==null||cell<0) return false; const p=F.paths[s]; if(!p) return false; const end=p[p.length-1];
+  if(p.length>=2&&cell===p[p.length-2]){p.pop();return true;}
+  if(cell===end||!adj(end,cell)) return false;
+  if(p.length>1&&F.discs.has(end)) return false;
+  const d=F.discs.get(cell);
+  if(d!==undefined){ if(d===s&&cell!==p[0]){p.push(cell);return true;} return false; }
+  if(F.walls.has(cell)||pathOf(cell)) return false;
+  p.push(cell); return true;
+}
+
+function bindF(){
+  const b=$('#fb'), who=actor();
+  T.querySelectorAll('[data-ft]').forEach(x=>x.onclick=()=>{ftimed=x.dataset.ft==='1';try{localStorage.setItem('filo-time',ftimed?'1':'0')}catch(e){}F.deadline=null;renderF();});
+  T.querySelectorAll('[data-flv]').forEach(x=>x.onclick=()=>{flevel=x.dataset.flv;try{localStorage.setItem('filo-level',flevel)}catch(e){}renderF();});
+  T.querySelectorAll('[data-sym]').forEach(x=>x.onclick=()=>{F.sel=+x.dataset.sym;renderF();});
+  if(F.phase==='place'&&!isCpu(who)){
+    b.onpointerdown=ev=>{
+      const c=cellAt(ev,b); if(c<0) return;
+      if(F.placed.includes(c)){F.discs.delete(c);F.placed=F.placed.filter(x=>x!==c);}
+      else if(!F.walls.has(c)&&!F.discs.has(c)&&F.placed.length<reqDiscs()){
+        if(remain(F.sel)<=0){const s=SYM.findIndex((_,i)=>remain(i)>0); if(s<0) return; F.sel=s;}
+        F.discs.set(c,F.sel);F.placed.push(c);
+        if(remain(F.sel)<=0){const s=SYM.findIndex((_,i)=>remain(i)>0); if(s>=0) F.sel=s;}
+      } else return;
+      renderF();
+    };
+    $('#fok').onclick=fConfirm;
+    $('#fimp').onclick=()=>fDeclare(who);
+  }
+  if(F.phase==='declare'&&!isCpu(who)){
+    $('#fimp').onclick=()=>fDeclare(who);
+    $('#fpos').onclick=()=>{F.prover=who;F.doubter=1-who;F.phase='proof';F.paths={};F.deadline=null;renderF();};
+  }
+  if(F.phase==='proof'&&!isCpu(who)){
+    let down=false;
+    b.onpointerdown=ev=>{const c=cellAt(ev,b);if(c<0)return;down=true;try{b.setPointerCapture(ev.pointerId)}catch(e){} if(startDraw(c))drawBoard();};
+    b.onpointermove=ev=>{if(!down)return;const c=cellAt(ev,b);if(extend(c))drawBoard();};
+    b.onpointerup=b.onpointercancel=()=>{down=false;};
+    $('#fcheck').onclick=()=>{const err=fVerify(); if(err){$('#fmsg').textContent=err;} else fEnd(F.prover,()=>ty('linkedAll',{n:F.names[F.prover]},F.mode==='cpu'&&F.prover===0));};
+    $('#fclear').onclick=()=>{F.paths={};F.drawSym=null;drawBoard();$('#fmsg').textContent='';};
+    $('#fgive').onclick=()=>fEnd(F.doubter,()=>ty('gaveUp',{n:F.names[F.prover]},F.mode==='cpu'&&F.prover===0));
+  }
+  if(F.phase==='end'){ $('#fagain').onclick=()=>fNew(F.mode); $('#fmenu').onclick=()=>{F=null;renderF();}; }
+}
+
+function fVerify(){
+  const used=new Set();
+  for(const p of fPairs(F.discs)){
+    const path=F.paths[p.s], L=SYM[p.s][0], single=p.b<0;
+    if(!path||path.length<2) return single?t('missSingle',{l:L}):t('missPair',{l:L});
+    const s=path[0],e=path[path.length-1];
+    if(!single&&!((s===p.a&&e===p.b)||(s===p.b&&e===p.a))) return t('notReach',{l:L});
+    if(single&&s!==p.a) return t('mustStart',{l:L});
+    if(path.length<FMIN) return t('tooShort',{l:L,n:path.length,m:FMIN});
+    for(let i=0;i<path.length;i++){const c=path[i];
+      if(i>0&&!adj(path[i-1],c)) return t('skips',{l:L});
+      if(used.has(c)) return t('cross'); used.add(c);
+      if(i>0&&(single||i<path.length-1)&&(F.walls.has(c)||F.discs.has(c))) return t('badCell',{l:L});}
+  }
+  return null;
+}
+function fConfirm(){
+  F.placed.forEach(c=>F.count[F.cur]++);
+  F.last=F.placed.slice(); F.placed=[]; F.turn++; F.cur=1-F.cur; F.deadline=null; F.thinking=false; renderF();
+}
+function fDeclare(by){
+  F.placed.forEach(c=>F.discs.delete(c)); F.placed=[];
+  F.doubter=by; F.prover=1-by; F.phase='proof'; F.paths={}; F.drawSym=null; F.deadline=null; F.thinking=false; renderF();
+}
+function fEnd(winner,why){
+  if(F.mode==='cpu'&&!F.rec){F.rec=true;recordResult('filo',flevel,winner);}
+  F.phase='end'; F.winner=winner; F.why=why; F.deadline=null; F.after='';
+  if(winner===F.doubter&&F.prover!==undefined){
+    const r=fSolve(F.walls,F.discs,Math.round(800000*36/(FN*FN)));
+    if(r.st==='yes'){F.paths=r.paths;F.after=()=>t('solExisted');}
+    else if(r.st==='no'){F.paths={};F.after=()=>t('reallyImp');}
+    else F.after=()=>t('cpuUnsure');
+  }
+  renderF();
+}
+function fAutoPlace(){
+  const req=reqDiscs();
+  const free=shuffle(empties());
+  while(F.placed.length<req&&free.length){const opts=SYM.map((_,i)=>i).filter(i=>remain(i)>0);if(!opts.length)break;const c=free.pop();F.discs.set(c,pick(opts));F.placed.push(c);}
+  fConfirm();
+}
+function randMove(req){
+  const free=shuffle(empties()), d=new Map(F.discs), mv=[];
+  for(let k=0;k<req&&free.length;k++){
+    const single=SYM.map((_,i)=>i).filter(i=>cnt(d,i)===1), fresh=SYM.map((_,i)=>i).filter(i=>cnt(d,i)===0);
+    let s; if(single.length&&(Math.random()<.65||!fresh.length)) s=pick(single); else if(fresh.length) s=pick(fresh); else break;
+    const c=free.pop(); d.set(c,s); mv.push([c,s]);
+  }
+  return {mv,d};
+}
+function cpuAct(){
+  if(!F||F.phase==='end') return;
+  if(F.phase==='proof'){
+    const r=fSolve(F.walls,F.discs,Math.round((flevel==='facile'?150000:flevel==='difficile'?3000000:1500000)*36/(FN*FN)));
+    if(r.st==='yes'){F.paths=r.paths;fEnd(1,()=>t('cpuFound'));}
+    else{F.paths={};F.prover=undefined;fEnd(0,()=>t('cpuFailed'));F.after=r.st==='no'?()=>t('andReallyImp'):'';renderF();}
+    return;
+  }
+  const cur=fSolve(F.walls,F.discs,(FN===6?40000:20000)*(flevel==='difficile'?2:1));
+  const hasPairs=fPairs(F.discs).length>0;
+  if(F.phase==='declare'){
+    if(cur.st==='yes'){F.prover=1;F.doubter=0;F.paths=cur.paths;fEnd(1,()=>t('cpuDeclPossible'));}
+    else fDeclare(1);
+    return;
+  }
+  const gamble=flevel==='medio'?(FN===6?.5:.15):0, seeNo=flevel==='facile'?Math.random()<.6:true;
+  if(hasPairs&&F.turn>0&&((cur.st==='no'&&seeNo)||(cur.st==='unknown'&&Math.random()<gamble))){fDeclare(1);return;}
+  const req=reqDiscs(); let best=null,bestSc=-1,fallback=null,unk=null;
+  let tries=FN===6?36:FN===9?18:10, sb=FN===6?12000:6000;
+  if(flevel==='facile'){tries=3;sb=2000;} else if(flevel==='difficile'){tries*=2;sb*=2;}
+  for(let t=0;t<tries;t++){
+    const {mv,d}=randMove(req); if(!fallback) fallback=mv;
+    const r=fSolve(F.walls,d,sb);
+    if(r.st==='yes'){const closes=mv.filter(([c,s])=>cnt(d,s)===2).length;const sc=(flevel==='facile'?0:r.steps)+closes*60+Math.random()*30;if(sc>bestSc){bestSc=sc;best=mv;}}
+    else if(r.st==='unknown'&&!unk) unk=mv;
+  }
+  const mv=best||unk||fallback||[];
+  mv.forEach(([c,s])=>{F.discs.set(c,s);F.placed.push(c);});
+  fConfirm();
+}
+
+setInterval(()=>{
+  if(!F||!F.deadline) return;
+  const left=Math.max(0,Math.ceil((F.deadline-Date.now())/1000));
+  const el=document.getElementById('ftimer'); if(el){el.textContent=left+' s';el.classList.toggle('low',left<=10);}
+  if(left<=0){
+    F.deadline=null;
+    if(F.phase==='place') fAutoPlace();
+    else if(F.phase==='declare') fDeclare(F.cur);
+    else if(F.phase==='proof') fEnd(F.doubter,()=>ty('timeUpLinks',{n:F.names[F.prover]},F.mode==='cpu'&&F.prover===0));
+  }
+},250);
+
+// ================= CODICE OMBRA =================
+let C=null, clevel='medio', ctimed=true;
+try{clevel=localStorage.getItem('co-level')||'medio'; if(clevel==='normale')clevel='medio';}catch(e){}
+try{const t=localStorage.getItem('co-time'); if(t!==null) ctimed=t==='1';}catch(e){}
+const CL=5, CMAX=15, CSECS=90;
+const CODES=[];(function gen(acc){if(acc.length===CL){CODES.push(acc);return;}for(let d=0;d<10;d++)if(!acc.includes(d))gen([...acc,d]);})([]);
+function cfb(sec,g){let ex=0,sum=0;for(let i=0;i<CL;i++){if(g[i]===sec[i])ex++;else if(sec.includes(g[i]))sum+=g[i];}return {ex,sum};}
+const fbKey=f=>f.ex+'|'+f.sum;
+
+function cNew(mode){
+  oClose(); G=null; F=null; M=null;
+  C={mode,names:pn(mode),codes:[null,null],hist:[[],[]],cur:0,
+     phase:'setup0',input:[],notes:[Array(10).fill(0),Array(10).fill(0)],deadline:null,solved:[false,false],thinking:false};
+  if(mode==='cpu') C.codes[1]=pick(CODES).slice();
+  renderC(); T.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function cIntro(){
+  T.innerHTML=`
+  <div style="display:flex;flex-direction:column;gap:12px">
+    <div class="eyebrow">${t('rulesOf',{g:gname('co')})}</div>
+    <ul class="rules">
+      <li>${t('co_r1',{cl:CL})}</li>
+      <li>${t('co_r2')}</li>
+      <li>${t('co_r3')}</li>
+      <li>${t('co_r4',{m:CMAX})}</li>
+      <li>${t('co_r5')}</li>
+    </ul>
+    <div class="row"><button class="btn" data-cgo="cpu">${t('playCpu')}</button><button class="btn ghost" data-cgo="2p">${t('play2p')}</button></div>
+  </div>`;
+  T.querySelectorAll('[data-cgo]').forEach(b=>b.onclick=()=>cNew(b.dataset.cgo));
+}
+
+function keypad(inp=C.input,attr='k'){
+  return `<div class="slots">${[...Array(CL).keys()].map(i=>`<div class="slot ${inp[i]!==undefined?'f':''}">${inp[i]!==undefined?inp[i]:'·'}</div>`).join('')}</div>
+  <div class="keys">${[1,2,3,4,5,6,7,8,9,0].map(d=>`<button data-${attr}="${d}" ${inp.includes(d)||inp.length>=CL?'disabled':''} aria-label="${t('digitN',{n:d})}">${d}</button>`).join('')}<button data-${attr}="del" ${inp.length?'':'disabled'} aria-label="${t('delete')}">⌫</button><button data-${attr}="clr" ${inp.length?'':'disabled'} aria-label="${t('clear')}">C</button></div>`;
+}
+function glist(h){
+  if(!h.length) return `<p class="label">${t('noGuesses')}</p>`;
+  return `<div class="glist">${h.map((x,i)=>x.timeout?`<div><span class="label">${i+1}.</span><span class="label">${t('timeUp')}</span></div>`
+    :`<div><span class="label">${i+1}.</span><span class="g">${x.g.join('')}</span>${x.ex===CL?`<span class="ok">${t('guessed')}</span>`:`<span class="ex">${t('inPlace',{n:x.ex})}</span><span class="sm">${t('sumN',{n:x.sum})}</span>`}</div>`).join('')}</div>`;
+}
+function cHeader(){
+  const on=p=>C.phase==='play'&&C.cur===p?'on':'';
+  return `<div class="score">
+    <div class="pl a ${on(0)}"><div class="n">${C.names[0]}</div><div class="v" style="font-size:1rem">${t('guessesN',{n:C.hist[0].length})}</div></div>
+    <div class="mid"><span>${gname('co')}</span><strong>${C.phase==='end'?t('end'):C.phase==='play'?t('roundN',{n:Math.min(C.hist[1].length+1,CMAX)}):t('setupPh')}</strong></div>
+    <div class="pl b ${on(1)}"><div class="n">${C.names[1]}</div><div class="v" style="font-size:1rem">${t('guessesN',{n:C.hist[1].length})}</div></div>
+  </div>`;
+}
+const cIsCpu=p=>C.mode==='cpu'&&p===1;
+
+function renderC(){
+  if(!C){cIntro();return;}
+  let body='';
+  const ph=C.phase;
+  if(ph==='setup0'||ph==='setup1'){
+    const p=ph==='setup0'?0:1;
+    body=`<p class="ctr">${ty('chooseCode',{n:C.names[p],cl:CL},C.mode==='cpu')}${C.mode==='2p'?t('dontShow'):''}</p>
+    ${keypad()}
+    <div class="row" style="justify-content:center"><button class="btn" id="cset" ${C.input.length===CL?'':'disabled'}>${t('confirmCode')}</button><button class="btn ghost" id="crand">${t('randomCode')}</button></div>`;
+  } else if(ph==='cover1'||ph==='cover2'){
+    const p=ph==='cover1'?1:0;
+    body=`<div class="cover"><div class="eyebrow">${ph==='cover1'?t('codeSaved'):t('codesReady')}</div><h2>${t('passDevice',{n:C.names[p]})}</h2>
+      <p class="lede">${ph==='cover1'?t('nowChooses'):t('startsFirst',{n:C.names[0]})}</p>
+      <button class="btn" id="cready">${t('iAmContinue',{n:C.names[p]})}</button></div>`;
+  } else if(ph==='play'){
+    const p=C.cur, opp=1-p, cpu=cIsCpu(p);
+    const me=C.mode==='cpu'?0:p;
+    const mine=C.mode==='cpu'?`<span class="mycode">${C.codes[0].join('')}</span>`:`<button class="btn ghost" id="cpeek">${t('holdToSee')}</button>`;
+    const last=C.hist[opp][C.hist[opp].length-1];
+    body=`<div class="row" style="justify-content:space-between"><span class="label">${ty('codeOf',{n:C.names[me]},C.mode==='cpu')} ${mine}</span>${C.solved[0]&&p===1?`<span class="label" style="color:var(--flip)">${t('lastChanceFor',{n:C.names[1]})}</span>`:''}</div>
+    ${cpu?`<p class="ctr">${t('cpuReasoning')}</p>`:`
+      <p class="ctr">${ty('guessTurn',{p:C.names[p],o:C.names[opp]},C.mode==='cpu')}${last&&C.mode==='2p'&&!last.timeout?` <span class="label">${t('lastGuessOf',{o:C.names[opp],g:last.g.join(''),ex:last.ex,s:last.sum})}</span>`:''}</p>
+      ${keypad()}
+      <div class="row" style="justify-content:center"><button class="btn" id="cgo" ${C.input.length===CL?'':'disabled'}>${t('tryCode')}</button>${C.deadline?`<span class="timer" id="ctimer">${Math.max(0,Math.ceil((C.deadline-Date.now())/1000))} s</span>`:''}</div>
+      <div style="display:flex;flex-direction:column;gap:6px"><span class="label">${ty('notesOf',{n:C.names[p]},C.mode==='cpu')}</span>
+        <div class="notes">${[0,1,2,3,4,5,6,7,8,9].map(d=>`<button data-n="${d}" class="n${C.notes[p][d]}">${d}<small>${['','✕','✓'][C.notes[p][d]]}</small></button>`).join('')}</div></div>`}
+    <div class="cols">
+      <div><span class="label">${ty('guessesOf',{n:C.names[p]},C.mode==='cpu'&&p===0)}</span>${glist(C.hist[p])}</div>
+      <div><span class="label">${ty('guessesOf',{n:C.names[opp]},C.mode==='cpu'&&opp===0)}</span>${glist(C.hist[opp])}</div>
+    </div>
+    <div class="row">${C.mode==='cpu'?`<span class="label">${t('level')}</span><div class="seg" role="group" aria-label="${t('level')}">${['facile','medio','difficile'].map(l=>`<button data-clv="${l}" aria-pressed="${l===clevel}">${lvl(l)}</button>`).join('')}</div>`:''}
+      <span class="label">${t('time')}</span><div class="seg" role="group" aria-label="${t('time')}"><button data-ct="1" aria-pressed="${ctimed}">${CSECS} s</button><button data-ct="0" aria-pressed="${!ctimed}">${t('off')}</button></div></div>`;
+  } else {
+    const w=C.winner;
+    const msg=w<0?t('tie'):C.mode==='cpu'?(w===0?t('youWon'):t('cpuWon')):t('wins',{n:C.names[w]});
+    body=`<div class="cover" style="padding:10px"><div class="eyebrow">${t('gameOver')}</div><h2>${msg}</h2><p class="lede">${V(C.why)}</p>
+      <p class="label">${ty('codeOf',{n:C.names[0]},C.mode==='cpu')} <span class="mycode">${C.codes[0].join('')}</span> · ${t('codeOf',{n:C.names[1]})} <span class="mycode">${C.codes[1].join('')}</span></p></div>
+    <div class="cols"><div><span class="label">${ty('guessesOf',{n:C.names[0]},C.mode==='cpu')}</span>${glist(C.hist[0])}</div><div><span class="label">${t('guessesOf',{n:C.names[1]})}</span>${glist(C.hist[1])}</div></div>
+    <div class="row" style="justify-content:center"><button class="btn" id="cagain">${t('rematch')}</button><button class="btn ghost" id="cmenu">${t('rulesModes')}</button></div>`;
+  }
+  if(ph==='play'&&!cIsCpu(C.cur)&&ctimed&&!C.deadline) C.deadline=Date.now()+CSECS*1000;
+  T.innerHTML=cHeader()+body;
+  bindC();
+  if(ph==='play'&&cIsCpu(C.cur)&&!C.thinking){C.thinking=true;setTimeout(cpuGuess,900);}
+}
+
+function bindC(){
+  T.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;
+    if(k==='del')C.input.pop(); else if(k==='clr')C.input=[]; else if(C.input.length<CL&&!C.input.includes(+k))C.input.push(+k);
+    renderC();});
+  T.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{const d=+b.dataset.n,n=C.notes[C.cur];n[d]=(n[d]+1)%3;renderC();});
+  T.querySelectorAll('[data-clv]').forEach(b=>b.onclick=()=>{clevel=b.dataset.clv;try{localStorage.setItem('co-level',clevel)}catch(e){}renderC();});
+  T.querySelectorAll('[data-ct]').forEach(b=>b.onclick=()=>{ctimed=b.dataset.ct==='1';try{localStorage.setItem('co-time',ctimed?'1':'0')}catch(e){}C.deadline=null;renderC();});
+  const s=$('#cset'); if(s) s.onclick=()=>cSetCode(C.input.slice());
+  const r=$('#crand'); if(r) r.onclick=()=>{C.input=pick(CODES).slice();renderC();};
+  const rd=$('#cready'); if(rd) rd.onclick=()=>{C.phase=C.phase==='cover1'?'setup1':'play';C.input=[];renderC();};
+  const g=$('#cgo'); if(g) g.onclick=()=>cGuess(C.cur,C.input.slice());
+  const pk=$('#cpeek'); if(pk){const show=()=>{pk.textContent=C.codes[C.cur].join('');pk.classList.add('mycode');},hide=()=>{pk.textContent=t('holdToSee');pk.classList.remove('mycode');};
+    pk.onpointerdown=show;pk.onpointerup=pk.onpointerleave=pk.onpointercancel=hide;}
+  const a=$('#cagain'); if(a) a.onclick=()=>cNew(C.mode);
+  const m=$('#cmenu'); if(m) m.onclick=()=>{C=null;renderC();};
+}
+
+function cSetCode(code){
+  if(C.phase==='setup0'){C.codes[0]=code;C.input=[];C.phase=C.mode==='cpu'?'play':'cover1';}
+  else {C.codes[1]=code;C.input=[];C.phase='cover2';}
+  renderC();
+}
+
+function cGuess(p,g){
+  C.deadline=null; C.input=[];
+  if(g){const f=cfb(C.codes[1-p],g);C.hist[p].push({g,ex:f.ex,sum:f.sum});if(f.ex===CL)C.solved[p]=true;}
+  else C.hist[p].push({timeout:true});
+  if(p===1){
+    if(C.solved[0]||C.solved[1]||C.hist[1].length>=CMAX) return cEnd();
+  }
+  C.cur=1-p; C.thinking=false; renderC();
+}
+function cEnd(){
+  C.phase='end'; C.deadline=null;
+  const [a,b]=C.solved;
+  if(a&&b){C.winner=-1;C.why=()=>t('bothGuessed',{n:C.hist[0].length});}
+  else if(a){C.winner=0;C.why=()=>ty('guessedIn',{n:C.names[0],k:C.hist[0].length},C.mode==='cpu');}
+  else if(b){C.winner=1;C.why=()=>t('guessedIn',{n:C.names[1],k:C.hist[1].length});}
+  else {C.winner=-1;C.why=()=>t('noneGuessed',{m:CMAX});}
+  if(C.mode==='cpu'&&!C.rec){C.rec=true;recordResult('co',clevel,C.winner);}
+  renderC();
+}
+
+function cpuGuess(){
+  if(!C||C.phase!=='play'||!cIsCpu(C.cur)) return;
+  let cand=CODES.filter(c=>C.hist[1].every(h=>h.timeout||fbKey(cfb(c,h.g))===fbKey(h)));
+  if(!cand.length) cand=CODES;
+  let g;
+  if(clevel==='facile') g=Math.random()<.7?pick(CODES):pick(cand);
+  else if(clevel==='medio'||cand.length<=2) g=pick(cand);
+  else {
+    const set=new Set(cand.map(c=>c.join('')));
+    const pool=cand.length>150?shuffle(cand).slice(0,60).concat(shuffle(CODES).slice(0,60)):cand.concat(shuffle(CODES).slice(0,60));
+    let bs=1e9;
+    const sub=cand.length>1500?shuffle(cand).slice(0,1500):cand;
+    for(const x of pool){const m={};let mx=0;for(const c of sub){const k=fbKey(cfb(c,x));m[k]=(m[k]||0)+1;if(m[k]>mx)mx=m[k];}
+      const sc=mx-(set.has(x.join(''))?.5:0)+Math.random()*.1; if(sc<bs){bs=sc;g=x;}}
+  }
+  cGuess(1,g.slice());
+}
+
+setInterval(()=>{
+  if(!C||!C.deadline||C.phase!=='play') return;
+  const left=Math.max(0,Math.ceil((C.deadline-Date.now())/1000));
+  const el=document.getElementById('ctimer'); if(el){el.textContent=left+' s';el.classList.toggle('low',left<=10);}
+  if(left<=0){ const g=C.input.length===CL?C.input.slice():null; cGuess(C.cur,g); }
+},250);
+
+// ================= SFIDA ONLINE (Codice Ombra) =================
+const ART_URL='https://claude.ai/artifact/GJdue5FGGF8pBtLcQVh7Fj';
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ON={db:null,user:null,uid:null,ready:false,readOnly:false};
+let O=null;
+function oClose(){ if(O&&O.unsub) O.unsub(); if(O&&O.timer) clearTimeout(O.timer); O=null; try{ if(location.hash.startsWith('#co-')) history.replaceState(null,'',location.pathname+location.search); }catch(e){} }
+async function sha(s){
+  try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');}
+  catch(e){let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))|0;return 'x'+h;}
+}
+const rid=n=>{const a='abcdefghijkmnpqrstuvwxyz23456789';let r='';for(let i=0;i<n;i++)r+=a[Math.floor(Math.random()*a.length)];return r;};
+async function names(ids){
+  const out={}; ids=ids.filter(Boolean);
+  let ps={}; try{ if(ON.user&&ids.length) ps=await ON.user.profiles(ids); }catch(e){}
+  for(const id of ids) out[id]= id===ON.uid?t('you'):((ps[id]&&ps[id].name)||t('opponent'));
+  return out;
+}
+ON.init=(async()=>{
+  try{ if(window.claude&&window.claude.use){ const [db,user]=await Promise.all([window.claude.use('db'),window.claude.use('user')]); ON.db=db; ON.user=user; ON.uid=user?await user.id():null; } }catch(e){}
+  ON.ready=true;
+  if(location.hash.startsWith('#co-')&&ON.db&&ON.uid) oOpen(location.hash.slice(4));
+})();
+
+const onlineNote=()=>`<p class="label">${t('onlineNote')}</p>`;
+
+async function oLobby(){
+  oClose(); G=null; F=null; C=null; M=null;
+  T.scrollIntoView({behavior:'smooth',block:'start'});
+  if(!ON.ready){ T.innerHTML=`<p class="ctr">${t('connecting')}</p>`; setTimeout(oLobby,800); return; }
+  if(!ON.db||!ON.uid){ T.innerHTML=`<div class="cover"><div class="eyebrow">${t('onlineChallenge')}</div><h2>${t('onlineNA')}</h2><p class="lede">${t('onlineNAdesc')}</p></div>`; return; }
+  T.innerHTML=`<div style="display:flex;flex-direction:column;gap:14px">
+    <div class="eyebrow">${t('gOnline',{g:gname('co')})}</div>
+    <p class="lede">${t('onlineDesc')}</p>
+    <div class="row"><button class="btn" id="onew">${t('createChallenge')}</button></div>
+    ${onlineNote()}
+    <div class="cols"><div><span class="label">${t('yourMatches')}</span><div id="omine" class="glist"><p class="label">${t('loading')}</p></div></div>
+    <div><span class="label">${t('openChallenges')}</span><div id="oopen" class="glist"><p class="label">${t('loading')}</p></div></div></div>
+  </div>`;
+  $('#onew').onclick=oCreate;
+  try{
+    const col=ON.db.collection('matches');
+    const [a,b,c]=await Promise.all([col.where('host','==',ON.uid).limit(50).get(),col.where('guest','==',ON.uid).limit(50).get(),col.where('open','==',true).limit(30).get()]);
+    const mine=[...a.docs,...b.docs].map(d=>({id:d.id,...d.data()})).sort((x,y)=>(y.created||0)-(x.created||0));
+    const open=c.docs.map(d=>({id:d.id,...d.data()})).filter(m=>m.host!==ON.uid);
+    const nm=await names([...mine,...open].flatMap(m=>[m.host,m.guest]));
+    const mEl=$('#omine'), oEl=$('#oopen'); if(!mEl) return;
+    mEl.innerHTML=mine.length?mine.map(m=>{const opp=m.host===ON.uid?m.guest:m.host;return `<div><span>${opp?t('vsN',{n:esc(nm[opp])}):t('waitingOpp')}</span><span class="label">${new Date(m.created||0).toLocaleDateString(LOCALES[LANG])}</span><button class="btn ghost" data-om="${esc(m.id)}" style="margin-left:auto;padding:4px 10px">${t('openBtn')}</button></div>`;}).join(''):`<p class="label">${t('noMatches')}</p>`;
+    oEl.innerHTML=open.length?open.map(m=>`<div><span>${t('seeksOpp',{n:esc(nm[m.host])})}</span><button class="btn" data-om="${esc(m.id)}" style="margin-left:auto;padding:4px 10px">${t('join')}</button></div>`).join(''):`<p class="label">${t('noOpen')}</p>`;
+    T.querySelectorAll('[data-om]').forEach(x=>x.onclick=()=>oOpen(x.dataset.om));
+  }catch(e){ const mEl=$('#omine'); if(mEl) mEl.innerHTML=`<p class="label">${t('cantRead')}</p>`; const oEl=$('#oopen'); if(oEl) oEl.innerHTML=''; }
+}
+
+async function oCreate(){
+  const id=rid(10);
+  try{
+    await ON.db.doc('matches/'+id).set({game:'codice',host:ON.uid,guest:null,open:true,created:Date.now(),commits:{},g:{},reveal:{}});
+    oOpen(id);
+  }catch(e){
+    T.insertAdjacentHTML('beforeend',`<p class="msg">${e&&e.code==='quota_exceeded'?t('quotaFull'):t('noPermCreate')}</p>`);
+  }
+}
+
+function oOpen(id){
+  if(!/^[a-z0-9]{4,20}$/.test(id)) return oLobby();
+  oClose(); G=null; F=null; C=null; M=null; markGame('co');
+  O={id,data:null,input:[],notes:Array(10).fill(0),mycode:null,busy:false,answering:-1,revealing:false,loaded:false,msg:''};
+  try{ history.replaceState(null,'','#co-'+id); }catch(e){}
+  T.innerHTML=`<p class="ctr">${t('loadingMatch')}</p>`;
+  O.timer=setTimeout(()=>{ if(O&&!O.loaded){ T.innerHTML=`<p class="ctr">${t('matchNoLoad')}</p>`; } },10000);
+  ON.db.doc(`data/users/${ON.uid}/co-${id}`).get().then(s=>{ if(O&&O.id===id&&s.exists){O.mycode=s.data();oRender();setTimeout(oAuto,0);} }).catch(()=>{});
+  const my=O;
+  O.unsub=ON.db.doc('matches/'+id).onSnapshot(s=>{
+    if(O!==my) return;
+    if(!s.metadata.fromCache){O.loaded=true;clearTimeout(O.timer);}
+    O.data=s.exists?s.data():null; oRender(); setTimeout(oAuto,0);
+  },()=>{ if(O===my){ T.innerHTML=`<p class="ctr">${t('matchUnreach')}</p>`; } });
+}
+
+function oState(){
+  const d=O.data, me=ON.uid;
+  const role=d.host===me?'host':d.guest===me?'guest':'spect';
+  const ks=Object.keys(d.g||{}).map(Number).sort((a,b)=>a-b);
+  const list=ks.map(k=>({k,...d.g[k]}));
+  const answered=list.filter(x=>typeof x.ex==='number');
+  const pending=list.find(x=>typeof x.ex!=='number');
+  const hc=answered.filter(x=>x.by===d.host).length, gc=answered.filter(x=>x.by===d.guest).length;
+  const hs=answered.some(x=>x.by===d.host&&x.ex===CL), gs=answered.some(x=>x.by===d.guest&&x.ex===CL);
+  const both=d.guest&&d.commits&&d.commits[d.host]&&d.commits[d.guest];
+  const ended=both&&!pending&&hc===gc&&(hs||gs||gc>=CMAX);
+  const nextBy=answered.length%2===0?d.host:d.guest;
+  return {role,list,answered,pending,hc,gc,hs,gs,both,ended,nextBy,next:ks.length?ks[ks.length-1]+1:0};
+}
+
+// Azioni automatiche: rispondere ai tentativi sul mio codice e rivelarlo a fine partita
+async function oAuto(){
+  if(!O||!O.data||O.busy) return;
+  const st=oState(), d=O.data;
+  if(st.pending&&st.pending.by!==ON.uid&&(st.role==='host'||st.role==='guest')&&O.mycode&&O.answering!==st.pending.k){
+    O.answering=st.pending.k; O.busy=true;
+    const f=cfb(O.mycode.code,st.pending.g);
+    try{ await ON.db.doc('matches/'+O.id).update({g:{[st.pending.k]:{ex:f.ex,sum:f.sum}}}); }catch(e){ O.answering=-1; }
+    O.busy=false; return;
+  }
+  if(st.ended&&(st.role==='host'||st.role==='guest')&&O.mycode&&!(d.reveal&&d.reveal[ON.uid])&&!O.revealing){
+    O.revealing=true;
+    try{ await ON.db.doc('matches/'+O.id).update({reveal:{[ON.uid]:{code:O.mycode.code,salt:O.mycode.salt}}}); }catch(e){ O.revealing=false; }
+  }
+}
+
+async function oRender(){
+  if(!O) return;
+  const d=O.data;
+  if(!d){ if(O.loaded) T.innerHTML=`<div class="cover"><h2>${t('matchNotFound')}</h2><button class="btn" id="olob">${t('backOnline')}</button></div>`; const b=$('#olob'); if(b) b.onclick=oLobby; return; }
+  const st=oState(), me=ON.uid;
+  const nm=await names([d.host,d.guest]);
+  if(!O||O.data!==d) return;
+  const link=`${ART_URL}#co-${O.id}`;
+  const opp=st.role==='host'?d.guest:d.host;
+  const head=`<div class="score">
+    <div class="pl a ${!st.ended&&st.both&&st.nextBy===d.host?'on':''}"><div class="n">${esc(nm[d.host])}</div><div class="v" style="font-size:1rem">${t('guessesN',{n:st.hc})}</div></div>
+    <div class="mid"><span>Online</span><strong>${st.ended?t('end'):st.both?t('roundN',{n:Math.min(st.gc+1,CMAX)}):t('setupPh')}</strong></div>
+    <div class="pl b ${!st.ended&&st.both&&st.nextBy===d.guest?'on':''}"><div class="n">${d.guest?esc(nm[d.guest]):t('waiting')}</div><div class="v" style="font-size:1rem">${t('guessesN',{n:st.gc})}</div></div></div>`;
+  let body='';
+  if(st.role==='spect'){
+    body=d.guest?`<p class="ctr">${t('matchFull')}</p>`
+      :`<p class="ctr">${t('challengesYou',{n:esc(nm[d.host]),g:gname('co')})}</p><div class="row" style="justify-content:center"><button class="btn" id="ojoin">${t('accept')}</button></div>`;
+  } else if(!d.guest){
+    body=`<p class="ctr">${t('created')}</p>
+    <div class="row" style="justify-content:center"><input id="olink" readonly value="${esc(link)}" style="flex:1;min-width:0;max-width:440px;background:var(--panel2);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:9px;font-family:var(--f-mono);font-size:.8rem"><button class="btn" id="ocopy">${t('copyLink')}</button></div>
+    ${onlineNote()}${oSetupHTML(st)}`;
+  } else if(!st.both){
+    body=oSetupHTML(st);
+  } else if(!st.ended){
+    const myTurn=st.nextBy===me&&!st.pending;
+    let turnTxt;
+    if(st.pending) turnTxt=st.pending.by===me?t('sentWait',{n:esc(nm[opp])}):(O.mycode?t('answering'):t('missingCode'));
+    else turnTxt=myTurn?t('yourTurnGuess',{n:esc(nm[opp])}):t('theirTurn',{n:esc(nm[opp])});
+    body=`<div class="row" style="justify-content:space-between"><span class="label">${t('yourCode')} <span class="mycode">${O.mycode?O.mycode.code.join(''):'?'}</span></span>${st.hs&&st.role==='guest'&&myTurn?`<span class="label" style="color:var(--flip)">${t('lastChance')}</span>`:''}</div>
+    <p class="ctr">${turnTxt}</p>
+    ${myTurn?`${keypad(O.input,'ok')}<div class="row" style="justify-content:center"><button class="btn" id="ogo" ${O.input.length===CL?'':'disabled'}>${t('tryCode')}</button></div>
+      <div style="display:flex;flex-direction:column;gap:6px"><span class="label">${t('notesLocal')}</span><div class="notes">${[0,1,2,3,4,5,6,7,8,9].map(x=>`<button data-on="${x}" class="n${O.notes[x]}">${x}<small>${['','✕','✓'][O.notes[x]]}</small></button>`).join('')}</div></div>`:''}`;
+  } else {
+    const w=st.hs&&st.gs?null:st.hs?d.host:st.gs?d.guest:null;
+    const rv=d.reveal||{};
+    const checks=[];
+    for(const p of [d.host,d.guest]){ const r=rv[p]; if(!r) continue; const ok=(await sha(r.code.join('')+':'+r.salt))===d.commits[p] && st.answered.filter(x=>x.by!==p).every(x=>{const f=cfb(r.code,x.g);return f.ex===x.ex&&f.sum===x.sum;}); checks.push({p,ok,code:r.code.join('')}); }
+    if(!O||O.data!==d) return;
+    body=`<div class="cover" style="padding:10px"><div class="eyebrow">${t('gameOver')}</div><h2>${w===null?t('tie'):w===me?t('youWon'):t('wins',{n:esc(nm[w])})}</h2>
+      <p class="label">${checks.map(c=>`${ty('codeOf',{n:esc(nm[c.p])},c.p===me)} <span class="mycode">${c.code}</span> ${c.ok?t('answersOk'):t('answersBad')}`).join(' · ')||t('waitReveal')}</p></div>`;
+  }
+  if(st.both||st.list.length){
+    const gl=by=>glist(st.list.filter(x=>x.by===by).map(x=>typeof x.ex==='number'?x:{g:x.g,ex:'…',sum:'…'}));
+    body+=`<div class="cols"><div><span class="label">${ty('guessesOf',{n:esc(nm[d.host])},d.host===me)}</span>${gl(d.host)}</div><div><span class="label">${ty('guessesOf',{n:d.guest?esc(nm[d.guest]):t('opponentLow')},!!d.guest&&d.guest===me)}</span>${gl(d.guest)}</div></div>`;
+  }
+  body+=`<p class="msg">${esc(O.msg||'')}</p><div class="row" style="justify-content:center"><button class="btn ghost" id="olob">${t('allOnline')}</button></div>`;
+  T.innerHTML=head+body;
+  oBind(st);
+}
+
+function oSetupHTML(st){
+  if(st.role==='spect') return '';
+  if(O.data.commits&&O.data.commits[ON.uid]) return `<p class="ctr">${t('codeReady')}${O.mycode?`: <span class="mycode">${O.mycode.code.join('')}</span>`:''}. ${O.data.guest?t('waitOppCode'):''}</p>`;
+  return `<p class="ctr">${t('chooseCodeOnline',{cl:CL})}</p>${keypad(O.input,'ok')}
+  <div class="row" style="justify-content:center"><button class="btn" id="oset" ${O.input.length===CL?'':'disabled'}>${t('confirmCode')}</button><button class="btn ghost" id="orand">${t('randomCode')}</button></div>`;
+}
+
+function oBind(st){
+  T.querySelectorAll('[data-ok]').forEach(b=>b.onclick=()=>{const k=b.dataset.ok;
+    if(k==='del')O.input.pop(); else if(k==='clr')O.input=[]; else if(O.input.length<CL&&!O.input.includes(+k))O.input.push(+k);
+    oRender();});
+  T.querySelectorAll('[data-on]').forEach(b=>b.onclick=()=>{const x=+b.dataset.on;O.notes[x]=(O.notes[x]+1)%3;oRender();});
+  const q=id=>document.getElementById(id);
+  if(q('olob')) q('olob').onclick=oLobby;
+  if(q('ocopy')) q('ocopy').onclick=async()=>{const i=q('olink');try{await navigator.clipboard.writeText(i.value);q('ocopy').textContent=t('copied');}catch(e){i.select();}};
+  if(q('orand')) q('orand').onclick=()=>{O.input=pick(CODES).slice();oRender();};
+  if(q('oset')) q('oset').onclick=async()=>{
+    const code=O.input.slice(), salt=rid(16), id=O.id;
+    try{
+      await ON.db.doc(`data/users/${ON.uid}/co-${id}`).set({code,salt});
+      O.mycode={code,salt}; O.input=[];
+      await ON.db.doc('matches/'+id).update({commits:{[ON.uid]:await sha(code.join('')+':'+salt)}});
+    }catch(e){O.msg=t('cantSave');oRender();}
+  };
+  if(q('ogo')) q('ogo').onclick=async()=>{
+    const g=O.input.slice(); O.input=[];
+    try{ await ON.db.doc('matches/'+O.id).update({g:{[st.next]:{by:ON.uid,g}}}); }catch(e){O.msg=t('notSent');oRender();}
+  };
+  if(q('ojoin')) q('ojoin').onclick=async()=>{
+    const ref=ON.db.doc('matches/'+O.id);
+    try{
+      const l=await ref.acquire({holder:ON.uid,ttlMs:5000});
+      if(!l.acquired){O.msg=t('someoneJoining');return oRender();}
+      const s=await ref.get();
+      if(s.exists&&!s.data().guest) await ref.update({guest:ON.uid,open:false});
+    }catch(e){O.msg=t('cantJoin');oRender();}
+  };
+}
+
+
+// ================= MERCATO DEI BUGIARDI =================
+let M=null, mtimed=true;
+try{const t=localStorage.getItem('mb-time'); if(t!==null) mtimed=t==='1';}catch(e){}
+const MSTART=12, MPEN=3, MHAND=4, MSECS=45;
+function series(st){const s=new Set(st);for(let v=1;v<=7;v++)if(s.has(v)&&s.has(v+1)&&s.has(v+2))return [v,v+1,v+2];return null;}
+// quanto un valore aiuta una bancarella: 3 = completa una serie, 1 = si avvicina, 0 = inutile
+function useful(st,v){const s=new Set(st);if(s.has(v))return 0;
+  if((s.has(v-1)&&s.has(v-2))||(s.has(v-1)&&s.has(v+1))||(s.has(v+1)&&s.has(v+2)))return 3;
+  return (s.has(v-1)||s.has(v+1)||s.has(v-2)||s.has(v+2))?1:0;}
+
+function mNew(mode){
+  oClose(); G=null; F=null; C=null;
+  const deck=shuffle(ALL.flatMap(v=>[v,v,v]));
+  const h0=deck.splice(0,MHAND), h1=deck.splice(0,MHAND);
+  M={mode,names:pn(mode),deck,hands:[h0,h1],coins:[MSTART,MSTART],
+     stalls:[[],[]],discard:[],seller:0,phase:mode==='2p'?'coverSell':'sell',offer:null,sel:null,decl:null,last:null,deadline:null,thinking:false};
+  markGame('mb'); renderM(); T.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function mIntro(){
+  T.innerHTML=`
+  <div style="display:flex;flex-direction:column;gap:12px">
+    <div class="eyebrow">${t('rulesOf',{g:gname('mb')})}</div>
+    <ul class="rules">
+      <li>${t('mb_r1',{h:MHAND,c:MSTART})}</li>
+      <li>${t('mb_r2')}</li>
+      <li>${t('mb_r3')}</li>
+      <li>${t('mb_r4',{p:MPEN})}</li>
+      <li>${t('mb_r5')}</li>
+      <li>${t('mb_r6')}</li>
+    </ul>
+    <div class="row">${lvSeg(mlevel,'mlv')}</div>
+    <div class="row"><button class="btn" data-mgo="cpu">${t('playCpu')}</button><button class="btn ghost" data-mgo="2p">${t('play2p')}</button></div>
+  </div>`;
+  T.querySelectorAll('[data-mgo]').forEach(b=>b.onclick=()=>mNew(b.dataset.mgo));
+  T.querySelectorAll('[data-mlv]').forEach(b=>b.onclick=()=>{mlevel=b.dataset.mlv;try{localStorage.setItem('mb-level',mlevel)}catch(e){}mIntro();});
+}
+
+const mCpu=p=>M.mode==='cpu'&&p===1;
+function stallHTML(p){
+  const st=M.stalls[p].slice().sort((a,b)=>a-b), ser=series(st)||[];
+  let mark=M.phase==='result'&&M.arrived&&M.arrived.p===p?M.arrived.v:null;
+  return `<div style="display:flex;flex-direction:column;gap:6px;min-width:0"><span class="label">${ty('stallOf',{n:M.names[p]},M.mode==='cpu'&&p===0)}</span>
+    <div class="stall">${st.length?st.map(v=>{const nw=v===mark;if(nw)mark=null;return `<span class="pc ${ser.includes(v)?'ser':''} ${nw?'arr':''}" ${nw?`title="${t('justArrived')}"`:''}>${v}</span>`;}).join(''):`<span class="label">${t('empty')}</span>`}</div></div>`;
+}
+function mHeader(){
+  const on=p=>(M.phase==='sell'&&M.seller===p)||(M.phase==='buy'&&M.seller!==p)?'on':'';
+  return `<div class="score">
+    <div class="pl a ${on(0)}"><div class="n">${M.names[0]}</div><div class="v">${M.coins[0]}<small style="font-size:.9rem"> ${t(M.coins[0]===1?'coin1':'coinsW')}</small></div></div>
+    <div class="mid"><span>${t('deck')}</span><strong>${M.deck.length}</strong></div>
+    <div class="pl b ${on(1)}"><div class="n">${M.names[1]}</div><div class="v">${M.coins[1]}<small style="font-size:.9rem"> ${t(M.coins[1]===1?'coin1':'coinsW')}</small></div></div></div>`;
+}
+const mTimer=()=>M.deadline?`<span class="timer" id="mtimer">${Math.max(0,Math.ceil((M.deadline-Date.now())/1000))} s</span>`:'';
+
+function renderM(){
+  if(!M){mIntro();return;}
+  const s=M.seller, b=1-s, ph=M.phase;
+  const actor=ph==='sell'?s:b;
+  if((ph==='sell'||ph==='buy')&&mtimed&&!mCpu(actor)&&!M.deadline) M.deadline=Date.now()+MSECS*1000;
+  let body='';
+  if(ph==='coverSell'||ph==='coverBuy'){
+    const p=ph==='coverSell'?s:b;
+    body=`<div class="cover"><div class="eyebrow">${ph==='coverSell'?t('selling'):t('offerReady')}</div><h2>${t('passDevice',{n:M.names[p]})}</h2>
+      <p class="lede">${ph==='coverSell'?t('nowSells',{n:M.names[p]}):t('preparedOffer',{n:M.names[s]})}</p>
+      <button class="btn" id="mready">${t('iAmShow',{n:M.names[p]})}</button></div>`;
+  } else if(ph==='sell'){
+    if(mCpu(s)) body=`<p class="ctr">${t('cpuChoosesOffer')}</p>`;
+    else {
+      const h=M.hands[s];
+      body=`<p class="ctr">${ty('sellPrompt',{s:M.names[s],b:M.names[b]},M.mode==='cpu')}</p>
+      <div class="hand" style="grid-template-columns:repeat(${Math.max(h.length,4)},minmax(0,1fr));max-width:${Math.max(h.length,4)*80}px">${h.map((v,i)=>`<button class="hc ${M.sel===i?'sel':''}" data-mh="${i}" aria-label="${t('cardN',{n:v})}">${v}</button>`).join('')}</div>
+      <div style="display:flex;flex-direction:column;gap:6px;align-items:center"><span class="label">${t('declareIs')}</span>
+        <div class="keys" style="grid-template-columns:repeat(9,minmax(0,1fr))">${ALL.map(v=>`<button data-md="${v}" aria-pressed="${M.decl===v}">${v}</button>`).join('')}</div></div>
+      <div class="row" style="justify-content:center"><button class="btn" id="moffer" ${M.sel!==null&&M.decl?'':'disabled'}>${M.sel!==null&&M.decl?(M.hands[s][M.sel]===M.decl?t('offerTruth'):t('offerLie')):t('offerCard')}</button>${mTimer()}</div>`;
+    }
+  } else if(ph==='buy'){
+    const d=M.offer.decl;
+    if(mCpu(b)) body=`<div class="stage"><div class="card back"><span class="num">?</span><span class="lab">${t('declares',{d})}</span></div></div><p class="ctr">${t('cpuEvaluates')}</p>`;
+    else body=`<div class="stage"><div class="card back"><span class="num">?</span><span class="lab">${t('declares',{d})}</span></div></div>
+      <p class="ctr">${ty('saysIs',{s:M.names[s],d,b:M.names[b]},M.mode==='cpu')}</p>
+      <div class="row" style="justify-content:center"><button class="btn" id="mbuy" ${M.coins[b]>=d?'':'disabled'}>${t('buyFor',{d})}</button><button class="btn ghost" id="mcall">${t('liar')}</button><button class="btn ghost" id="mleave">${t('leave1')}</button>${mTimer()}</div>
+      <div style="display:flex;flex-direction:column;gap:6px;align-items:center"><span class="label">${t('yourHand')}</span><div class="stall">${M.hands[b].slice().sort((x,y)=>x-y).map(v=>`<span class="pc">${v}</span>`).join('')||`<span class="label">${t('empty')}</span>`}</div></div>`;
+  } else if(ph==='result'){
+    const L=M.last;
+    body=`<div class="stage"><div class="card ${L.card===L.decl?'':'c2'}"><span class="num">${L.card}</span><span class="lab">${t('declared',{d:L.decl})}</span></div></div>
+      <div class="verdict"><span class="big ${L.card!==L.decl?'flip':''}">${L.card===L.decl?t('wasTruth'):t('wasLie')}</span><span class="label">${V(L.msg)}</span></div>
+      <div class="row" style="justify-content:center"><button class="btn" id="mnext">${mOver()?t('seeResult'):t('next')}</button></div>`;
+  } else {
+    if(M.mode==='cpu'&&!M.rec){M.rec=true;recordResult('mb',mlevel,M.winner);}
+    body=`<div class="cover" style="padding:12px"><div class="eyebrow">${t('gameOver')}</div><h2>${M.winner<0?t('tie'):M.mode==='cpu'?(M.winner===0?t('youWon'):t('cpuWon')):t('wins',{n:M.names[M.winner]})}</h2><p class="lede">${V(M.why)}</p>
+      <div class="row" style="justify-content:center"><button class="btn" id="magain">${t('rematch')}</button><button class="btn ghost" id="mmenu">${t('btnRules')}</button></div></div>`;
+  }
+  const disc=M.discard.length?`<div style="display:flex;flex-direction:column;gap:6px"><span class="label">${t('discards')}</span><div class="stall">${M.discard.slice().sort((a,b)=>a-b).map(v=>`<span class="pc dim">${v}</span>`).join('')}</div></div>`:'';
+  const showBoard=!(ph==='coverSell'||ph==='coverBuy');
+  T.innerHTML=mHeader()+body+(showBoard?`<div class="cols">${stallHTML(0)}${stallHTML(1)}</div>${disc}`:'')
+    +(ph==='end'?'':`<div class="row">${M.mode==='cpu'?lvSeg(mlevel,'mlv'):''}<span class="label">${t('time')}</span><div class="seg" role="group" aria-label="${t('time')}"><button data-mt="1" aria-pressed="${mtimed}">${t('perMove',{s:MSECS})}</button><button data-mt="0" aria-pressed="${!mtimed}">${t('off')}</button></div></div>`);
+  bindM();
+  if((ph==='sell'&&mCpu(s))||(ph==='buy'&&mCpu(b))){ if(!M.thinking){M.thinking=true;setTimeout(ph==='sell'?cpuSell:cpuBuy,900);} }
+}
+
+function bindM(){
+  const q=id=>document.getElementById(id);
+  T.querySelectorAll('[data-mh]').forEach(x=>x.onclick=()=>{M.sel=+x.dataset.mh;renderM();});
+  T.querySelectorAll('[data-md]').forEach(x=>x.onclick=()=>{M.decl=+x.dataset.md;renderM();});
+  T.querySelectorAll('[data-mlv]').forEach(x=>x.onclick=()=>{mlevel=x.dataset.mlv;try{localStorage.setItem('mb-level',mlevel)}catch(e){}renderM();});
+  T.querySelectorAll('[data-mt]').forEach(x=>x.onclick=()=>{mtimed=x.dataset.mt==='1';try{localStorage.setItem('mb-time',mtimed?'1':'0')}catch(e){}M.deadline=null;renderM();});
+  if(q('mready')) q('mready').onclick=()=>{M.phase=M.phase==='coverSell'?'sell':'buy';renderM();};
+  if(q('moffer')) q('moffer').onclick=()=>mOffer(M.sel,M.decl);
+  if(q('mbuy')) q('mbuy').onclick=()=>mResolve('buy');
+  if(q('mcall')) q('mcall').onclick=()=>mResolve('call');
+  if(q('mleave')) q('mleave').onclick=()=>mResolve('leave');
+  if(q('mnext')) q('mnext').onclick=mNext;
+  if(q('magain')) q('magain').onclick=()=>mNew(M.mode);
+  if(q('mmenu')) q('mmenu').onclick=()=>{M=null;renderM();};
+}
+
+function mOffer(i,decl){
+  const s=M.seller, card=M.hands[s][i];
+  M.hands[s].splice(i,1);
+  M.offer={card,decl}; M.sel=null; M.decl=null; M.deadline=null; M.thinking=false;
+  M.phase=M.mode==='2p'?'coverBuy':'buy';
+  renderM();
+}
+function mResolve(ch){
+  const s=M.seller,b=1-s,{card,decl}=M.offer,S=M.names[s],B=M.names[b];
+  const pay=(from,to,n)=>{n=Math.min(n,M.coins[from]);M.coins[from]-=n;M.coins[to]+=n;return n;};
+  let k,n; M.arrived=null;
+  if(ch==='buy'){n=pay(b,s,decl);M.stalls[b].push(card);M.arrived={p:b,v:card};k=card===decl?'buyT':'buyL';}
+  else if(ch==='call'){
+    if(card!==decl){n=pay(s,b,MPEN);M.stalls[b].push(card);M.arrived={p:b,v:card};k='callCaught';}
+    else{n=pay(b,s,MPEN);M.stalls[s].push(card);M.arrived={p:s,v:card};k='callWrong';}
+  } else {n=pay(b,s,1);M.discard.push(card);k='leave';}
+  const cpuM=M.mode==='cpu', msg=()=>MBMSG[LANG]({k,s,b,n,card,cpu:cpuM,nm:M.names});
+  M.last={card,decl,ch,msg}; M.offer=null; M.deadline=null; M.thinking=false;
+  if(M.deck.length) M.hands[s].push(M.deck.pop());
+  M.phase='result'; renderM();
+}
+function mOver(){return !!(series(M.stalls[0])||series(M.stalls[1])||(!M.hands[0].length&&!M.hands[1].length));}
+function mNext(){
+  const a=series(M.stalls[0]),b=series(M.stalls[1]);
+  if(a||b){
+    M.winner=a&&b?-1:a?0:1;
+    const ser=(a||b).join(', ');M.why=()=>M.winner<0?t('bothSeries'):ty('completedSeries',{n:M.names[M.winner],s:ser},M.mode==='cpu'&&M.winner===0);
+    M.phase='end'; return renderM();
+  }
+  if(!M.hands[0].length&&!M.hands[1].length){
+    const [x,y]=M.coins; M.winner=x===y?-1:x>y?0:1;
+    M.why=()=>t('cardsOut',{a:M.names[0],x,b:M.names[1],y});
+    M.phase='end'; return renderM();
+  }
+  let ns=1-M.seller; if(!M.hands[ns].length) ns=M.seller;
+  M.seller=ns; M.phase=M.mode==='2p'?'coverSell':'sell'; renderM();
+}
+
+// Computer venditore: offre la carta che aiuta meno te, e spesso mente con un valore che ti farebbe gola
+function cpuSell(){
+  if(!M||M.phase!=='sell'||!mCpu(M.seller)) return;
+  const me=1,opp=0,h=M.hands[me];
+  if(mlevel==='facile'){const i=Math.floor(Math.random()*h.length),c=h[i];return mOffer(i,Math.random()<.6?c:pick(ALL.filter(v=>v!==c)));}
+  let bi=0,bs=-1e9;
+  h.forEach((c,i)=>{const sc=-useful(M.stalls[opp],c)*3+useful(M.stalls[me],c)-c*0.15+Math.random()*1.2;if(sc>bs){bs=sc;bi=i;}});
+  const card=h[bi];
+  const truth=Math.random()<(useful(M.stalls[opp],card)>0?0.2:0.4);
+  let decl=card;
+  if(!truth){
+    const seen=v=>[...M.stalls[0],...M.stalls[1],...M.discard,...h].filter(x=>x===v).length;
+    const opts=ALL.filter(v=>v!==card&&(mlevel!=='difficile'||seen(v)<3)).map(v=>({v,s:useful(M.stalls[opp],v)*2+v*0.35+Math.random()*2}));
+    if(opts.length){opts.sort((a,b)=>b.s-a.s);decl=opts[0].v;}
+  }
+  mOffer(bi,decl);
+}
+// Computer compratore: conta le carte uscite e confronta i rischi
+function cpuBuy(){
+  if(!M||M.phase!=='buy'||!mCpu(1-M.seller)) return;
+  const me=1,opp=0,d=M.offer.decl;
+  if(mlevel==='facile'){const r=Math.random();return mResolve(r<.35&&M.coins[me]>=d?'buy':r<.7?'call':'leave');}
+  const seen=[...M.hands[me],...M.stalls[0],...M.stalls[1],...M.discard].filter(v=>v===d).length;
+  const uMe=useful(M.stalls[me],d), uOpp=useful(M.stalls[opp],d);
+  const sc=mlevel==='difficile'?seen:0;
+  let pl=sc>=3?1:Math.min(.9,0.4+(uMe>0?0.2:0)+(d>=7?0.1:0)+sc*0.08);
+  const V=u=>u===3?40:u*3;
+  const evBuy=M.coins[me]>=d?(1-pl)*V(uMe)+pl*0.5-d*0.8:-1e9;
+  const evCall=pl*(MPEN+1)-(1-pl)*(MPEN+V(uOpp));
+  const evLeave=-1;
+  const ch=evBuy>=evCall&&evBuy>=evLeave?'buy':evCall>=evLeave?'call':'leave';
+  mResolve(ch);
+}
+
+setInterval(()=>{
+  if(!M||!M.deadline) return;
+  const left=Math.max(0,Math.ceil((M.deadline-Date.now())/1000));
+  const el=document.getElementById('mtimer'); if(el){el.textContent=left+' s';el.classList.toggle('low',left<=10);}
+  if(left<=0){ M.deadline=null;
+    if(M.phase==='sell'){const i=M.sel!==null?M.sel:Math.floor(Math.random()*M.hands[M.seller].length);mOffer(i,M.decl||M.hands[M.seller][i]);}
+    else if(M.phase==='buy') mResolve('leave'); }
+},250);
+
+$('#go-mb-cpu').onclick=()=>mNew('cpu');
+$('#go-mb-2p').onclick=()=>mNew('2p');
+$('#go-mb-rules').onclick=()=>{oClose();G=null;F=null;C=null;M=null;markGame('mb');mIntro();T.scrollIntoView({behavior:'smooth',block:'start'});};
+$('#go-rules').onclick=()=>{oClose();F=null;C=null;M=null;G=null;markGame('rib');render();T.scrollIntoView({behavior:'smooth',block:'start'});};
+$('#go-co-rules').onclick=()=>{oClose();G=null;F=null;M=null;C=null;markGame('co');cIntro();T.scrollIntoView({behavior:'smooth',block:'start'});};
+
+// ================= CLASSIFICA =================
+const GNAMES={rib:1,filo:1,co:1,mb:1};
+const PTS={facile:1,medio:3,difficile:5};
+const LB={rows:[],loaded:false,slow:false,err:false,msg:'',tab:'all',pending:Promise.resolve()};
+function readStats(){try{return JSON.parse(localStorage.getItem('sdp-stats')||'{}')||{};}catch(e){return {};}}
+// w: 0 = vinto, 1 = perso, -1 = pareggio (sempre dal punto di vista di chi gioca contro il computer)
+function recordResult(game,lvl,w){
+  const r=w===0?'w':w===1?'l':'d', pts=w===0?(PTS[lvl]||2):0;
+  const st=readStats(); st[game]=st[game]||{w:0,l:0,d:0,pts:0}; st[game][r]++; st[game].pts=(st[game].pts||0)+pts;
+  try{localStorage.setItem('sdp-stats',JSON.stringify(st));}catch(e){}
+  LB.pending=LB.pending.then(()=>saveShared(game,r,pts));
+  renderBoard();
+}
+async function saveShared(game,r,pts){
+  await ON.init;
+  if(!ON.db||!ON.uid) return;
+  const ref=ON.db.doc('scores/'+ON.uid);
+  try{
+    const s=await ref.get();
+    const d=s.exists?JSON.parse(JSON.stringify(s.data())):{pts:0,games:{}};
+    d.games=d.games||{};
+    const g=d.games[game]=d.games[game]||{w:0,l:0,d:0,pts:0};
+    g[r]=(g[r]||0)+1; g.pts=(g.pts||0)+pts; d.pts=(d.pts||0)+pts; d.updated=Date.now();
+    await ref.set(d);
+  }catch(e){ LB.msg='lbLocalOnly'; renderBoard(); }
+}
+const sumG=gs=>Object.values(gs||{}).reduce((a,g)=>({w:a.w+(g.w||0),l:a.l+(g.l||0),d:a.d+(g.d||0),pts:a.pts+(g.pts||0)}),{w:0,l:0,d:0,pts:0});
+
+let boardSeq=0;
+async function renderBoard(){
+  const el=document.getElementById('board'); if(!el) return;
+  const seq=++boardSeq, key=LB.tab==='all'?null:LB.tab;
+  const rows=LB.rows.map(r=>{const g=key?((r.games||{})[key]||{w:0,l:0,d:0,pts:0}):sumG(r.games);return {id:r.id,g,pts:g.pts||0};})
+    .filter(r=>r.g.w+r.g.l+r.g.d>0).sort((a,b)=>b.pts-a.pts||b.g.w-a.g.w);
+  let ps={}; try{ if(ON.user&&rows.length) ps=await ON.user.profiles(rows.map(r=>r.id)); }catch(e){}
+  const nm={}; rows.forEach(r=>{nm[r.id]=r.id===ON.uid?t('you'):((ps[r.id]&&ps[r.id].name)||t('player'));});
+  if(seq!==boardSeq) return;
+  let shared;
+  if(!ON.ready) shared=`<p class="label">${t('loading')}</p>`;
+  else if(!ON.db) shared=`<p class="label">${t('lbNeedClaude')}</p>`;
+  else if(LB.err) shared=`<p class="label">${t('lbUnreach')}</p>`;
+  else if(!LB.loaded) shared=`<p class="label">${LB.slow?t('lbSlow'):t('loading')}</p>`;
+  else if(!rows.length) shared=`<p class="label">${t('lbEmpty')}</p>`;
+  else shared=`<div class="lbwrap"><table class="lb"><thead><tr><th>#</th><th style="text-align:left">${t('player')}</th><th>${t('colW')}</th><th>${t('colL')}</th><th>${t('colD')}</th><th>${t('points')}</th></tr></thead><tbody>${rows.map((r,i)=>`<tr class="${r.id===ON.uid?'me':''}"><td>${i+1}</td><td style="text-align:left">${esc(nm[r.id]||t('player'))}</td><td>${r.g.w}</td><td>${r.g.l}</td><td>${r.g.d}</td><td><b>${r.pts}</b></td></tr>`).join('')}</tbody></table></div>`;
+  const st=readStats();
+  const mine=Object.keys(GNAMES).map(k=>{const g=st[k]||{w:0,l:0,d:0};const n=g.w+g.l+g.d;return `<tr><td style="text-align:left">${gname(k)}</td><td>${g.w}</td><td>${g.l}</td><td>${g.d}</td><td>${n?Math.round(g.w/n*100)+'%':'–'}</td></tr>`;}).join('');
+  el.innerHTML=`
+    <div class="bhead"><div><div class="eyebrow">${t('leaderboard')}</div><h2>${t('lbTitle')}</h2></div>
+      <div class="tabs" role="group" aria-label="${t('lbByGame')}">${[['all',t('overall')],...Object.keys(GNAMES).map(k=>[k,gname(k)])].map(([k,l])=>`<button data-lb="${k}" aria-pressed="${LB.tab===k}">${l}</button>`).join('')}</div></div>
+    <div class="cols" style="align-items:start">
+      <div><span class="label">${t('lbAll')}</span>${shared}</div>
+      <div><span class="label">${t('lbMine')}</span><div class="lbwrap"><table class="lb"><thead><tr><th style="text-align:left">${t('game')}</th><th>${t('colW')}</th><th>${t('colL')}</th><th>${t('colD')}</th><th>${t('wonPct')}</th></tr></thead><tbody>${mine}</tbody></table></div></div>
+    </div>
+    <p class="label">${t('lbNote')}</p>
+    ${LB.msg?`<p class="msg">${esc(t(LB.msg))}</p>`:''}`;
+  el.querySelectorAll('[data-lb]').forEach(b=>b.onclick=()=>{LB.tab=b.dataset.lb;renderBoard();});
+}
+ON.init.then(()=>{
+  renderBoard();
+  if(!ON.db) return;
+  setTimeout(()=>{if(!LB.loaded){LB.slow=true;renderBoard();}},10000);
+  try{
+    ON.db.collection('scores').orderBy('pts','desc').limit(100).onSnapshot(s=>{
+      LB.rows=s.docs.map(d=>({id:d.id,...d.data()})); if(!s.metadata.fromCache) LB.loaded=true; else if(LB.rows.length) LB.loaded=true; renderBoard();
+    },()=>{LB.err=true;renderBoard();});
+  }catch(e){LB.err=true;renderBoard();}
+});
+renderBoard();
+
+// Tavolo attivo evidenziato nel menu dei giochi
+function markGame(k){ACTIVE=k;document.querySelectorAll('.game').forEach(g=>g.classList.toggle('active',g.dataset.game===k));}
+document.querySelectorAll('.game[data-game] button').forEach(b=>b.addEventListener('click',()=>markGame(b.closest('.game').dataset.game)));
+markGame('rib');
+
+
+window.addEventListener('hashchange',()=>{const h=location.hash;if(h.startsWith('#co-')&&ON.db&&ON.uid&&(!O||O.id!==h.slice(4)))oOpen(h.slice(4));});
+$('#go-co-cpu').onclick=()=>cNew('cpu');
+$('#go-co-2p').onclick=()=>cNew('2p');
+$('#go-filo-cpu').onclick=()=>fNew('cpu');
+$('#go-filo-2p').onclick=()=>fNew('2p');
+$('#go-filo-rules').onclick=()=>{oClose();G=null;F=null;C=null;M=null;fIntro();T.scrollIntoView({behavior:'smooth',block:'start'});};
+$('#go-cpu').onclick=()=>newGame('cpu');
+$('#go-2p').onclick=()=>newGame('2p');
+function setLang(l){
+  if(!LANGS.includes(l)||l===LANG) return;
+  LANG=l; try{localStorage.setItem('sdp-lang',l)}catch(e){}
+  [G,F,C,M].forEach(o=>{if(o) o.names=pn(o.mode);});
+  applyStatic();
+  if(O) oRender(); else if(ACTIVE==='filo') renderF(); else if(ACTIVE==='co') renderC(); else if(ACTIVE==='mb') renderM(); else render();
+  renderBoard();
+}
+document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
+applyStatic();
+render();
+})();
+</script>
+
+</body>
+</html>
