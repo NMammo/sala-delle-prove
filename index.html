@@ -201,6 +201,11 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--brass);outline-
 .live.off{background:var(--p2);box-shadow:0 0 0 3px rgba(242,142,125,.22)}
 .pulse{width:14px;height:14px;border-radius:50%;background:var(--brass)}
 @media (prefers-reduced-motion:no-preference){.pulse{animation:pls 1.3s ease-in-out infinite}@keyframes pls{0%,100%{transform:scale(.7);opacity:.5}50%{transform:scale(1.25);opacity:1}}}
+.acct{display:flex;justify-content:flex-end}
+.acct .btn{padding:6px 12px;font-size:.82rem}
+.plink{background:none;border:0;padding:0;font:inherit;color:var(--fg);text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:3px;cursor:pointer;text-align:left}
+.plink:hover{color:var(--brass);text-decoration-color:var(--brass)}
+.plink:focus-visible{outline:2px solid var(--brass);outline-offset:2px;border-radius:3px}
 @media (max-width:480px){.card{width:76px}.card .num{font-size:2.6rem}.hc{font-size:1.2rem}.pl .v{font-size:1.6rem}.table{padding:14px;border-radius:16px}.score{gap:6px}.mid strong{font-size:1.1rem}}
 </style>
 
@@ -217,6 +222,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--brass);outline-
         <div><b>4</b><span data-i18n="tGames">giochi</span></div>
         <div><b>3</b><span data-i18n="tModes">modi di giocare</span></div>
       </div>
+      <div class="acct" id="acct"></div>
     </div>
   </header>
 
@@ -264,8 +270,9 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--brass);outline-
   <section class="table" id="table" aria-live="polite"></section>
 
   <section class="board" id="board" aria-label="Classifica" data-i18n-aria="lbAria"></section>
+  <section class="board" id="oboard" aria-label="Classifica online" data-i18n-aria="oLbAria"></section>
 
-  <p class="foot" data-i18n="foot">Versione 1.0. Le statistiche restano su questo dispositivo; le sfide online si giocano in tempo reale e non vengono salvate.</p>
+  <p class="foot" data-i18n="foot">Versione 1.1. Le statistiche contro il computer restano su questo dispositivo; le sfide online contano nella classifica online se hai fatto l'accesso.</p>
 </div>
 
 <script>
@@ -302,7 +309,7 @@ const TR={"eyebrowTop":["Logica · bluff · deduzione","Logic · bluff · deduct
 "btnRules":["Regole","Rules","Règles","Regeln"],
 "co_emb":["2 al posto · somma 9","2 in place · sum 9","2 bien placés · somme 9","2 richtig · Summe 9"],
 "lbAria":["Classifica","Leaderboard","Classement","Rangliste"],
-"foot":["Versione 1.0. Le statistiche restano su questo dispositivo; le sfide online si giocano in tempo reale e non vengono salvate.", "Version 1.0. Stats stay on this device; online matches are played live and are not saved.", "Version 1.0. Les statistiques restent sur cet appareil ; les défis en ligne se jouent en direct et ne sont pas enregistrés.", "Version 1.0. Die Statistik bleibt auf diesem Gerät; Online-Partien laufen live und werden nicht gespeichert."],
+"foot":["Versione 1.1. Le statistiche contro il computer restano su questo dispositivo; le sfide online contano nella classifica online se hai fatto l'accesso.", "Version 1.1. Stats against the computer stay on this device; online matches count in the online ranking when you're signed in.", "Version 1.1. Les statistiques contre l'ordinateur restent sur cet appareil ; les défis en ligne comptent dans le classement en ligne si tu es connecté.", "Version 1.1. Die Statistik gegen den Computer bleibt auf diesem Gerät; Online-Partien zählen in der Online-Rangliste, wenn du angemeldet bist."],
 "btnOnline":["Online", "Online", "En ligne", "Online"],
 "onDesc":["Gioca contro una persona su un altro dispositivo. Premi Cerca: appena un altro giocatore cerca una sfida allo stesso gioco, la partita parte da sola, con le stesse regole e gli stessi tempi.", "Play against a person on another device. Press Find: as soon as another player is looking for a match in the same game, it starts on its own, with the same rules and timers.", "Joue contre une personne sur un autre appareil. Appuie sur Chercher : dès qu'un autre joueur cherche une partie au même jeu, elle démarre toute seule, avec les mêmes règles et les mêmes temps.", "Spiele gegen eine Person auf einem anderen Gerät. Drück auf Suchen: Sobald jemand anderes eine Partie im selben Spiel sucht, startet sie von selbst, mit denselben Regeln und Zeiten."],
 "nickL":["Il tuo nome di gioco", "Your player name", "Ton nom de joueur", "Dein Spielername"],
@@ -313,7 +320,7 @@ const TR={"eyebrowTop":["Logica · bluff · deduzione","Logic · bluff · deduct
 "onT_filo":["Tabellone 9×9, 45 s a turno, {m} min per la sfida.", "9×9 board, 45 s per turn, {m} min for the challenge.", "Plateau 9×9, 45 s par tour, {m} min pour le défi.", "9×9-Brett, 45 s pro Zug, {m} Min. für das Duell."],
 "onT_co":["90 s per ogni tentativo.", "90 s per guess.", "90 s par tentative.", "90 s pro Versuch."],
 "onT_mb":["45 s per ogni mossa.", "45 s per move.", "45 s par coup.", "45 s pro Zug."],
-"onWhere":["Ti abbini con chi cerca una sfida nello stesso momento e dallo stesso sito: chi gioca su claude.ai incontra chi gioca su claude.ai, chi gioca sul sito pubblico incontra chi gioca lì. L'avversario vede solo il tuo nome di gioco. Su claude.ai l'avversario deve poter aprire la pagina: invitalo dal menu Condividi. Le partite online non contano per la classifica.", "You are matched with whoever is looking for a match at the same time on the same site: players on claude.ai meet players on claude.ai, players on the public site meet players there. Your opponent only sees your player name. On claude.ai your opponent must be able to open the page: invite them from the Share menu. Online matches don't count for the leaderboard.", "Tu es associé à quelqu'un qui cherche une partie au même moment sur le même site : sur claude.ai on rencontre des joueurs de claude.ai, sur le site public des joueurs du site public. L'adversaire ne voit que ton nom de joueur. Sur claude.ai, l'adversaire doit pouvoir ouvrir la page : invite-le depuis le menu Partager. Les parties en ligne ne comptent pas pour le classement.", "Du triffst, wer zur selben Zeit auf derselben Seite eine Partie sucht: Auf claude.ai triffst du Spieler von claude.ai, auf der öffentlichen Seite Spieler von dort. Der Gegner sieht nur deinen Spielernamen. Auf claude.ai muss der Gegner die Seite öffnen können: Lade ihn über das Menü Teilen ein. Online-Partien zählen nicht für die Rangliste."],
+"onWhere":["Ti abbini con chi cerca una sfida nello stesso momento e dallo stesso sito: chi gioca su claude.ai incontra chi gioca su claude.ai, chi gioca sul sito pubblico incontra chi gioca lì. L'avversario vede solo il tuo nome di gioco. Su claude.ai l'avversario deve poter aprire la pagina: invitalo dal menu Condividi.", "You are matched with whoever is looking for a match at the same time on the same site: players on claude.ai meet players on claude.ai, players on the public site meet players there. Your opponent only sees your player name. On claude.ai your opponent must be able to open the page: invite them from the Share menu.", "Tu es associé à quelqu'un qui cherche une partie au même moment sur le même site : sur claude.ai on rencontre des joueurs de claude.ai, sur le site public des joueurs du site public. L'adversaire ne voit que ton nom de joueur. Sur claude.ai, l'adversaire doit pouvoir ouvrir la page : invite-le depuis le menu Partager.", "Du triffst, wer zur selben Zeit auf derselben Seite eine Partie sucht: Auf claude.ai triffst du Spieler von claude.ai, auf der öffentlichen Seite Spieler von dort. Der Gegner sieht nur deinen Spielernamen. Auf claude.ai muss der Gegner die Seite öffnen können: Lade ihn über das Menü Teilen ein."],
 "searching":["Cerco uno sfidante…", "Looking for a challenger…", "Recherche d'un adversaire…", "Suche einen Gegner…"],
 "searchingDesc":["Giochi come <b>{n}</b>. Lascia aperta questa pagina: la partita a {g} parte appena arriva qualcuno.", "You're playing as <b>{n}</b>. Keep this page open: the {g} match starts as soon as someone arrives.", "Tu joues en tant que <b>{n}</b>. Garde cette page ouverte : la partie de {g} démarre dès que quelqu'un arrive.", "Du spielst als <b>{n}</b>. Lass diese Seite offen: Die Partie {g} startet, sobald jemand kommt."],
 "waitingN":["Giocatori in attesa per questo gioco: {n}. Vi sto abbinando…", "Players waiting for this game: {n}. Matching you up…", "Joueurs en attente pour ce jeu : {n}. Mise en relation…", "Wartende Spieler für dieses Spiel: {n}. Ich bringe euch zusammen…"],
@@ -347,6 +354,32 @@ const TR={"eyebrowTop":["Logica · bluff · deduzione","Logic · bluff · deduct
 "oppDecides":["<b>{n}</b> sta valutando la tua offerta…", "<b>{n}</b> is weighing your offer…", "<b>{n}</b> évalue ton offre…", "<b>{n}</b> prüft dein Angebot…"],
 "oppThinking":["<b>{n}</b> sta pensando…", "<b>{n}</b> is thinking…", "<b>{n}</b> réfléchit…", "<b>{n}</b> denkt nach…"],
 "oppDrawing":["<b>{n}</b> sta disegnando i fili: li vedi comparire qui.", "<b>{n}</b> is drawing the threads: you'll see them appear here.", "<b>{n}</b> trace les fils : tu les vois apparaître ici.", "<b>{n}</b> zeichnet die Fäden: Du siehst sie hier erscheinen."],
+"ptsN":["{n} punti", "{n} pts", "{n} pts", "{n} Pkt."],
+"loginGoogle":["Accedi con Google", "Sign in with Google", "Se connecter avec Google", "Mit Google anmelden"],
+"oNoAcc":["La classifica online non è ancora attiva su questo sito.", "The online ranking isn't active on this site yet.", "Le classement en ligne n'est pas encore actif sur ce site.", "Die Online-Rangliste ist auf dieser Seite noch nicht aktiv."],
+"oEmpty":["Nessuna sfida online registrata finora: gioca la prima!", "No online matches recorded yet: play the first one!", "Aucun défi en ligne enregistré pour l'instant : joue le premier !", "Noch keine Online-Partie gespeichert: Spiel die erste!"],
+"oLbEyebrow":["Sfide online", "Online matches", "Défis en ligne", "Online-Duelle"],
+"oLbTitle":["Classifica generale dei giocatori", "Overall player ranking", "Classement général des joueurs", "Gesamtrangliste der Spieler"],
+"oLbAria":["Classifica online", "Online ranking", "Classement en ligne", "Online-Rangliste"],
+"oLbNote":["Vittoria +3, sconfitta −3, pareggio +1. Abbandonare conta come sconfitta. Tocca un nome per vedere la pagina del giocatore.", "Win +3, loss −3, draw +1. Resigning counts as a loss. Tap a name to see that player's page.", "Victoire +3, défaite −3, égalité +1. Abandonner compte comme une défaite. Touche un nom pour voir la page du joueur.", "Sieg +3, Niederlage −3, Unentschieden +1. Aufgeben zählt als Niederlage. Tippe auf einen Namen, um die Spielerseite zu sehen."],
+"loginToScore":["Accedi per far contare le tue sfide online nella classifica.", "Sign in to have your online matches count in the ranking.", "Connecte-toi pour que tes défis en ligne comptent dans le classement.", "Melde dich an, damit deine Online-Partien in der Rangliste zählen."],
+"countsAs":["Il risultato conterà nella classifica online per {n}.", "The result will count in the online ranking for {n}.", "Le résultat comptera dans le classement en ligne pour {n}.", "Das Ergebnis zählt in der Online-Rangliste für {n}."],
+"loginFail":["Accesso non riuscito. Riprova.", "Sign-in failed. Try again.", "Connexion échouée. Réessaie.", "Anmeldung fehlgeschlagen. Versuch es noch einmal."],
+"scoreNotSaved":["Non sono riuscito a salvare il risultato della sfida.", "Couldn't save the match result.", "Impossible d'enregistrer le résultat du défi.", "Das Ergebnis der Partie konnte nicht gespeichert werden."],
+"rW":["Vittoria", "Win", "Victoire", "Sieg"],
+"rL":["Sconfitta", "Loss", "Défaite", "Niederlage"],
+"rD":["Pareggio", "Draw", "Égalité", "Unentschieden"],
+"myProfile":["La tua pagina", "Your page", "Ta page", "Deine Seite"],
+"playerProfile":["Pagina del giocatore", "Player page", "Page du joueur", "Spielerseite"],
+"logout":["Esci", "Sign out", "Se déconnecter", "Abmelden"],
+"close":["Chiudi", "Close", "Fermer", "Schließen"],
+"rank":["Posizione", "Rank", "Rang", "Platz"],
+"matchesN":["Sfide", "Matches", "Défis", "Partien"],
+"byGame":["Per gioco", "By game", "Par jeu", "Nach Spiel"],
+"lastMatches":["Ultime sfide", "Recent matches", "Derniers défis", "Letzte Partien"],
+"noMatchesYet":["Ancora nessuna sfida online.", "No online matches yet.", "Pas encore de défi en ligne.", "Noch keine Online-Partie."],
+"profClaude":["Su claude.ai sei riconosciuto con il tuo account claude.ai: non serve un altro accesso.", "On claude.ai you're recognised by your claude.ai account: no other sign-in needed.", "Sur claude.ai, tu es reconnu grâce à ton compte claude.ai : aucune autre connexion n'est nécessaire.", "Auf claude.ai wirst du über dein claude.ai-Konto erkannt: Keine weitere Anmeldung nötig."],
+"profFb":["Hai fatto l'accesso con Google. Gli altri giocatori vedono solo il tuo nome di gioco e i tuoi risultati.", "You're signed in with Google. Other players only see your player name and results.", "Tu es connecté avec Google. Les autres joueurs ne voient que ton nom de joueur et tes résultats.", "Du bist mit Google angemeldet. Andere Spieler sehen nur deinen Spielernamen und deine Ergebnisse."],
 "you":["Tu","You","Toi","Du"],
 "cpu":["Computer","Computer","l'ordinateur","Computer"],
 "p1":["Giocatore 1","Player 1","Joueur 1","Spieler 1"],
@@ -1472,6 +1505,7 @@ function onlineIntro(g){
     <div class="row"><label class="label" for="onick">${t('nickL')}</label><input class="inp" id="onick" maxlength="16" autocomplete="nickname" placeholder="${t('nickPh')}" value="${esc(NICK)}"></div>
     <div class="row"><button class="btn" id="osearch">${t('findOpp')}</button><span class="label">${t('onT_'+g,{m:Math.round(180/60)})}</span></div>
     <p class="label">${t('onWhere')}</p>
+    <div id="acchint">${accHint()}</div>
   </div>`;
   const go=()=>{const n=cleanNick($('#onick').value); if(!n){$('#onick').focus();$('#onick').placeholder=t('nickNeed');return;} NICK=n; try{localStorage.setItem('sdp-nick',n);}catch(e){} mmStart(g);};
   $('#osearch').onclick=go; $('#onick').onkeydown=e=>{if(e.key==='Enter')go();};
@@ -1599,7 +1633,7 @@ function act(name,...args){
 }
 function netQuit(resign){
   const m=MT; if(!m) return;
-  if(resign&&m.started&&!m.gone&&m.quit==null&&onObj()&&onObj().phase!=='end') act('q');
+  if(resign&&m.started&&!m.gone&&m.quit==null&&onObj()&&onObj().phase!=='end'){ if(m.recMn!==m.mn){ m.recMn=m.mn; accRecord(m.game,'l',m.opp.nick); } act('q'); }
   MT=null; clearInterval(m.iv); if(m.unsub) m.unsub();
   [G,C,M,F].forEach(o=>{ if(o&&o.mode==='on'){ if(o===G)G=null; if(o===C)C=null; if(o===M)M=null; if(o===F)F=null; } });
   if(m.room) setTimeout(()=>m.room.leave(),350);
@@ -1641,7 +1675,7 @@ function decorate(){
   const menu=T.querySelector('#menu,#cmenu,#mmenu,#fmenu');
   if(menu) menu.remove();
 }
-function withBar(fn){ return function(...a){ const r=fn.apply(this,a); if(MT&&MT.started&&onObj()) decorate(); return r; }; }
+function withBar(fn){ return function(...a){ const r=fn.apply(this,a); if(MT&&MT.started&&onObj()){ decorate(); onMaybeRecord(); } return r; }; }
 
 // ---- Mosse online di ogni gioco (applicate allo stesso modo su entrambi i dispositivi) ----
 const ACTS={
@@ -2046,6 +2080,161 @@ ON.init.then(()=>{
 });
 renderBoard();
 
+// ================= ACCOUNT, PROFILI E CLASSIFICA DELLE SFIDE ONLINE =================
+// Su claude.ai l'account è quello di claude.ai (capability user) e i profili stanno nel db della pagina (online/{id}).
+// Sul sito pubblico l'accesso passa da Firebase (Google), se FB_CONFIG è compilato; i profili stanno in players/{uid}.
+const OPTS={w:3,l:-3,d:1};
+const FB_CONFIG={apiKey:"AIzaSyAYqxb3b5n05CaKaICA4sT1lh-9D3l-0io",authDomain:"sala-delle-prove.firebaseapp.com",projectId:"sala-delle-prove",storageBucket:"sala-delle-prove.firebasestorage.app",messagingSenderId:"791364523891",appId:"1:791364523891:web:5eab6f8712499efa0c9706"};
+const ACC={kind:null,uid:null,name:'',ready:false,rows:[],loaded:false,err:false,tab:'all',fb:null,busy:false,msg:''};
+const emptyProf=()=>({pts:0,games:{},hist:[]});
+ACC.init=(async()=>{
+  await ON.init;
+  if(ON.db&&ON.uid){
+    ACC.kind='claude'; ACC.uid=ON.uid;
+    try{ const m=await ON.user.me(); ACC.name=cleanNick(m&&m.name||'')||t('you'); }catch(e){ ACC.name=t('you'); }
+    try{
+      ON.db.collection('online').orderBy('pts','desc').limit(100).onSnapshot(s=>{ ACC.rows=s.docs.map(d=>({id:d.id,...d.data()})); ACC.loaded=true; accRefresh(); },()=>{ACC.err=true;accRefresh();});
+    }catch(e){ ACC.err=true; }
+  } else if(FB_CONFIG&&!window.claude){
+    ACC.kind='firebase';
+    try{
+      const V='10.12.2', base='https://www.gstatic.com/firebasejs/'+V+'/';
+      const [app,auth,fs]=await Promise.all([import(base+'firebase-app.js'),import(base+'firebase-auth.js'),import(base+'firebase-firestore.js')]);
+      const a=app.initializeApp(FB_CONFIG), au=auth.getAuth(a), db=fs.getFirestore(a);
+      ACC.fb={auth,fs,au,db};
+      auth.onAuthStateChanged(au,u=>{ ACC.uid=u?u.uid:null; ACC.name=u?(cleanNick(u.displayName||'')||t('player')):''; ACC.ready=true;
+        if(ACC.uid&&!NICK){ NICK=ACC.name.split(' ')[0]; const i=document.getElementById('onick'); if(i&&!i.value) i.value=NICK; }
+        accRefresh(); });
+      fs.onSnapshot(fs.query(fs.collection(db,'players'),fs.orderBy('pts','desc'),fs.limit(100)),s=>{ ACC.rows=s.docs.map(d=>({id:d.id,...d.data()})); ACC.loaded=true; accRefresh(); },()=>{ACC.err=true;accRefresh();});
+    }catch(e){ console.error(e); ACC.err=true; ACC.kind='fail'; }
+  }
+  ACC.ready=true; accRefresh();
+})();
+async function accSignIn(){
+  if(ACC.kind!=='firebase'||!ACC.fb) return;
+  const {auth,au}=ACC.fb;
+  try{ await auth.signInWithPopup(au,new auth.GoogleAuthProvider()); }catch(e){ ACC.msg=e&&e.code==='auth/popup-closed-by-user'?'':'loginFail'; accRefresh(); }
+}
+async function accSignOut(){ if(ACC.kind==='firebase'&&ACC.fb){ try{ await ACC.fb.auth.signOut(ACC.fb.au); }catch(e){} } }
+async function accGet(uid){
+  const row=ACC.rows.find(r=>r.id===uid); if(row) return row;
+  try{
+    if(ACC.kind==='claude'){ const s=await ON.db.doc('online/'+uid).get(); return s.exists?{id:uid,...s.data()}:null; }
+    if(ACC.kind==='firebase'){ const {fs,db}=ACC.fb; const s=await fs.getDoc(fs.doc(db,'players',uid)); return s.exists()?{id:uid,...s.data()}:null; }
+  }catch(e){}
+  return null;
+}
+// Salva il risultato di una sfida online nel profilo di chi gioca: vittoria +3, sconfitta -3, pareggio +1
+async function accRecord(game,r,opp){
+  if(!ACC.uid||!['w','l','d'].includes(r)) return;
+  const pts=OPTS[r];
+  const upd=d=>{ d=d?JSON.parse(JSON.stringify(d)):emptyProf(); delete d.id; d.games=d.games||{}; d.hist=Array.isArray(d.hist)?d.hist:[];
+    const g=d.games[game]=d.games[game]||{w:0,l:0,d:0,pts:0}; g[r]=(g[r]||0)+1; g.pts=(g.pts||0)+pts; d.pts=(d.pts||0)+pts;
+    d.hist.unshift({g:game,o:cleanNick(opp).slice(0,16),r,at:Date.now()}); d.hist=d.hist.slice(0,15); d.updated=Date.now();
+    if(ACC.kind==='firebase') d.name=cleanNick(NICK)||ACC.name.split(' ')[0]; return d; };
+  try{
+    if(ACC.kind==='claude'){ const ref=ON.db.doc('online/'+ACC.uid); const s=await ref.get(); await ref.set(upd(s.exists?s.data():null)); }
+    else if(ACC.kind==='firebase'){ const {fs,db}=ACC.fb; const ref=fs.doc(db,'players',ACC.uid);
+      await fs.runTransaction(db,async tx=>{ const s=await tx.get(ref); tx.set(ref,upd(s.exists()?s.data():null)); }); }
+  }catch(e){ console.error(e); ACC.msg='scoreNotSaved'; accRefresh(); }
+}
+// Esito della partita online appena finita, dal mio punto di vista
+function onResult(){
+  const o=onObj(); if(!o||!MT) return null;
+  if(MT.quit!=null) return MT.quit===MT.me?'l':'w';
+  if(MT.gone) return 'w';
+  if(o.phase!=='end') return null;
+  let w;
+  if(o===G){ const [a,b]=G.score; w=a!==b?(a>b?0:1):G.wins[0]!==G.wins[1]?(G.wins[0]>G.wins[1]?0:1):-1; }
+  else w=o.winner;
+  return w<0?'d':w===MT.me?'w':'l';
+}
+function onMaybeRecord(){
+  if(!MT||!MT.started||MT.recMn===MT.mn) return;
+  const r=onResult(); if(!r) return;
+  MT.recMn=MT.mn; accRecord(MT.game,r,MT.opp.nick);
+}
+const accName=r=>r.id===ACC.uid?ACC.name:(cleanNick(r.name||'')||(ACC.names&&ACC.names[r.id])||t('player'));
+async function accResolveNames(){
+  if(ACC.kind!=='claude'||!ON.user) return;
+  const ids=ACC.rows.map(r=>r.id).filter(id=>!(ACC.names&&ACC.names[id]));
+  if(!ids.length) return;
+  try{ const ps=await ON.user.profiles(ids); ACC.names=ACC.names||{}; ids.forEach(id=>{ACC.names[id]=cleanNick(ps[id]&&ps[id].name||'')||t('player');}); renderOBoard(); }catch(e){}
+}
+function accRefresh(){ renderAcct(); renderOBoard(); accResolveNames(); if(ACC.view) showProfile(ACC.view,true);
+  const h=document.getElementById('acchint'); if(h) h.innerHTML=accHint(); }
+document.addEventListener('click',e=>{ if(e.target&&e.target.closest&&e.target.closest('#ologin')) accSignIn(); });
+const myRank=uid=>{const i=ACC.rows.findIndex(r=>r.id===uid);return i<0?null:i+1;};
+
+// Riquadro in alto: chi sei e accesso
+function renderAcct(){
+  const el=document.getElementById('acct'); if(!el) return;
+  let h='';
+  if(ACC.uid){ const me=ACC.rows.find(r=>r.id===ACC.uid);
+    h=`<button class="btn ghost" id="amine">${esc(ACC.name)} · ${t('ptsN',{n:me?me.pts||0:0})}</button>`; }
+  else if(ACC.kind==='firebase') h=`<button class="btn" id="alogin">${t('loginGoogle')}</button>`;
+  el.innerHTML=h;
+  const a=document.getElementById('amine'); if(a) a.onclick=()=>showProfile(ACC.uid);
+  const b=document.getElementById('alogin'); if(b) b.onclick=accSignIn;
+}
+// Classifica generale delle sfide online
+function renderOBoard(){
+  const el=document.getElementById('oboard'); if(!el) return;
+  const key=ACC.tab==='all'?null:ACC.tab;
+  const rows=ACC.rows.map(r=>{const g=key?((r.games||{})[key]||{w:0,l:0,d:0,pts:0}):sumG(r.games);return {r,g,pts:key?(g.pts||0):(r.pts||0)};})
+    .filter(x=>x.g.w+x.g.l+x.g.d>0).sort((a,b)=>b.pts-a.pts||b.g.w-a.g.w);
+  let body;
+  if(!ACC.kind) body=`<p class="label">${t('oNoAcc')}</p>`;
+  else if(ACC.kind==='fail'||ACC.err) body=`<p class="label">${t('lbUnreach')}</p>`;
+  else if(!ACC.loaded) body=`<p class="label">${t('loading')}</p>`;
+  else if(!rows.length) body=`<p class="label">${t('oEmpty')}</p>`;
+  else body=`<div class="lbwrap"><table class="lb"><thead><tr><th>#</th><th style="text-align:left">${t('player')}</th><th>${t('colW')}</th><th>${t('colL')}</th><th>${t('colD')}</th><th>${t('points')}</th></tr></thead><tbody>${rows.map((x,i)=>`<tr class="${x.r.id===ACC.uid?'me':''}"><td>${i+1}</td><td style="text-align:left"><button class="plink" data-pr="${esc(x.r.id)}">${esc(accName(x.r))}</button></td><td>${x.g.w}</td><td>${x.g.l}</td><td>${x.g.d}</td><td><b>${x.pts}</b></td></tr>`).join('')}</tbody></table></div>`;
+  el.innerHTML=`<div class="bhead"><div><div class="eyebrow">${t('oLbEyebrow')}</div><h2>${t('oLbTitle')}</h2></div>
+    <div class="tabs" role="group" aria-label="${t('lbByGame')}">${[['all',t('overall')],...ONGAMES.map(k=>[k,gname(k)])].map(([k,l])=>`<button data-olb="${k}" aria-pressed="${ACC.tab===k}">${l}</button>`).join('')}</div></div>
+    ${body}
+    <p class="label">${t('oLbNote')}${ACC.kind&&!ACC.uid&&ACC.kind==='firebase'?' '+t('loginToScore'):''}</p>
+    ${ACC.msg?`<p class="msg">${t(ACC.msg)}</p>`:''}`;
+  el.querySelectorAll('[data-olb]').forEach(b=>b.onclick=()=>{ACC.tab=b.dataset.olb;renderOBoard();});
+  el.querySelectorAll('[data-pr]').forEach(b=>b.onclick=()=>showProfile(b.dataset.pr));
+}
+// Pagina personale di un giocatore, sul tavolo
+const inMatch=()=>!!(MT&&MT.started&&onObj()&&onObj().phase!=='end'&&!MT.gone&&MT.quit==null);
+const reAct=()=>{ if(ACTIVE==='filo') renderF(); else if(ACTIVE==='co') renderC(); else if(ACTIVE==='mb') renderM(); else render(); };
+// Riga sotto il pulsante Cerca: ricorda di accedere per far contare la partita
+function accHint(){
+  if(ACC.kind==='firebase'&&!ACC.uid) return `<div class="row"><span class="label">${t('loginToScore')}</span><button class="btn ghost" id="ologin">${t('loginGoogle')}</button></div>`;
+  if(ACC.uid) return `<p class="label">${t('countsAs',{n:esc(ACC.name)})}</p>`;
+  return '';
+}
+async function showProfile(uid,quiet){
+  if(quiet&&!T.querySelector('#aclose')){ ACC.view=null; return; }
+  if(!quiet&&inMatch()) return;
+  if(!quiet){ oClose(); stopLocal(); }
+  if(!quiet&&!ACC.uid&&uid===ACC.uid) return;
+  ACC.view=uid; OSCR=null;
+  const d=await accGet(uid)||{id:uid,...emptyProf()};
+  if(ACC.view!==uid) return;
+  if(quiet&&!T.querySelector('#aclose')) { ACC.view=null; return; }
+  const mine=uid===ACC.uid, rank=myRank(uid), tot=sumG(d.games);
+  const rr={w:t('rW'),l:t('rL'),d:t('rD')};
+  T.innerHTML=`<div style="display:flex;flex-direction:column;gap:16px">
+    <div class="bhead"><div><div class="eyebrow">${mine?t('myProfile'):t('playerProfile')}</div><h2>${esc(accName(d))}</h2></div>
+      <div class="row">${mine&&ACC.kind==='firebase'?`<button class="btn ghost" id="alogout">${t('logout')}</button>`:''}<button class="btn ghost" id="aclose">${t('close')}</button></div></div>
+    <div class="score"><div class="pl a"><div class="n">${t('points')}</div><div class="v">${d.pts||0}</div></div>
+      <div class="mid"><span>${t('rank')}</span><strong>${rank?'#'+rank:'–'}</strong></div>
+      <div class="pl b"><div class="n">${t('matchesN')}</div><div class="v">${tot.w+tot.l+tot.d}</div></div></div>
+    <div class="cols" style="align-items:start">
+      <div><span class="label">${t('byGame')}</span><div class="lbwrap"><table class="lb"><thead><tr><th style="text-align:left">${t('game')}</th><th>${t('colW')}</th><th>${t('colL')}</th><th>${t('colD')}</th><th>${t('points')}</th></tr></thead><tbody>
+        ${ONGAMES.map(k=>{const g=(d.games||{})[k]||{w:0,l:0,d:0,pts:0};return `<tr><td style="text-align:left">${gname(k)}</td><td>${g.w}</td><td>${g.l}</td><td>${g.d}</td><td><b>${g.pts||0}</b></td></tr>`;}).join('')}</tbody></table></div></div>
+      <div><span class="label">${t('lastMatches')}</span>${(d.hist||[]).length?`<div class="glist">${d.hist.map(h=>`<div><span class="${h.r==='w'?'ex':h.r==='l'?'sm':'label'}">${rr[h.r]||''}</span><span>${gname(h.g)||''}</span><span class="label">${t('vsN',{n:esc(cleanNick(h.o)||t('opponent'))})}</span><span class="label" style="margin-left:auto">${new Date(h.at||0).toLocaleDateString(LOCALES[LANG])}</span></div>`).join('')}</div>`:`<p class="label">${t('noMatchesYet')}</p>`}</div>
+    </div>
+    ${mine?`<p class="label">${ACC.kind==='claude'?t('profClaude'):t('profFb')}</p>`:''}
+  </div>`;
+  const c=$('#aclose'); if(c) c.onclick=()=>{ACC.view=null;T.innerHTML='';reAct();};
+  const lo=$('#alogout'); if(lo) lo.onclick=async()=>{await accSignOut();ACC.view=null;T.innerHTML='';reAct();};
+  if(!quiet) T.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
 // Tavolo attivo evidenziato nel menu dei giochi
 function markGame(k){ACTIVE=k;document.querySelectorAll('.game').forEach(g=>g.classList.toggle('active',g.dataset.game===k));}
 document.querySelectorAll('.game[data-game] button').forEach(b=>b.addEventListener('click',()=>markGame(b.closest('.game').dataset.game)));
@@ -2066,6 +2255,8 @@ function setLang(l){
   if(!LANGS.includes(l)||l===LANG) return;
   LANG=l; try{localStorage.setItem('sdp-lang',l)}catch(e){}
   [G,F,C,M].forEach(o=>{if(o) o.names=pn(o.mode);});
+  if(ACC.view&&T.querySelector('#aclose')){applyStatic();renderBoard();accRefresh();return;}
+  renderAcct(); renderOBoard();
   if(MM){applyStatic();renderSearch();renderBoard();return;}
   if(OSCR&&!onObj()){applyStatic();onlineIntro(OSCR);renderBoard();return;}
   applyStatic();
