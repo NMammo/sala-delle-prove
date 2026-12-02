@@ -1,7 +1,7 @@
 // Service worker della Sala delle Prove: rende il sito installabile e apribile anche senza rete.
-// Pagine: prima la rete (così gli aggiornamenti arrivano subito), poi la copia salvata.
+// Pagine: prima la rete senza cache del browser (così gli aggiornamenti arrivano subito), poi la copia salvata.
 // Icone e immagini: prima la copia salvata. Firebase e i font esterni non vengono toccati.
-const CACHE = 'sdp-v1';
+const CACHE = 'sdp-v2';
 const CORE = ['./', './index.html', './manifest.webmanifest', './thumb.png',
   './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-192.png', './icons/maskable-512.png', './icons/apple-touch-icon.png'];
 
@@ -18,7 +18,7 @@ self.addEventListener('fetch', e => {
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
   if (req.mode === 'navigate') {
-    e.respondWith(fetch(req).then(r => { const copy = r.clone(); caches.open(CACHE).then(c => c.put('./index.html', copy)); return r; })
+    e.respondWith(fetch(req, { cache: 'no-cache' }).then(r => { const copy = r.clone(); caches.open(CACHE).then(c => c.put('./index.html', copy)); return r; })
       .catch(() => caches.match('./index.html')));
     return;
   }
