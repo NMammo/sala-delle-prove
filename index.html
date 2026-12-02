@@ -1232,9 +1232,11 @@ function cIntro(){
       <li>${t('co_r4',{m:CMAX})}</li>
       <li>${t('co_r5')}</li>
     </ul>
+    <div class="row">${lvSeg(clevel,'clv')}</div>
     <div class="row"><button class="btn" data-cgo="cpu">${t('playCpu')}</button><button class="btn ghost" data-cgo="2p">${t('play2p')}</button></div>
   </div>`;
   T.querySelectorAll('[data-cgo]').forEach(b=>b.onclick=()=>cNew(b.dataset.cgo));
+  T.querySelectorAll('[data-clv]').forEach(b=>b.onclick=()=>{clevel=b.dataset.clv;try{localStorage.setItem('co-level',clevel)}catch(e){}cIntro();});
 }
 
 function keypad(inp=C.input,attr='k'){
@@ -1265,7 +1267,8 @@ function renderC(){
     const p=ph==='setup0'?0:1;
     body=`<p class="ctr">${ty('chooseCode',{n:C.names[p],cl:CL},C.mode==='cpu')}${C.mode==='2p'?t('dontShow'):''}</p>
     ${keypad()}
-    <div class="row" style="justify-content:center"><button class="btn" id="cset" ${C.input.length===CL?'':'disabled'}>${t('confirmCode')}</button><button class="btn ghost" id="crand">${t('randomCode')}</button></div>`;
+    <div class="row" style="justify-content:center"><button class="btn" id="cset" ${C.input.length===CL?'':'disabled'}>${t('confirmCode')}</button><button class="btn ghost" id="crand">${t('randomCode')}</button></div>
+    ${C.mode==='cpu'?`<div class="row" style="justify-content:center">${lvSeg(clevel,'clv')}</div>`:''}`;
   } else if(ph==='cover1'||ph==='cover2'){
     const p=ph==='cover1'?1:0;
     body=`<div class="cover"><div class="eyebrow">${ph==='cover1'?t('codeSaved'):t('codesReady')}</div><h2>${t('passDevice',{n:C.names[p]})}</h2>
@@ -1287,7 +1290,7 @@ function renderC(){
       <div><span class="label">${ty('guessesOf',{n:C.names[p]},C.mode==='cpu'&&p===0)}</span>${glist(C.hist[p])}</div>
       <div><span class="label">${ty('guessesOf',{n:C.names[opp]},C.mode==='cpu'&&opp===0)}</span>${glist(C.hist[opp])}</div>
     </div>
-    <div class="row">${C.mode==='cpu'?`<span class="label">${t('level')}</span><div class="seg" role="group" aria-label="${t('level')}">${['facile','medio','difficile'].map(l=>`<button data-clv="${l}" aria-pressed="${l===clevel}">${lvl(l)}</button>`).join('')}</div>`:''}
+    <div class="row">${C.mode==='cpu'?lvSeg(clevel,'clv'):''}
       <span class="label">${t('time')}</span><div class="seg" role="group" aria-label="${t('time')}"><button data-ct="1" aria-pressed="${ctimed}">${CSECS} s</button><button data-ct="0" aria-pressed="${!ctimed}">${t('off')}</button></div></div>`;
   } else {
     const w=C.winner;
