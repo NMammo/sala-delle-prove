@@ -6,13 +6,6 @@
 <meta property="og:image" content="thumb.png">
 <meta name="theme-color" content="#0b1412">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Sala Prove">
-</head>
-<body>
 <title>Sala delle Prove</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="artifact-thumbnail" href="thumb.png">
@@ -279,8 +272,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--brass);outline-
   <section class="board" id="board" aria-label="Classifica" data-i18n-aria="lbAria"></section>
   <section class="board" id="oboard" aria-label="Classifica online" data-i18n-aria="oLbAria"></section>
 
-  <p class="foot" data-i18n="foot">Versione 1.1. Le statistiche contro il computer restano su questo dispositivo; le sfide online contano nella classifica online se hai fatto l'accesso.</p>
-  <p class="foot" style="border:0;padding:0;margin-top:-18px"><a href="https://nmammo.github.io/sala-delle-prove/privacy.html" target="_blank" rel="noopener" style="color:var(--muted)" data-i18n="privacyLink">Informativa sulla privacy</a></p>
+  <p class="foot" data-i18n="foot">Versione 1.2. Con l'accesso i tuoi punti, contro il computer e online, sono legati al tuo account; senza accesso restano solo su questo dispositivo.</p>
 </div>
 
 <script>
@@ -290,7 +282,7 @@ const T=$('#table');
 
 // ================= LINGUA =================
 // Testi in [italiano, inglese, francese, tedesco]. L'italiano resta la lingua predefinita.
-const TR={"privacyLink":["Informativa sulla privacy","Privacy policy","Politique de confidentialité","Datenschutzerklärung"],"eyebrowTop":["Logica · bluff · deduzione","Logic · bluff · deduction","Logique · bluff · déduction","Logik · Bluff · Deduktion"],
+const TR={"eyebrowTop":["Logica · bluff · deduzione","Logic · bluff · deduction","Logique · bluff · déduction","Logik · Bluff · Deduktion"],
 "h1":["Sala delle<br><em>Prove</em>","Hall of<br><em>Trials</em>","Salle des<br><em>Épreuves</em>","Halle der<br><em>Prüfungen</em>"],
 "lede":["Giochi brevi in cui vince chi legge meglio l'avversario. Da soli contro il computer, in due sullo stesso dispositivo oppure online contro uno sfidante.", "Short games won by whoever reads their opponent best. Play alone against the computer, with two players on the same device, or online against a challenger.", "Des jeux courts où gagne celui qui lit le mieux son adversaire. Seul contre l'ordinateur, à deux sur le même appareil ou en ligne contre un adversaire.", "Kurze Spiele, in denen gewinnt, wer den Gegner am besten durchschaut. Allein gegen den Computer, zu zweit am selben Gerät oder online gegen einen Herausforderer."],
 "summary":["Riepilogo","Summary","Résumé","Übersicht"],
@@ -317,7 +309,7 @@ const TR={"privacyLink":["Informativa sulla privacy","Privacy policy","Politique
 "btnRules":["Regole","Rules","Règles","Regeln"],
 "co_emb":["2 al posto · somma 9","2 in place · sum 9","2 bien placés · somme 9","2 richtig · Summe 9"],
 "lbAria":["Classifica","Leaderboard","Classement","Rangliste"],
-"foot":["Versione 1.1. Le statistiche contro il computer restano su questo dispositivo; le sfide online contano nella classifica online se hai fatto l'accesso.", "Version 1.1. Stats against the computer stay on this device; online matches count in the online ranking when you're signed in.", "Version 1.1. Les statistiques contre l'ordinateur restent sur cet appareil ; les défis en ligne comptent dans le classement en ligne si tu es connecté.", "Version 1.1. Die Statistik gegen den Computer bleibt auf diesem Gerät; Online-Partien zählen in der Online-Rangliste, wenn du angemeldet bist."],
+"foot":["Versione 1.2. Con l'accesso i tuoi punti, contro il computer e online, sono legati al tuo account; senza accesso restano solo su questo dispositivo.", "Version 1.2. When you're signed in, your points against the computer and online are tied to your account; without signing in they stay on this device only.", "Version 1.2. Une fois connecté, tes points contre l'ordinateur et en ligne sont liés à ton compte ; sans connexion, ils restent seulement sur cet appareil.", "Version 1.2. Wenn du angemeldet bist, sind deine Punkte gegen den Computer und online an dein Konto gebunden; ohne Anmeldung bleiben sie nur auf diesem Gerät."],
 "btnOnline":["Online", "Online", "En ligne", "Online"],
 "onDesc":["Gioca contro una persona su un altro dispositivo. Premi Cerca: appena un altro giocatore cerca una sfida allo stesso gioco, la partita parte da sola, con le stesse regole e gli stessi tempi.", "Play against a person on another device. Press Find: as soon as another player is looking for a match in the same game, it starts on its own, with the same rules and timers.", "Joue contre une personne sur un autre appareil. Appuie sur Chercher : dès qu'un autre joueur cherche une partie au même jeu, elle démarre toute seule, avec les mêmes règles et les mêmes temps.", "Spiele gegen eine Person auf einem anderen Gerät. Drück auf Suchen: Sobald jemand anderes eine Partie im selben Spiel sucht, startet sie von selbst, mit denselben Regeln und Zeiten."],
 "nickL":["Il tuo nome di gioco", "Your player name", "Ton nom de joueur", "Dein Spielername"],
@@ -388,6 +380,11 @@ const TR={"privacyLink":["Informativa sulla privacy","Privacy policy","Politique
 "noMatchesYet":["Ancora nessuna sfida online.", "No online matches yet.", "Pas encore de défi en ligne.", "Noch keine Online-Partie."],
 "profClaude":["Su claude.ai sei riconosciuto con il tuo account claude.ai: non serve un altro accesso.", "On claude.ai you're recognised by your claude.ai account: no other sign-in needed.", "Sur claude.ai, tu es reconnu grâce à ton compte claude.ai : aucune autre connexion n'est nécessaire.", "Auf claude.ai wirst du über dein claude.ai-Konto erkannt: Keine weitere Anmeldung nötig."],
 "profFb":["Hai fatto l'accesso con Google. Gli altri giocatori vedono solo il tuo nome di gioco e i tuoi risultati.", "You're signed in with Google. Other players only see your player name and results.", "Tu es connecté avec Google. Les autres joueurs ne voient que ton nom de joueur et tes résultats.", "Du bist mit Google angemeldet. Andere Spieler sehen nur deinen Spielernamen und deine Ergebnisse."],
+"lbAllPub":["Tutti i giocatori con l'accesso", "All signed-in players", "Tous les joueurs connectés", "Alle angemeldeten Spieler"],
+"lbMineAcc":["I tuoi risultati con il tuo account", "Your results on your account", "Tes résultats sur ton compte", "Deine Ergebnisse in deinem Konto"],
+"lbLoginToSave":["Accedi per salvare i punti nel tuo account ed entrare in classifica.", "Sign in to save your points to your account and join the leaderboard.", "Connecte-toi pour enregistrer tes points sur ton compte et entrer au classement.", "Melde dich an, um deine Punkte in deinem Konto zu speichern und in die Rangliste zu kommen."],
+"vsCpu":["Contro il computer", "Against the computer", "Contre l'ordinateur", "Gegen den Computer"],
+"winsN":["Vittorie", "Wins", "Victoires", "Siege"],
 "you":["Tu","You","Toi","Du"],
 "cpu":["Computer","Computer","l'ordinateur","Computer"],
 "p1":["Giocatore 1","Player 1","Joueur 1","Spieler 1"],
@@ -2033,7 +2030,16 @@ function recordResult(game,lvl,w){
   renderBoard();
 }
 async function saveShared(game,r,pts){
-  await ON.init;
+  await ON.init; await ACC.init;
+  if(ACC.kind==='firebase'){
+    if(!ACC.uid){ LB.msg='lbLoginToSave'; renderBoard(); return; }
+    const {fs,db}=ACC.fb, ref=fs.doc(db,'players',ACC.uid);
+    try{ await fs.runTransaction(db,async tx=>{ const s=await tx.get(ref); const d=s.exists()?JSON.parse(JSON.stringify(s.data())):{};
+      const c=d.cpu=d.cpu||{pts:0,games:{}}; c.games=c.games||{}; const g=c.games[game]=c.games[game]||{w:0,l:0,d:0,pts:0};
+      g[r]=(g[r]||0)+1; g.pts=(g.pts||0)+pts; c.pts=(c.pts||0)+pts; d.updated=Date.now(); d.name=cleanNick(NICK)||ACC.name.split(' ')[0]; tx.set(ref,d); }); }
+    catch(e){ console.error(e); LB.msg='scoreNotSaved'; renderBoard(); }
+    return;
+  }
   if(!ON.db||!ON.uid) return;
   const ref=ON.db.doc('scores/'+ON.uid);
   try{
@@ -2054,27 +2060,31 @@ async function renderBoard(){
   const rows=LB.rows.map(r=>{const g=key?((r.games||{})[key]||{w:0,l:0,d:0,pts:0}):sumG(r.games);return {id:r.id,g,pts:g.pts||0};})
     .filter(r=>r.g.w+r.g.l+r.g.d>0).sort((a,b)=>b.pts-a.pts||b.g.w-a.g.w);
   let ps={}; try{ if(ON.user&&rows.length) ps=await ON.user.profiles(rows.map(r=>r.id)); }catch(e){}
-  const nm={}; rows.forEach(r=>{nm[r.id]=r.id===ON.uid?t('you'):((ps[r.id]&&ps[r.id].name)||t('player'));});
+  const myId=ON.uid||ACC.uid, fb=ACC.kind==='firebase';
+  const nm={}; rows.forEach(r=>{nm[r.id]=r.id===myId?t('you'):(cleanNick(r.name||'')||(ps[r.id]&&ps[r.id].name)||t('player'));});
   if(seq!==boardSeq) return;
   let shared;
   if(!ON.ready) shared=`<p class="label">${t('loading')}</p>`;
-  else if(!ON.db) shared=`<p class="label">${t('lbNeedClaude')}</p>`;
+  else if(!ON.db&&!fb) shared=`<p class="label">${t('lbNeedClaude')}</p>`;
   else if(LB.err) shared=`<p class="label">${t('lbUnreach')}</p>`;
   else if(!LB.loaded) shared=`<p class="label">${LB.slow?t('lbSlow'):t('loading')}</p>`;
   else if(!rows.length) shared=`<p class="label">${t('lbEmpty')}</p>`;
-  else shared=`<div class="lbwrap"><table class="lb"><thead><tr><th>#</th><th style="text-align:left">${t('player')}</th><th>${t('colW')}</th><th>${t('colL')}</th><th>${t('colD')}</th><th>${t('points')}</th></tr></thead><tbody>${rows.map((r,i)=>`<tr class="${r.id===ON.uid?'me':''}"><td>${i+1}</td><td style="text-align:left">${esc(nm[r.id]||t('player'))}</td><td>${r.g.w}</td><td>${r.g.l}</td><td>${r.g.d}</td><td><b>${r.pts}</b></td></tr>`).join('')}</tbody></table></div>`;
-  const st=readStats();
+  else shared=`<div class="lbwrap"><table class="lb"><thead><tr><th>#</th><th style="text-align:left">${t('player')}</th><th>${t('colW')}</th><th>${t('colL')}</th><th>${t('colD')}</th><th>${t('points')}</th></tr></thead><tbody>${rows.map((r,i)=>`<tr class="${r.id===myId?'me':''}"><td>${i+1}</td><td style="text-align:left">${(ON.db||fb)?`<button class="plink" data-pr="${esc(r.id)}">${esc(nm[r.id]||t('player'))}</button>`:esc(nm[r.id]||t('player'))}</td><td>${r.g.w}</td><td>${r.g.l}</td><td>${r.g.d}</td><td><b>${r.pts}</b></td></tr>`).join('')}</tbody></table></div>`;
+  const acct=!!(myId&&(ON.db||fb)), myRow=acct?LB.rows.find(r=>r.id===myId):null;
+  const st=acct?((myRow&&myRow.games)||{}):readStats();
   const mine=Object.keys(GNAMES).map(k=>{const g=st[k]||{w:0,l:0,d:0};const n=g.w+g.l+g.d;return `<tr><td style="text-align:left">${gname(k)}</td><td>${g.w}</td><td>${g.l}</td><td>${g.d}</td><td>${n?Math.round(g.w/n*100)+'%':'–'}</td></tr>`;}).join('');
   el.innerHTML=`
     <div class="bhead"><div><div class="eyebrow">${t('leaderboard')}</div><h2>${t('lbTitle')}</h2></div>
       <div class="tabs" role="group" aria-label="${t('lbByGame')}">${[['all',t('overall')],...Object.keys(GNAMES).map(k=>[k,gname(k)])].map(([k,l])=>`<button data-lb="${k}" aria-pressed="${LB.tab===k}">${l}</button>`).join('')}</div></div>
     <div class="cols" style="align-items:start">
-      <div><span class="label">${t('lbAll')}</span>${shared}</div>
-      <div><span class="label">${t('lbMine')}</span><div class="lbwrap"><table class="lb"><thead><tr><th style="text-align:left">${t('game')}</th><th>${t('colW')}</th><th>${t('colL')}</th><th>${t('colD')}</th><th>${t('wonPct')}</th></tr></thead><tbody>${mine}</tbody></table></div></div>
+      <div><span class="label">${t(fb?'lbAllPub':'lbAll')}</span>${shared}</div>
+      <div><span class="label">${t(acct?'lbMineAcc':'lbMine')}</span><div class="lbwrap"><table class="lb"><thead><tr><th style="text-align:left">${t('game')}</th><th>${t('colW')}</th><th>${t('colL')}</th><th>${t('colD')}</th><th>${t('wonPct')}</th></tr></thead><tbody>${mine}</tbody></table></div></div>
     </div>
     <p class="label">${t('lbNote')}</p>
-    ${LB.msg?`<p class="msg">${esc(t(LB.msg))}</p>`:''}`;
+    ${fb&&!ACC.uid?`<div class="row"><span class="label">${t('lbLoginToSave')}</span><button class="btn ghost ologin">${t('loginGoogle')}</button></div>`:''}
+    ${LB.msg&&!(LB.msg==='lbLoginToSave'&&fb&&!ACC.uid)?`<p class="msg">${esc(t(LB.msg))}</p>`:''}`;
   el.querySelectorAll('[data-lb]').forEach(b=>b.onclick=()=>{LB.tab=b.dataset.lb;renderBoard();});
+  el.querySelectorAll('[data-pr]').forEach(b=>b.onclick=()=>showProfile(b.dataset.pr));
 }
 ON.init.then(()=>{
   renderBoard();
@@ -2086,8 +2096,6 @@ ON.init.then(()=>{
     },()=>{LB.err=true;renderBoard();});
   }catch(e){LB.err=true;renderBoard();}
 });
-renderBoard();
-
 // ================= ACCOUNT, PROFILI E CLASSIFICA DELLE SFIDE ONLINE =================
 // Su claude.ai l'account è quello di claude.ai (capability user) e i profili stanno nel db della pagina (online/{id}).
 // Sul sito pubblico l'accesso passa da Firebase (Google), se FB_CONFIG è compilato; i profili stanno in players/{uid}.
@@ -2114,6 +2122,7 @@ ACC.init=(async()=>{
         if(ACC.uid&&!NICK){ NICK=ACC.name.split(' ')[0]; const i=document.getElementById('onick'); if(i&&!i.value) i.value=NICK; }
         accRefresh(); });
       fs.onSnapshot(fs.query(fs.collection(db,'players'),fs.orderBy('pts','desc'),fs.limit(100)),s=>{ ACC.rows=s.docs.map(d=>({id:d.id,...d.data()})); ACC.loaded=true; accRefresh(); },()=>{ACC.err=true;accRefresh();});
+      fs.onSnapshot(fs.query(fs.collection(db,'players'),fs.orderBy('cpu.pts','desc'),fs.limit(100)),s=>{ LB.rows=s.docs.map(d=>{const x=d.data(),c=x.cpu||{};return {id:d.id,name:x.name,pts:c.pts||0,games:c.games||{}};}); LB.loaded=true; renderBoard(); },e=>{console.error(e);LB.err=true;renderBoard();});
     }catch(e){ console.error(e); ACC.err=true; ACC.kind='fail'; }
   }
   ACC.ready=true; accRefresh();
@@ -2121,7 +2130,7 @@ ACC.init=(async()=>{
 async function accSignIn(){
   if(ACC.kind!=='firebase'||!ACC.fb) return;
   const {auth,au}=ACC.fb;
-  try{ await auth.signInWithPopup(au,new auth.GoogleAuthProvider()); }catch(e){ if(e&&(e.code==='auth/popup-blocked'||e.code==='auth/operation-not-supported-in-this-environment')){ try{ await auth.signInWithRedirect(au,new auth.GoogleAuthProvider()); return; }catch(e2){} } ACC.msg=e&&e.code==='auth/popup-closed-by-user'?'':'loginFail'; accRefresh(); }
+  try{ await auth.signInWithPopup(au,new auth.GoogleAuthProvider()); }catch(e){ ACC.msg=e&&e.code==='auth/popup-closed-by-user'?'':'loginFail'; accRefresh(); }
 }
 async function accSignOut(){ if(ACC.kind==='firebase'&&ACC.fb){ try{ await ACC.fb.auth.signOut(ACC.fb.au); }catch(e){} } }
 async function accGet(uid){
@@ -2169,9 +2178,9 @@ async function accResolveNames(){
   if(!ids.length) return;
   try{ const ps=await ON.user.profiles(ids); ACC.names=ACC.names||{}; ids.forEach(id=>{ACC.names[id]=cleanNick(ps[id]&&ps[id].name||'')||t('player');}); renderOBoard(); }catch(e){}
 }
-function accRefresh(){ renderAcct(); renderOBoard(); accResolveNames(); if(ACC.view) showProfile(ACC.view,true);
+function accRefresh(){ if(ACC.uid&&LB.msg==='lbLoginToSave') LB.msg=''; renderAcct(); renderOBoard(); renderBoard(); accResolveNames(); if(ACC.view) showProfile(ACC.view,true);
   const h=document.getElementById('acchint'); if(h) h.innerHTML=accHint(); }
-document.addEventListener('click',e=>{ if(e.target&&e.target.closest&&e.target.closest('#ologin')) accSignIn(); });
+document.addEventListener('click',e=>{ if(e.target&&e.target.closest&&e.target.closest('#ologin,.ologin')) accSignIn(); });
 const myRank=uid=>{const i=ACC.rows.findIndex(r=>r.id===uid);return i<0?null:i+1;};
 
 // Riquadro in alto: chi sei e accesso
@@ -2179,7 +2188,7 @@ function renderAcct(){
   const el=document.getElementById('acct'); if(!el) return;
   let h='';
   if(ACC.uid){ const me=ACC.rows.find(r=>r.id===ACC.uid);
-    h=`<button class="btn ghost" id="amine">${esc(ACC.name)} · ${t('ptsN',{n:me?me.pts||0:0})}</button>`; }
+    h=`<button class="btn ghost" id="amine">${esc(ACC.name)} · ${t('myProfile')}</button>`; }
   else if(ACC.kind==='firebase') h=`<button class="btn" id="alogin">${t('loginGoogle')}</button>`;
   el.innerHTML=h;
   const a=document.getElementById('amine'); if(a) a.onclick=()=>showProfile(ACC.uid);
@@ -2221,27 +2230,35 @@ async function showProfile(uid,quiet){
   if(!quiet&&!ACC.uid&&uid===ACC.uid) return;
   ACC.view=uid; OSCR=null;
   const d=await accGet(uid)||{id:uid,...emptyProf()};
+  let cpu=d.cpu||null; const lr=LB.rows.find(x=>x.id===uid);
+  if(!cpu&&lr) cpu={pts:lr.pts,games:lr.games};
+  if(!cpu&&ACC.kind==='claude'){ try{ const s=await ON.db.doc('scores/'+uid).get(); if(s.exists) cpu=s.data(); }catch(e){} }
+  cpu=cpu||{pts:0,games:{}};
+  let pname=accName(d);
+  if(ACC.kind==='claude'&&uid!==ACC.uid&&!(ACC.names&&ACC.names[uid])){ try{ const ps=await ON.user.profiles([uid]); pname=cleanNick(ps[uid]&&ps[uid].name||'')||pname; }catch(e){} }
   if(ACC.view!==uid) return;
   if(quiet&&!T.querySelector('#aclose')) { ACC.view=null; return; }
-  const mine=uid===ACC.uid, rank=myRank(uid), tot=sumG(d.games);
+  const mine=uid===ACC.uid, rank=myRank(uid), tot=sumG(d.games), ctot=sumG(cpu.games), ci=LB.rows.filter(x=>sumG(x.games).w+sumG(x.games).l+sumG(x.games).d>0).findIndex(x=>x.id===uid), crank=ci<0?null:ci+1;
+  const gtab=(gs,keys)=>`<div class="lbwrap"><table class="lb"><thead><tr><th style="text-align:left">${t('game')}</th><th>${t('colW')}</th><th>${t('colL')}</th><th>${t('colD')}</th><th>${t('points')}</th></tr></thead><tbody>${keys.map(k=>{const g=(gs||{})[k]||{w:0,l:0,d:0,pts:0};return `<tr><td style="text-align:left">${gname(k)}</td><td>${g.w||0}</td><td>${g.l||0}</td><td>${g.d||0}</td><td><b>${g.pts||0}</b></td></tr>`;}).join('')}</tbody></table></div>`;
+  const srow=(p,r,n,nl)=>`<div class="score"><div class="pl a"><div class="n">${t('points')}</div><div class="v">${p}</div></div><div class="mid"><span>${t('rank')}</span><strong>${r?'#'+r:'–'}</strong></div><div class="pl b"><div class="n">${nl}</div><div class="v">${n}</div></div></div>`;
   const rr={w:t('rW'),l:t('rL'),d:t('rD')};
   T.innerHTML=`<div style="display:flex;flex-direction:column;gap:16px">
-    <div class="bhead"><div><div class="eyebrow">${mine?t('myProfile'):t('playerProfile')}</div><h2>${esc(accName(d))}</h2></div>
+    <div class="bhead"><div><div class="eyebrow">${mine?t('myProfile'):t('playerProfile')}</div><h2>${esc(pname)}</h2></div>
       <div class="row">${mine&&ACC.kind==='firebase'?`<button class="btn ghost" id="alogout">${t('logout')}</button>`:''}<button class="btn ghost" id="aclose">${t('close')}</button></div></div>
-    <div class="score"><div class="pl a"><div class="n">${t('points')}</div><div class="v">${d.pts||0}</div></div>
-      <div class="mid"><span>${t('rank')}</span><strong>${rank?'#'+rank:'–'}</strong></div>
-      <div class="pl b"><div class="n">${t('matchesN')}</div><div class="v">${tot.w+tot.l+tot.d}</div></div></div>
     <div class="cols" style="align-items:start">
-      <div><span class="label">${t('byGame')}</span><div class="lbwrap"><table class="lb"><thead><tr><th style="text-align:left">${t('game')}</th><th>${t('colW')}</th><th>${t('colL')}</th><th>${t('colD')}</th><th>${t('points')}</th></tr></thead><tbody>
-        ${ONGAMES.map(k=>{const g=(d.games||{})[k]||{w:0,l:0,d:0,pts:0};return `<tr><td style="text-align:left">${gname(k)}</td><td>${g.w}</td><td>${g.l}</td><td>${g.d}</td><td><b>${g.pts||0}</b></td></tr>`;}).join('')}</tbody></table></div></div>
-      <div><span class="label">${t('lastMatches')}</span>${(d.hist||[]).length?`<div class="glist">${d.hist.map(h=>`<div><span class="${h.r==='w'?'ex':h.r==='l'?'sm':'label'}">${rr[h.r]||''}</span><span>${gname(h.g)||''}</span><span class="label">${t('vsN',{n:esc(cleanNick(h.o)||t('opponent'))})}</span><span class="label" style="margin-left:auto">${new Date(h.at||0).toLocaleDateString(LOCALES[LANG])}</span></div>`).join('')}</div>`:`<p class="label">${t('noMatchesYet')}</p>`}</div>
+      <div style="display:flex;flex-direction:column;gap:10px"><span class="eyebrow">${t('oLbEyebrow')}</span>${srow(d.pts||0,rank,tot.w+tot.l+tot.d,t('matchesN'))}${gtab(d.games,ONGAMES)}</div>
+      <div style="display:flex;flex-direction:column;gap:10px"><span class="eyebrow">${t('vsCpu')}</span>${srow(cpu.pts||0,crank,ctot.w,t('winsN'))}${gtab(cpu.games,Object.keys(GNAMES))}</div>
     </div>
+    <div>
+<span class="label">${t('lastMatches')}</span>${(d.hist||[]).length?`<div class="glist">${d.hist.map(h=>`<div><span class="${h.r==='w'?'ex':h.r==='l'?'sm':'label'}">${rr[h.r]||''}</span><span>${gname(h.g)||''}</span><span class="label">${t('vsN',{n:esc(cleanNick(h.o)||t('opponent'))})}</span><span class="label" style="margin-left:auto">${new Date(h.at||0).toLocaleDateString(LOCALES[LANG])}</span></div>`).join('')}</div>`:`<p class="label">${t('noMatchesYet')}</p>`}</div>
     ${mine?`<p class="label">${ACC.kind==='claude'?t('profClaude'):t('profFb')}</p>`:''}
   </div>`;
   const c=$('#aclose'); if(c) c.onclick=()=>{ACC.view=null;T.innerHTML='';reAct();};
   const lo=$('#alogout'); if(lo) lo.onclick=async()=>{await accSignOut();ACC.view=null;T.innerHTML='';reAct();};
   if(!quiet) T.scrollIntoView({behavior:'smooth',block:'start'});
 }
+
+renderBoard();
 
 // Tavolo attivo evidenziato nel menu dei giochi
 function markGame(k){ACTIVE=k;document.querySelectorAll('.game').forEach(g=>g.classList.toggle('active',g.dataset.game===k));}
@@ -2277,9 +2294,5 @@ render();
 })();
 </script>
 
-<script>
-// App installabile (PWA): il service worker si registra solo sul sito pubblico, non su claude.ai.
-if('serviceWorker' in navigator && !window.claude && location.protocol==='https:'){ addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{})); }
-</script>
 </body>
 </html>
