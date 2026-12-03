@@ -1,0 +1,61 @@
+rules_version = '2';
+// Regole di sicurezza della Sala delle Prove (Cloud Firestore).
+// Ognuno legge tutto, ma scrive solo il proprio documento players/{uid},
+// con campi controllati (solo numeri interi, nome corto senza simboli HTML)
+// e punti contro il computer che crescono solo di quanto vale una vittoria (1, 3 o 5).
+// Le sfide online sono amichevoli: i punti online non possono cambiare.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isInt(m, k) { return !(k in m) || m[k] is int; }
+    function okG(g) {
+      return g is map && g.keys().hasOnly(['w', 'l', 'd', 'pts'])
+        && isInt(g, 'w') && isInt(g, 'l') && isInt(g, 'd') && isInt(g, 'pts');
+    }
+    function okGames(gs) {
+      return gs is map && gs.keys().hasOnly(['rib', 'filo', 'co', 'mb'])
+        && (!('rib' in gs) || okG(gs.rib)) && (!('filo' in gs) || okG(gs.filo))
+        && (!('co' in gs) || okG(gs.co)) && (!('mb' in gs) || okG(gs.mb));
+    }
+    function okDoc(d) {
+      return d.keys().hasOnly(['name', 'pts', 'games', 'hist', 'cpu', 'updated', 'hidden'])
+        && (!('name' in d) || (d.name is string && d.name.size() <= 16 && !d.name.matches('.*[<>&"\'`\\\\/].*')))
+        && isInt(d, 'pts') && isInt(d, 'updated')
+        && (!('games' in d) || okGames(d.games))
+        && (!('cpu' in d) || (d.cpu is map && d.cpu.keys().hasOnly(['pts', 'games']) && isInt(d.cpu, 'pts')
+              && (!('games' in d.cpu) || okGames(d.cpu.games))))
+        && (!('hist' in d) || (d.hist is list && d.hist.size() <= 15));
+    }
+    function onPts(d) { return d.get('pts', 0); }
+    function cpuPts(d) { return ('cpu' in d) ? d.cpu.get('pts', 0) : 0; }
+    function isMe(uid) { return request.auth != null && request.auth.uid == uid; }
+
+    match /players/{uid} {
+      allow read: if true;
+      allow delete: if isMe(uid);
+      allow create: if isMe(uid) && okDoc(request.resource.data)
+        && onPts(request.resource.data) == 0
+        && cpuPts(request.resource.data) in [0, 1, 3, 5]
+        && !('hidden' in request.resource.data);
+      allow update: if isMe(uid) && okDoc(request.resource.data)
+        && onPts(request.resource.data) == onPts(resource.data)
+        && (cpuPts(request.resource.data) - cpuPts(resource.data)) in [0, 1, 3, 5]
+        // "hidden" lo mette solo lo sviluppatore dalla console: il giocatore non può cambiarlo
+        && request.resource.data.get('hidden', false) == resource.data.get('hidden', false);
+    }
+    // Segnalazioni dei nomi: chi ha fatto l'accesso può crearne una per giocatore; nessuno può leggerle dall'app.
+    match /reports/{id} {
+      allow create: if request.auth != null
+        && id.matches(request.auth.uid + '_.*')
+        && request.resource.data.keys().hasOnly(['by', 'target', 'name', 'ctx', 'at'])
+        && request.resource.data.by == request.auth.uid
+        && request.resource.data.target is string && request.resource.data.target.size() <= 128
+        && request.resource.data.name is string && request.resource.data.name.size() <= 16
+        && request.resource.data.ctx in ['profile', 'online']
+        && request.resource.data.at == request.time;
+    }
+    // Tutto il resto è chiuso.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

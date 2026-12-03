@@ -81,7 +81,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--brass);outline-
 .rules{display:grid;gap:10px;color:var(--muted);font-size:.95rem;padding-left:1.1em;margin:0;max-width:70ch}
 .rules li::marker{color:var(--brass)}
 .rules b{color:var(--fg)}
-.score{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:stretch}
+.score{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto) minmax(0,1fr);gap:10px;align-items:stretch}
 .pl{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-width:0}
 .pl .n{font-size:.8rem;font-weight:600;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:uppercase;letter-spacing:.06em}
 .pl .v{font-family:var(--f-display);font-size:2.2rem;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.05}
@@ -89,6 +89,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--brass);outline-
 .pl.on{border-color:var(--brass);box-shadow:0 0 0 1px var(--brass) inset}
 .mid{display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--f-mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:center}
 .mid strong{font-family:var(--f-display);font-size:1.5rem;letter-spacing:.02em;color:var(--fg)}
+.mid{min-width:0}.pl .n,.pl .v,.mid strong,.bhead h2{hyphens:auto;overflow-wrap:break-word}
 
 /* Carte (Ribaltone) */
 .stage{display:flex;gap:18px;align-items:center;justify-content:center;flex-wrap:wrap}
@@ -206,7 +207,8 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--brass);outline-
 .plink{background:none;border:0;padding:0;font:inherit;color:var(--fg);text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:3px;cursor:pointer;text-align:left}
 .plink:hover{color:var(--brass);text-decoration-color:var(--brass)}
 .plink:focus-visible{outline:2px solid var(--brass);outline-offset:2px;border-radius:3px}
-@media (max-width:480px){.card{width:76px}.card .num{font-size:2.6rem}.hc{font-size:1.2rem}.pl .v{font-size:1.6rem}.table{padding:14px;border-radius:16px}.score{gap:6px}.mid strong{font-size:1.1rem}}
+@media (max-width:480px){.card{width:76px}.card .num{font-size:2.6rem}.hc{font-size:1.2rem}.pl .v{font-size:1.6rem}.table{padding:14px;border-radius:16px}.score{gap:6px}.mid strong{font-size:1.1rem}.pl{padding:8px 10px}.pl .n{white-space:normal;font-size:.7rem;letter-spacing:.03em;line-height:1.2}.mid{font-size:.58rem;letter-spacing:.04em;max-width:34vw}.mid strong{font-size:.95rem}.pl .v[style]{font-size:.8rem!important}}
+.foot a{color:inherit}
 </style>
 
 <div class="wrap">
@@ -240,7 +242,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--brass);outline-
         <rect x="100" y="20" width="20" height="20" fill="#3a5d53"/><rect x="60" y="60" width="20" height="20" fill="#3a5d53"/>
         <polyline points="70,30 70,50 90,50 90,70 130,70 130,30" fill="none" stroke="#7cc3f0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
         <circle cx="70" cy="30" r="8" fill="#7cc3f0"/><circle cx="130" cy="30" r="8" fill="#7cc3f0"/><circle cx="150" cy="50" r="8" fill="#f28e7d"/></svg></div>
-      <div class="meta"><span class="tag hot" data-i18n="tagLogic">Logica</span><span class="tag" data-i18n="tagSizes">9×9 o 12×12</span></div>
+      <div class="meta"><span class="tag hot" data-i18n="tagLogic">Logica</span><span class="tag" data-i18n="tagSizes">6×6, 9×9 o 12×12</span></div>
       <h2 data-i18n="g_filo">Filo Teso</h2>
       <p data-i18n="d_filo">Posate dischi a turno: ogni coppia deve restare collegabile senza incroci. Quando pensi sia impossibile, sfida l'altro a dimostrarlo.</p>
       <div class="row"><button class="btn" id="go-filo-cpu" data-i18n="btnCpu">Contro il computer</button><button class="btn ghost" id="go-filo-2p" data-i18n="btn2p">In due</button><button class="btn ghost" id="go-filo-rules" data-i18n="btnRules">Regole</button><button class="btn ghost" id="go-filo-on" data-i18n="btnOnline">Online</button></div>
@@ -270,9 +272,8 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--brass);outline-
   <section class="table" id="table" aria-live="polite"></section>
 
   <section class="board" id="board" aria-label="Classifica" data-i18n-aria="lbAria"></section>
-  <section class="board" id="oboard" aria-label="Classifica online" data-i18n-aria="oLbAria"></section>
 
-  <p class="foot" data-i18n="foot">Versione 1.2. Con l'accesso i tuoi punti, contro il computer e online, sono legati al tuo account; senza accesso restano solo su questo dispositivo.</p>
+  <p class="foot"><span data-i18n="foot">Versione 1.3. Con l'accesso i tuoi punti contro il computer sono legati al tuo account; senza accesso restano solo su questo dispositivo.</span> <a href="https://nmammo.github.io/sala-delle-prove/privacy.html" target="_blank" rel="noopener" data-i18n="privacy">Privacy</a></p>
 </div>
 
 <script>
@@ -293,7 +294,7 @@ const TR={"eyebrowTop":["Logica · bluff · deduzione","Logic · bluff · deduct
 "tagLogic":["Logica","Logic","Logique","Logik"],
 "tagDed":["Deduzione","Deduction","Déduction","Deduktion"],
 "tagRounds":["9 round","9 rounds","9 manches","9 Runden"],
-"tagSizes":["9×9 o 12×12","9×9 or 12×12","9×9 ou 12×12","9×9 oder 12×12"],
+"tagSizes":["6×6, 9×9 o 12×12","6×6, 9×9 or 12×12","6×6, 9×9 ou 12×12","6×6, 9×9 oder 12×12"],
 "tagDigits":["5 cifre","5 digits","5 chiffres","5 Ziffern"],
 "tagCards":["Carte e monete","Cards and coins","Cartes et pièces","Karten und Münzen"],
 "g_rib":["Ribaltone","Turnabout","Volte-face","Kehrtwende"],
@@ -309,9 +310,28 @@ const TR={"eyebrowTop":["Logica · bluff · deduzione","Logic · bluff · deduct
 "btnRules":["Regole","Rules","Règles","Regeln"],
 "co_emb":["2 al posto · somma 9","2 in place · sum 9","2 bien placés · somme 9","2 richtig · Summe 9"],
 "lbAria":["Classifica","Leaderboard","Classement","Rangliste"],
-"foot":["Versione 1.2. Con l'accesso i tuoi punti, contro il computer e online, sono legati al tuo account; senza accesso restano solo su questo dispositivo.", "Version 1.2. When you're signed in, your points against the computer and online are tied to your account; without signing in they stay on this device only.", "Version 1.2. Une fois connecté, tes points contre l'ordinateur et en ligne sont liés à ton compte ; sans connexion, ils restent seulement sur cet appareil.", "Version 1.2. Wenn du angemeldet bist, sind deine Punkte gegen den Computer und online an dein Konto gebunden; ohne Anmeldung bleiben sie nur auf diesem Gerät."],
+"foot":["Versione 1.3. Con l'accesso i tuoi punti contro il computer sono legati al tuo account; senza accesso restano solo su questo dispositivo.", "Version 1.3. When you're signed in, your points against the computer are tied to your account; without signing in they stay on this device only.", "Version 1.3. Une fois connecté, tes points contre l'ordinateur sont liés à ton compte ; sans connexion, ils restent seulement sur cet appareil.", "Version 1.3. Wenn du angemeldet bist, sind deine Punkte gegen den Computer an dein Konto gebunden; ohne Anmeldung bleiben sie nur auf diesem Gerät."],
 "btnOnline":["Online", "Online", "En ligne", "Online"],
 "onDesc":["Gioca contro una persona su un altro dispositivo. Premi Cerca: appena un altro giocatore cerca una sfida allo stesso gioco, la partita parte da sola, con le stesse regole e gli stessi tempi.", "Play against a person on another device. Press Find: as soon as another player is looking for a match in the same game, it starts on its own, with the same rules and timers.", "Joue contre une personne sur un autre appareil. Appuie sur Chercher : dès qu'un autre joueur cherche une partie au même jeu, elle démarre toute seule, avec les mêmes règles et les mêmes temps.", "Spiele gegen eine Person auf einem anderen Gerät. Drück auf Suchen: Sobald jemand anderes eine Partie im selben Spiel sucht, startet sie von selbst, mit denselben Regeln und Zeiten."],
+"privacy":["Privacy","Privacy","Confidentialité","Datenschutz"],
+"delAcc":["Elimina account","Delete account","Supprimer le compte","Konto löschen"],
+"delAsk":["Vuoi davvero eliminare il tuo account? Verranno cancellati per sempre il tuo profilo, il nome di gioco, i punti e lo storico delle partite.","Do you really want to delete your account? Your profile, player name, points and match history will be erased for good.","Veux-tu vraiment supprimer ton compte ? Ton profil, ton nom de joueur, tes points et l'historique de tes parties seront effacés définitivement.","Willst du dein Konto wirklich löschen? Dein Profil, dein Spielername, deine Punkte und dein Spielverlauf werden endgültig gelöscht."],
+"delYes":["Sì, elimina tutto","Yes, delete everything","Oui, tout supprimer","Ja, alles löschen"],
+"delDone":["Il tuo account e i tuoi dati online sono stati eliminati.","Your account and your online data have been deleted.","Ton compte et tes données en ligne ont été supprimés.","Dein Konto und deine Online-Daten wurden gelöscht."],
+"delFail":["Non è stato possibile eliminare l'account. Riprova; se non funziona scrivi all'indirizzo indicato nella pagina Privacy.","The account could not be deleted. Try again; if it still fails, write to the address shown on the Privacy page.","Impossible de supprimer le compte. Réessaie ; si cela ne marche pas, écris à l'adresse indiquée sur la page Confidentialité.","Das Konto konnte nicht gelöscht werden. Versuche es erneut; klappt es nicht, schreib an die Adresse auf der Datenschutzseite."],
+"nickPub":["Nome di gioco (visibile a tutti in classifica)","Player name (shown to everyone in the rankings)","Nom de joueur (visible par tous dans le classement)","Spielername (für alle in der Rangliste sichtbar)"],
+"save":["Salva","Save","Enregistrer","Speichern"],
+"nickSaved":["Nome salvato.","Name saved.","Nom enregistré.","Name gespeichert."],
+"onWhereFb":["Ti abbini con chi cerca una sfida nello stesso momento. L'avversario vede solo il tuo nome di gioco.","You are matched with whoever is looking for a match at the same time. Your opponent only sees your player name.","Tu es associé à quelqu'un qui cherche une partie au même moment. L'adversaire ne voit que ton nom de joueur.","Du triffst, wer zur selben Zeit eine Partie sucht. Der Gegner sieht nur deinen Spielernamen."],
+"onFriendly":["Le sfide online sono amichevoli: non danno né tolgono punti in classifica.","Online matches are friendly: they don't add or remove ranking points.","Les défis en ligne sont amicaux : ils ne font ni gagner ni perdre de points au classement.","Online-Duelle sind Freundschaftsspiele: Sie bringen keine Ranglistenpunkte und kosten keine."],
+"nickRule":["Scegli un nome rispettoso: niente insulti, volgarità o nomi di altre persone. I nomi segnalati possono essere nascosti.","Choose a respectful name: no insults, profanity or other people's names. Reported names may be hidden.","Choisis un nom respectueux : pas d'insultes, de grossièretés ni de noms d'autres personnes. Les noms signalés peuvent être masqués.","Wähle einen respektvollen Namen: keine Beleidigungen, Schimpfwörter oder Namen anderer Personen. Gemeldete Namen können ausgeblendet werden."],
+"nickBad":["Questo nome non è ammesso: scegline un altro.","This name isn't allowed: choose another one.","Ce nom n'est pas autorisé : choisis-en un autre.","Dieser Name ist nicht erlaubt: Wähle einen anderen."],
+"reportBtn":["Segnala nome","Report name","Signaler le nom","Namen melden"],
+"reportDone":["Segnalazione inviata. Grazie!","Report sent. Thank you!","Signalement envoyé. Merci !","Meldung gesendet. Danke!"],
+"reportFail":["Segnalazione non inviata: riprova più tardi.","Report not sent: try again later.","Signalement non envoyé : réessaie plus tard.","Meldung nicht gesendet: Versuche es später erneut."],
+"reportLogin":["Accedi per inviare una segnalazione.","Sign in to send a report.","Connecte-toi pour envoyer un signalement.","Melde dich an, um eine Meldung zu senden."],
+"blockBtn":["Blocca","Block","Bloquer","Blockieren"],
+"blockDone":["{n} è bloccato: non verrete più abbinati.","{n} is blocked: you won't be matched again.","{n} est bloqué : vous ne serez plus associés.","{n} ist blockiert: Ihr werdet nicht mehr zusammen gelost."],
 "nickL":["Il tuo nome di gioco", "Your player name", "Ton nom de joueur", "Dein Spielername"],
 "nickPh":["es. Nico", "e.g. Nico", "ex. Nico", "z. B. Nico"],
 "nickNeed":["Scrivi un nome per iniziare", "Type a name to start", "Écris un nom pour commencer", "Gib einen Namen ein, um zu starten"],
@@ -663,8 +683,9 @@ const TR={"eyebrowTop":["Logica · bluff · deduzione","Logic · bluff · deduct
 ['drawAll','chooseCode'].forEach(k=>{TR[k+'_you']=TR[k].map(x=>{x=x.replace('<b>{n}</b>, ','');return x[0].toUpperCase()+x.slice(1);});});
 const LANGS=['it','en','fr','de'], LOCALES={it:'it-IT',en:'en-GB',fr:'fr-FR',de:'de-DE'};
 let LANG='it';
+try{const nl=String(navigator.language||'it').slice(0,2).toLowerCase(); LANG=LANGS.includes(nl)?nl:'en';}catch(e){}
 try{const l=localStorage.getItem('sdp-lang'); if(LANGS.includes(l)) LANG=l;}catch(e){}
-function t(k,p){const e=TR[k];let x=e?(e[LANGS.indexOf(LANG)]??e[0]):k;const cap=x[0]==='{';if(p)x=x.replace(/\{(\w+)\}/g,(m,v)=>p[v]!==undefined?p[v]:m);if(cap&&x)x=x[0].toUpperCase()+x.slice(1);return x;}
+function t(k,p){const e=TR[k];let x=e?(e[LANGS.indexOf(LANG)]??e[0]):String(k).replace(/[^\w ]/g,'');const cap=x[0]==='{';if(p)x=x.replace(/\{(\w+)\}/g,(m,v)=>p[v]!==undefined?p[v]:m);if(cap&&x)x=x[0].toUpperCase()+x.slice(1);return x;}
 const ty=(k,p,you)=>t(you&&TR[k+'_you']?k+'_you':k,p);
 const V=x=>typeof x==='function'?x():(x||'');
 const pn=mode=>mode==='on'&&MT?(MT.me===0?[MT.nick,MT.opp.nick]:[MT.opp.nick,MT.nick]):mode==='cpu'?[t('you'),t('cpu')]:[t('p1'),t('p2')];
@@ -747,6 +768,7 @@ function aiChoose(my,opp,prize,pot,futurePrizes,myScore,oppScore,level){
   return best;
 }
 
+const LVO=['facile','medio','difficile'], lvMin=(a,b)=>LVO[Math.min(LVO.indexOf(a)<0?1:LVO.indexOf(a),LVO.indexOf(b)<0?1:LVO.indexOf(b))];
 let G=null, level='medio';
 try{ level=localStorage.getItem('rib-level')||'medio'; if(level==='normale')level='medio'; }catch(e){}
 let timeLimit=30;
@@ -863,7 +885,7 @@ function render(){
     ${histTable()}`;
   T.querySelectorAll('.hc').forEach(b=>b.onclick=()=>{G.sel=+b.dataset.c;render();});
   T.querySelectorAll('[data-tm]').forEach(b=>b.onclick=()=>{timeLimit=+b.dataset.tm;try{localStorage.setItem('rib-time',timeLimit)}catch(e){}G.deadline=null;render();});
-  T.querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>{level=b.dataset.lv;try{localStorage.setItem('rib-level',level)}catch(e){}render();});
+  T.querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>{if(G&&G.mode==='cpu'&&G.phase!=='end')G.lv=lvMin(G.lv||level,b.dataset.lv);level=b.dataset.lv;try{localStorage.setItem('rib-level',level)}catch(e){}render();});
   $('#play').onclick=()=>play(me);
 }
 
@@ -888,7 +910,7 @@ function play(who){
 function renderEnd(){
   const [s0,s1]=G.score; let w=-1;
   if(s0!==s1) w=s0>s1?0:1; else if(G.wins[0]!==G.wins[1]) w=G.wins[0]>G.wins[1]?0:1;
-  if(G.mode==='cpu'&&!G.rec){G.rec=true;recordResult('rib',level,w);}
+  if(G.mode==='cpu'&&!G.rec){G.rec=true;recordResult('rib',G.lv||level,w);}
   const msg = w<0?t('perfectTie'):wmsg(G.mode,w,G.names);
   T.innerHTML=header()+`<div class="cover"><div class="eyebrow">${t('gameOver')}</div><h2>${msg}</h2>
    <p class="lede">${t('scoreLine',{a:s0,b:s1})}${s0===s1&&w>=0?t('tiebreak',{a:G.wins[0],b:G.wins[1]}):''}.</p>
@@ -1074,7 +1096,7 @@ function extend(cell){
 function bindF(){
   const b=$('#fb'), who=actor();
   T.querySelectorAll('[data-ft]').forEach(x=>x.onclick=()=>{ftimed=x.dataset.ft==='1';try{localStorage.setItem('filo-time',ftimed?'1':'0')}catch(e){}F.deadline=null;renderF();});
-  T.querySelectorAll('[data-flv]').forEach(x=>x.onclick=()=>{flevel=x.dataset.flv;try{localStorage.setItem('filo-level',flevel)}catch(e){}renderF();});
+  T.querySelectorAll('[data-flv]').forEach(x=>x.onclick=()=>{if(F&&F.mode==='cpu'&&F.phase!=='end')F.lv=lvMin(F.lv||flevel,x.dataset.flv);flevel=x.dataset.flv;try{localStorage.setItem('filo-level',flevel)}catch(e){}renderF();});
   T.querySelectorAll('[data-sym]').forEach(x=>x.onclick=()=>{F.sel=+x.dataset.sym;renderF();});
   if(F.phase==='place'&&!fAway(who)){
     b.onpointerdown=ev=>{
@@ -1131,7 +1153,7 @@ function fDeclare(by){
   F.doubter=by; F.prover=1-by; F.phase='proof'; F.paths={}; F.drawSym=null; F.deadline=null; F.thinking=false; renderF();
 }
 function fEnd(winner,why){
-  if(F.mode==='cpu'&&!F.rec){F.rec=true;recordResult('filo',flevel,winner);}
+  if(F.mode==='cpu'&&!F.rec){F.rec=true;recordResult('filo',F.lv||flevel,winner);}
   F.phase='end'; F.winner=winner; F.why=why; F.deadline=null; F.after='';
   if(winner===F.doubter&&F.prover!==undefined){
     const r=fSolve(F.walls,F.discs,Math.round(800000*36/(FN*FN)));
@@ -1311,7 +1333,7 @@ function bindC(){
     if(k==='del')C.input.pop(); else if(k==='clr')C.input=[]; else if(C.input.length<CL&&!C.input.includes(+k))C.input.push(+k);
     renderC();});
   T.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{const d=+b.dataset.n,n=C.notes[C.cur];n[d]=(n[d]+1)%3;renderC();});
-  T.querySelectorAll('[data-clv]').forEach(b=>b.onclick=()=>{clevel=b.dataset.clv;try{localStorage.setItem('co-level',clevel)}catch(e){}renderC();});
+  T.querySelectorAll('[data-clv]').forEach(b=>b.onclick=()=>{if(C&&C.mode==='cpu'&&C.phase!=='end')C.lv=lvMin(C.lv||clevel,b.dataset.clv);clevel=b.dataset.clv;try{localStorage.setItem('co-level',clevel)}catch(e){}renderC();});
   T.querySelectorAll('[data-ct]').forEach(b=>b.onclick=()=>{ctimed=b.dataset.ct==='1';try{localStorage.setItem('co-time',ctimed?'1':'0')}catch(e){}C.deadline=null;renderC();});
   const s=$('#cset'); if(s) s.onclick=()=>cSetCode(C.input.slice());
   const r=$('#crand'); if(r) r.onclick=()=>{C.input=pick(CODES).slice();renderC();};
@@ -1345,7 +1367,7 @@ function cEnd(){
   else if(a){C.winner=0;C.why=()=>ty('guessedIn',{n:C.names[0],k:C.hist[0].length},C.mode==='cpu');}
   else if(b){C.winner=1;C.why=()=>t('guessedIn',{n:C.names[1],k:C.hist[1].length});}
   else {C.winner=-1;C.why=()=>t('noneGuessed',{m:CMAX});}
-  if(C.mode==='cpu'&&!C.rec){C.rec=true;recordResult('co',clevel,C.winner);}
+  if(C.mode==='cpu'&&!C.rec){C.rec=true;recordResult('co',C.lv||clevel,C.winner);}
   renderC();
 }
 
@@ -1387,6 +1409,15 @@ ON.init=(async()=>{
 const rid=n=>{const a='abcdefghijkmnpqrstuvwxyz23456789';let r='';for(let i=0;i<n;i++)r+=a[Math.floor(Math.random()*a.length)];return r;};
 const hashStr=s=>{let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619);}return (h>>>0).toString(36);};
 const cleanNick=s=>String(s||'').replace(/[^\p{L}\p{N} _.\-]/gu,'').replace(/\s+/g,' ').trim().slice(0,16);
+// Nomi non ammessi: insulti e volgarità (IT/EN/FR/DE) e nomi che imitano lo staff
+const BADW=['cazz','minchi','merda','stronz','troia','puttan','vaffanc','coglion','porcodi','porcamadon','diocan','dioporc','mignott','frocio','ricchion','zoccol','bastard','pompin','fuck','shit','bitch','cunt','nigger','nigga','faggot','whore','slut','pussy','rape','retard','nazi','hitler','porn','penis','vagin','putain','salope','connard','connasse','encule','merde','batard','nique','negre','scheiss','scheis','fotze','hurensohn','wichser','arschloch','schlampe','missgeburt','neger','admin','moderat','staff','official','ufficial','claude','anthropic','google','saladelleprove','support','assistenza'];
+const nickKey=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[0134578@$]/g,c=>({'0':'o','1':'i','3':'e','4':'a','5':'s','7':'t','8':'b','@':'a','$':'s'}[c])).replace(/[^a-z]/g,'').replace(/(.)\1+/g,'$1');
+const BADK=BADW.map(w=>w.replace(/(.)\1+/g,'$1'));
+const badNick=s=>{const k=nickKey(s);return BADK.some(w=>k.includes(w));};
+const safeNick=s=>{const n=cleanNick(s);return badNick(n)?'':n;};
+let BLOCK=[]; try{BLOCK=JSON.parse(localStorage.getItem('sdp-block')||'[]');if(!Array.isArray(BLOCK))BLOCK=[];}catch(e){}
+const isBlocked=n=>BLOCK.includes(nickKey(n));
+function blockNick(n){ const k=nickKey(n); if(k&&!BLOCK.includes(k)){ BLOCK.push(k); try{localStorage.setItem('sdp-block',JSON.stringify(BLOCK.slice(-200)));}catch(e){} } }
 const seeded=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let x=Math.imul(s^s>>>15,1|s);x=x+Math.imul(x^x>>>7,61|x)^x;return((x^x>>>14)>>>0)/4294967296;};
 function withSeed(s,fn){const o=Math.random;Math.random=seeded(s);try{return fn();}finally{Math.random=o;}}
 
@@ -1494,8 +1525,8 @@ function mqttDriver(name){
 const ONGAMES=['rib','filo','co','mb'];
 let MM=null, MT=null, OSCR=null;
 const ON_FS=9; // tabellone di Filo Teso nelle sfide online
-let NICK=''; try{NICK=cleanNick(localStorage.getItem('sdp-nick')||'');}catch(e){}
-ON.init.then(async()=>{ if(!NICK&&ON.user){ try{const m=await ON.user.me(); NICK=cleanNick((m&&m.name||'').split(' ')[0]);}catch(e){} const i=document.getElementById('onick'); if(i&&!i.value) i.value=NICK; } });
+let NICK=''; try{NICK=safeNick(localStorage.getItem('sdp-nick')||'');}catch(e){}
+ON.init.then(async()=>{ if(!NICK&&ON.user){ try{const m=await ON.user.me(); NICK=safeNick((m&&m.name||'').split(' ')[0]);}catch(e){} const i=document.getElementById('onick'); if(i&&!i.value) i.value=NICK; } });
 const myPeer=rm=>{const p=rm.peers().find(x=>x.me);return p&&p.peer;};
 
 function stopLocal(){ G=null; F=null; C=null; M=null; }
@@ -1505,12 +1536,13 @@ function onlineIntro(g){
   T.innerHTML=`<div style="display:flex;flex-direction:column;gap:14px">
     <div class="eyebrow">${t('gOnline',{g:gname(g)})}</div>
     <p class="lede">${t('onDesc')}</p>
-    <div class="row"><label class="label" for="onick">${t('nickL')}</label><input class="inp" id="onick" maxlength="16" autocomplete="nickname" placeholder="${t('nickPh')}" value="${esc(NICK)}"></div>
+    <div class="row"><label class="label" for="onick">${t('nickL')}</label><input class="inp" id="onick" maxlength="16" autocomplete="nickname" placeholder="${t('nickPh')}" value="${esc(NICK)}"><span class="label" id="onickmsg" role="status"></span></div>
+    <p class="label">${t('nickRule')}</p>
     <div class="row"><button class="btn" id="osearch">${t('findOpp')}</button><span class="label">${t('onT_'+g,{m:Math.round(180/60)})}</span></div>
-    <p class="label">${t('onWhere')}</p>
+    <p class="label">${t(window.claude?'onWhere':'onWhereFb')}</p>
     <div id="acchint">${accHint()}</div>
   </div>`;
-  const go=()=>{const n=cleanNick($('#onick').value); if(!n){$('#onick').focus();$('#onick').placeholder=t('nickNeed');return;} NICK=n; try{localStorage.setItem('sdp-nick',n);}catch(e){} mmStart(g);};
+  const go=()=>{const n=cleanNick($('#onick').value); if(!n){$('#onick').focus();$('#onick').placeholder=t('nickNeed');return;} if(badNick(n)){$('#onickmsg').textContent=t('nickBad');$('#onick').focus();return;} NICK=n; try{localStorage.setItem('sdp-nick',n);}catch(e){} mmStart(g);};
   $('#osearch').onclick=go; $('#onick').onkeydown=e=>{if(e.key==='Enter')go();};
   T.scrollIntoView({behavior:'smooth',block:'start'});
 }
@@ -1530,7 +1562,7 @@ function mmTick(){
   const L=m.lobby, me=myPeer(L); if(!me) return;
   const ps=L.peers().filter(p=>!p.me&&p.pr&&p.pr.v===1&&ONGAMES.includes(p.pr.q));
   const counts={}; ps.forEach(p=>{if(!p.pr.go)counts[p.pr.q]=(counts[p.pr.q]||0)+1;});
-  const all=ps.filter(p=>p.pr.q===m.game), now=Date.now();
+  const all=ps.filter(p=>p.pr.q===m.game&&!isBlocked(p.pr.n)), now=Date.now();
   const pa=m.want&&all.find(p=>p.peer===m.want);
   if(pa&&pa.pr.w===me) return mmFound(pa,me);
   if(m.want&&(!pa||pa.pr.go||(pa.pr.w&&pa.pr.w!==me)||now-m.wantAt>10000)){ if(pa&&now-m.wantAt>10000) m.skip[m.want]=now+20000; m.want=null; L.presence({w:null}); }
@@ -1567,7 +1599,7 @@ function mmFound(pa,me){
   L.presence({go:1}); setTimeout(()=>L.leave(),4000); // resto ancora un po' in sala, così l'altro vede l'intesa
   MM=null;
   const host=me<pa.peer, a=host?me:pa.peer, b=host?pa.peer:me;
-  matchStart({game:m.game,nick:m.nick,host,opp:{peer:pa.peer,nick:cleanNick(pa.pr.n)||t('opponent')},name:'m'+hashStr(a+'|'+b)+hashStr(b+'|'+a)});
+  matchStart({game:m.game,nick:m.nick,host,opp:{peer:pa.peer,nick:safeNick(pa.pr.n)||t('opponent'),raw:cleanNick(pa.pr.n)},name:'m'+hashStr(a+'|'+b)+hashStr(b+'|'+a)});
 }
 
 // ---- Partita online ----
@@ -1609,7 +1641,7 @@ function hostNewGame(){
   startLocal(); hostPub();
 }
 function startLocal(){
-  MT.started=true; MT.applied=0; MT.rm=[false,false]; MT.quit=null; MT.starting=true;
+  MT.started=true; MT.applied=0; MT.own=0; MT.rm=[false,false]; MT.quit=null; MT.starting=true;
   try{
     withSeed(MT.seed,()=>{
       if(MT.game==='rib') newGame('on');
@@ -1624,6 +1656,7 @@ function pump(){
   while(MT&&MT.started&&MT.applied<MT.ord.length){
     const i=MT.applied++, e=MT.ord[i];
     if(!Array.isArray(e)||(e[0]!==0&&e[0]!==1)) continue;
+    if(!MT.host&&e[0]===MT.me){ const mine=MT.req[MT.own]; if(!mine||JSON.stringify(mine)!==JSON.stringify(e.slice(1))) continue; MT.own++; }
     const f=ACTS[e[1]]; if(!f) continue;
     try{ withSeed((MT.seed^Math.imul(i+1,2654435761))|0,()=>f(e[0],...e.slice(2))); }catch(err){ console.error(err); }
   }
@@ -1636,7 +1669,7 @@ function act(name,...args){
 }
 function netQuit(resign){
   const m=MT; if(!m) return;
-  if(resign&&m.started&&!m.gone&&m.quit==null&&onObj()&&onObj().phase!=='end'){ if(m.recMn!==m.mn){ m.recMn=m.mn; accRecord(m.game,'l',m.opp.nick); } act('q'); }
+  if(resign&&m.started&&!m.gone&&m.quit==null&&onObj()&&onObj().phase!=='end'){ m.recMn=m.mn; act('q'); }
   MT=null; clearInterval(m.iv); if(m.unsub) m.unsub();
   [G,C,M,F].forEach(o=>{ if(o&&o.mode==='on'){ if(o===G)G=null; if(o===C)C=null; if(o===M)M=null; if(o===F)F=null; } });
   if(m.room) setTimeout(()=>m.room.leave(),350);
@@ -1669,8 +1702,9 @@ function decorate(){
   let st='';
   if(MT.quit===op) st=t('oppQuit',{n:on}); else if(MT.quit===MT.me) st=t('youQuit'); else if(MT.gone) st=t('oppGone',{n:on}); else if(MT.lag) st=t('oppLag',{n:on});
   else if(o.phase==='end'&&MT.rm[op]&&!MT.rm[MT.me]) st=t('rmAsk',{n:on});
-  T.insertAdjacentHTML('afterbegin',`<div class="onbar"><span class="live ${MT.gone||MT.lag?'off':''}" aria-hidden="true"></span><span>${t('onVs',{n:on})}</span>${st?`<b class="onst">${st}</b>`:''}<button class="btn ghost" id="oquit">${ended?t('newOpp'):t('onResign')}</button></div>`);
+  T.insertAdjacentHTML('afterbegin',`<div class="onbar"><span class="live ${MT.gone||MT.lag?'off':''}" aria-hidden="true"></span><span>${t('onVs',{n:on})}</span>${st?`<b class="onst">${st}</b>`:''}<button class="btn ghost" id="oquit">${ended?t('newOpp'):t('onResign')}</button><button class="btn ghost" id="oblock">${t('blockBtn')}</button></div>`);
   $('#oquit').onclick=()=>{const g=MT.game; if(ended){netQuit(false);mmStart(g);} else {netQuit(true);onlineIntro(g);} };
+  $('#oblock').onclick=()=>{const g=MT.game, raw=MT.opp.raw||MT.opp.nick; blockNick(raw); accReport('',raw,'online'); netQuit(!ended); onlineIntro(g); const mm=$('#onickmsg'); if(mm) mm.textContent=t('blockDone',{n:esc(safeNick(raw)||t('opponent'))}); };
   const again=T.querySelector('#again,#cagain,#magain,#fagain');
   if(again){ const blocked=MT.gone||MT.quit!=null;
     again.textContent=MT.rm[MT.me]?t('rmWait',{n:on}):MT.rm[op]?t('rmAccept'):t('rematch');
@@ -1894,7 +1928,7 @@ function renderM(){
       <div class="verdict"><span class="big ${L.card!==L.decl?'flip':''}">${L.card===L.decl?t('wasTruth'):t('wasLie')}</span><span class="label">${V(L.msg)}</span></div>
       <div class="row" style="justify-content:center">${M.mode==='on'&&MT&&M.ready[MT.me]?`<span class="label">${t('waitFor',{n:M.names[1-MT.me]})}</span>`:`<button class="btn" id="mnext">${mOver()?t('seeResult'):t('next')}</button>`}</div>`;
   } else {
-    if(M.mode==='cpu'&&!M.rec){M.rec=true;recordResult('mb',mlevel,M.winner);}
+    if(M.mode==='cpu'&&!M.rec){M.rec=true;recordResult('mb',M.lv||mlevel,M.winner);}
     body=`<div class="cover" style="padding:12px"><div class="eyebrow">${t('gameOver')}</div><h2>${wmsg(M.mode,M.winner,M.names)}</h2><p class="lede">${V(M.why)}</p>
       <div class="row" style="justify-content:center"><button class="btn" id="magain">${t('rematch')}</button><button class="btn ghost" id="mmenu">${t('btnRules')}</button></div></div>`;
   }
@@ -1910,7 +1944,7 @@ function bindM(){
   const q=id=>document.getElementById(id);
   T.querySelectorAll('[data-mh]').forEach(x=>x.onclick=()=>{M.sel=+x.dataset.mh;renderM();});
   T.querySelectorAll('[data-md]').forEach(x=>x.onclick=()=>{M.decl=+x.dataset.md;renderM();});
-  T.querySelectorAll('[data-mlv]').forEach(x=>x.onclick=()=>{mlevel=x.dataset.mlv;try{localStorage.setItem('mb-level',mlevel)}catch(e){}renderM();});
+  T.querySelectorAll('[data-mlv]').forEach(x=>x.onclick=()=>{if(M&&M.mode==='cpu'&&M.phase!=='end')M.lv=lvMin(M.lv||mlevel,x.dataset.mlv);mlevel=x.dataset.mlv;try{localStorage.setItem('mb-level',mlevel)}catch(e){}renderM();});
   T.querySelectorAll('[data-mt]').forEach(x=>x.onclick=()=>{mtimed=x.dataset.mt==='1';try{localStorage.setItem('mb-time',mtimed?'1':'0')}catch(e){}M.deadline=null;renderM();});
   if(q('mready')) q('mready').onclick=()=>{M.phase=M.phase==='coverSell'?'sell':'buy';renderM();};
   const on=M.mode==='on', snd=(...a)=>{M.sentK=M.k;M.deadline=null;act(...a);renderM();};
@@ -2034,7 +2068,7 @@ async function saveShared(game,r,pts){
     const {fs,db}=ACC.fb, ref=fs.doc(db,'players',ACC.uid);
     try{ await fs.runTransaction(db,async tx=>{ const s=await tx.get(ref); const d=s.exists()?JSON.parse(JSON.stringify(s.data())):{};
       const c=d.cpu=d.cpu||{pts:0,games:{}}; c.games=c.games||{}; const g=c.games[game]=c.games[game]||{w:0,l:0,d:0,pts:0};
-      g[r]=(g[r]||0)+1; g.pts=(g.pts||0)+pts; c.pts=(c.pts||0)+pts; d.updated=Date.now(); d.name=cleanNick(NICK)||ACC.name.split(' ')[0]; tx.set(ref,d); }); }
+      g[r]=(g[r]||0)+1; g.pts=(g.pts||0)+pts; c.pts=(c.pts||0)+pts; d.updated=Date.now(); d.name=cleanNick(NICK); tx.set(ref,d); }); }
     catch(e){ console.error(e); LB.msg='scoreNotSaved'; renderBoard(); }
     return;
   }
@@ -2049,27 +2083,31 @@ async function saveShared(game,r,pts){
     await ref.set(d);
   }catch(e){ LB.msg='lbLocalOnly'; renderBoard(); }
 }
+const num=v=>{v=Number(v);return Number.isFinite(v)?Math.trunc(v):0;};
+const normG=g=>({w:num(g&&g.w),l:num(g&&g.l),d:num(g&&g.d),pts:num(g&&g.pts)});
+const normGs=gs=>{const o={};if(gs&&typeof gs==='object')Object.keys(GNAMES).forEach(k=>{if(gs[k])o[k]=normG(gs[k]);});return o;};
+const normRow=(id,x)=>{x=x&&typeof x==='object'?x:{};return {id:String(id),hidden:x.hidden===true,name:typeof x.name==='string'?x.name:'',pts:num(x.pts),games:normGs(x.games),cpu:x.cpu&&typeof x.cpu==='object'?{pts:num(x.cpu.pts),games:normGs(x.cpu.games)}:null,hist:Array.isArray(x.hist)?x.hist.slice(0,15).filter(h=>h&&typeof h==='object').map(h=>({g:GNAMES[h.g]?h.g:'',o:typeof h.o==='string'?h.o:'',r:['w','l','d'].includes(h.r)?h.r:'',at:num(h.at)})):[]};};
 const sumG=gs=>Object.values(gs||{}).reduce((a,g)=>({w:a.w+(g.w||0),l:a.l+(g.l||0),d:a.d+(g.d||0),pts:a.pts+(g.pts||0)}),{w:0,l:0,d:0,pts:0});
 
 let boardSeq=0;
 async function renderBoard(){
   const el=document.getElementById('board'); if(!el) return;
   const seq=++boardSeq, key=LB.tab==='all'?null:LB.tab;
-  const rows=LB.rows.map(r=>{const g=key?((r.games||{})[key]||{w:0,l:0,d:0,pts:0}):sumG(r.games);return {id:r.id,g,pts:g.pts||0};})
+  const rows=LB.rows.map(r=>{const g=key?((r.games||{})[key]||{w:0,l:0,d:0,pts:0}):sumG(r.games);return {id:r.id,name:r.name,hidden:r.hidden,g,pts:g.pts||0};})
     .filter(r=>r.g.w+r.g.l+r.g.d>0).sort((a,b)=>b.pts-a.pts||b.g.w-a.g.w);
   let ps={}; try{ if(ON.user&&rows.length) ps=await ON.user.profiles(rows.map(r=>r.id)); }catch(e){}
   const myId=ON.uid||ACC.uid, fb=ACC.kind==='firebase';
-  const nm={}; rows.forEach(r=>{nm[r.id]=r.id===myId?t('you'):(cleanNick(r.name||'')||(ps[r.id]&&ps[r.id].name)||t('player'));});
+  const nm={}; rows.forEach(r=>{nm[r.id]=r.id===myId?t('you'):r.hidden?anon(r.id):(safeNick(r.name||'')||safeNick(ps[r.id]&&ps[r.id].name||'')||anon(r.id));});
   if(seq!==boardSeq) return;
   let shared;
   if(!ON.ready) shared=`<p class="label">${t('loading')}</p>`;
-  else if(!ON.db&&!fb) shared=`<p class="label">${t('lbNeedClaude')}</p>`;
+  else if(!ON.db&&!fb) shared=`<p class="label">${t(window.claude?'lbNeedClaude':'lbUnreach')}</p>`;
   else if(LB.err) shared=`<p class="label">${t('lbUnreach')}</p>`;
   else if(!LB.loaded) shared=`<p class="label">${LB.slow?t('lbSlow'):t('loading')}</p>`;
   else if(!rows.length) shared=`<p class="label">${t('lbEmpty')}</p>`;
   else shared=`<div class="lbwrap"><table class="lb"><thead><tr><th>#</th><th style="text-align:left">${t('player')}</th><th>${t('colW')}</th><th>${t('colL')}</th><th>${t('colD')}</th><th>${t('points')}</th></tr></thead><tbody>${rows.map((r,i)=>`<tr class="${r.id===myId?'me':''}"><td>${i+1}</td><td style="text-align:left">${(ON.db||fb)?`<button class="plink" data-pr="${esc(r.id)}">${esc(nm[r.id]||t('player'))}</button>`:esc(nm[r.id]||t('player'))}</td><td>${r.g.w}</td><td>${r.g.l}</td><td>${r.g.d}</td><td><b>${r.pts}</b></td></tr>`).join('')}</tbody></table></div>`;
   const acct=!!(myId&&(ON.db||fb)), myRow=acct?LB.rows.find(r=>r.id===myId):null;
-  const st=acct?((myRow&&myRow.games)||{}):readStats();
+  const st=acct?((myRow&&myRow.games)||{}):normGs(readStats());
   const mine=Object.keys(GNAMES).map(k=>{const g=st[k]||{w:0,l:0,d:0};const n=g.w+g.l+g.d;return `<tr><td style="text-align:left">${gname(k)}</td><td>${g.w}</td><td>${g.l}</td><td>${g.d}</td><td>${n?Math.round(g.w/n*100)+'%':'–'}</td></tr>`;}).join('');
   el.innerHTML=`
     <div class="bhead"><div><div class="eyebrow">${t('leaderboard')}</div><h2>${t('lbTitle')}</h2></div>
@@ -2090,7 +2128,7 @@ ON.init.then(()=>{
   setTimeout(()=>{if(!LB.loaded){LB.slow=true;renderBoard();}},10000);
   try{
     ON.db.collection('scores').orderBy('pts','desc').limit(100).onSnapshot(s=>{
-      LB.rows=s.docs.map(d=>({id:d.id,...d.data()})); if(!s.metadata.fromCache) LB.loaded=true; else if(LB.rows.length) LB.loaded=true; renderBoard();
+      LB.rows=s.docs.map(d=>normRow(d.id,d.data())); if(!s.metadata.fromCache) LB.loaded=true; else if(LB.rows.length) LB.loaded=true; renderBoard();
     },()=>{LB.err=true;renderBoard();});
   }catch(e){LB.err=true;renderBoard();}
 });
@@ -2107,7 +2145,7 @@ ACC.init=(async()=>{
     ACC.kind='claude'; ACC.uid=ON.uid;
     try{ const m=await ON.user.me(); ACC.name=cleanNick(m&&m.name||'')||t('you'); }catch(e){ ACC.name=t('you'); }
     try{
-      ON.db.collection('online').orderBy('pts','desc').limit(100).onSnapshot(s=>{ ACC.rows=s.docs.map(d=>({id:d.id,...d.data()})); ACC.loaded=true; accRefresh(); },()=>{ACC.err=true;accRefresh();});
+      ON.db.collection('online').orderBy('pts','desc').limit(100).onSnapshot(s=>{ ACC.rows=s.docs.map(d=>normRow(d.id,d.data())); ACC.loaded=true; accRefresh(); },()=>{ACC.err=true;accRefresh();});
     }catch(e){ ACC.err=true; }
   } else if(FB_CONFIG&&!window.claude){
     ACC.kind='firebase';
@@ -2117,10 +2155,9 @@ ACC.init=(async()=>{
       const a=app.initializeApp(FB_CONFIG), au=auth.getAuth(a), db=fs.getFirestore(a);
       ACC.fb={auth,fs,au,db};
       auth.onAuthStateChanged(au,u=>{ ACC.uid=u?u.uid:null; ACC.name=u?(cleanNick(u.displayName||'')||t('player')):''; ACC.ready=true;
-        if(ACC.uid&&!NICK){ NICK=ACC.name.split(' ')[0]; const i=document.getElementById('onick'); if(i&&!i.value) i.value=NICK; }
         accRefresh(); });
-      fs.onSnapshot(fs.query(fs.collection(db,'players'),fs.orderBy('pts','desc'),fs.limit(100)),s=>{ ACC.rows=s.docs.map(d=>({id:d.id,...d.data()})); ACC.loaded=true; accRefresh(); },()=>{ACC.err=true;accRefresh();});
-      fs.onSnapshot(fs.query(fs.collection(db,'players'),fs.orderBy('cpu.pts','desc'),fs.limit(100)),s=>{ LB.rows=s.docs.map(d=>{const x=d.data(),c=x.cpu||{};return {id:d.id,name:x.name,pts:c.pts||0,games:c.games||{}};}); LB.loaded=true; renderBoard(); },e=>{console.error(e);LB.err=true;renderBoard();});
+      ACC.loaded=true;
+      fs.onSnapshot(fs.query(fs.collection(db,'players'),fs.orderBy('cpu.pts','desc'),fs.limit(100)),s=>{ LB.rows=s.docs.map(d=>{const x=normRow(d.id,d.data()),c=x.cpu||{pts:0,games:{}};return {id:x.id,hidden:x.hidden,name:x.name,pts:c.pts,games:c.games};}); LB.loaded=true; renderBoard(); },e=>{console.error(e);LB.err=true;renderBoard();});
     }catch(e){ console.error(e); ACC.err=true; ACC.kind='fail'; }
   }
   ACC.ready=true; accRefresh();
@@ -2130,12 +2167,41 @@ async function accSignIn(){
   const {auth,au}=ACC.fb;
   try{ await auth.signInWithPopup(au,new auth.GoogleAuthProvider()); }catch(e){ ACC.msg=e&&e.code==='auth/popup-closed-by-user'?'':'loginFail'; accRefresh(); }
 }
+async function accSetNick(v){
+  const n=cleanNick(v), m=$('#pnmsg');
+  if(!n){ if(m) m.textContent=t('nickNeed'); return; }
+  if(badNick(n)){ if(m) m.textContent=t('nickBad'); return; }
+  NICK=n; try{localStorage.setItem('sdp-nick',n);}catch(e){}
+  const i=document.getElementById('onick'); if(i) i.value=n;
+  if(ACC.kind==='firebase'&&ACC.uid){ const {fs,db}=ACC.fb, ref=fs.doc(db,'players',ACC.uid);
+    try{ await fs.runTransaction(db,async tx=>{ const s=await tx.get(ref); if(s.exists()) tx.update(ref,{name:n}); }); }catch(e){ console.error(e); } }
+  if(m) m.textContent=t('nickSaved'); renderAcct(); renderBoard(); renderOBoard();
+}
+// Segnalazione di un nome (lo sviluppatore le legge nella console di Firebase, raccolta reports)
+async function accReport(uid,name,ctx){
+  if(ACC.kind!=='firebase'||!ACC.uid||!ACC.fb) return false;
+  const {fs,db}=ACC.fb, key=(uid||('n-'+nickKey(name))).slice(0,60);
+  try{ await fs.setDoc(fs.doc(db,'reports',ACC.uid+'_'+key),{by:ACC.uid,target:String(uid||'').slice(0,128),name:cleanNick(name),ctx,at:fs.serverTimestamp()}); return true; }
+  catch(e){ console.error(e); return e&&e.code==='permission-denied'; } // già segnalato
+}
+async function accDelete(){
+  if(ACC.kind!=='firebase'||!ACC.fb) return;
+  const {auth,fs,au,db}=ACC.fb, u=au.currentUser; if(!u) return;
+  const box=$('#adelbox');
+  try{
+    try{ await auth.reauthenticateWithPopup(u,new auth.GoogleAuthProvider()); }catch(e){ if(e&&e.code==='auth/popup-closed-by-user'){ showProfile(u.uid,true); return; } }
+    await fs.deleteDoc(fs.doc(db,'players',u.uid));
+    await auth.deleteUser(u);
+    try{ localStorage.removeItem('sdp-nick'); }catch(e){} NICK='';
+    ACC.view=null; T.innerHTML=`<div class="cover"><h2>${t('delAcc')}</h2><p class="lede">${t('delDone')}</p></div>`;
+  }catch(e){ console.error(e); if(box) box.innerHTML=`<p class="msg">${t('delFail')}</p>`; }
+}
 async function accSignOut(){ if(ACC.kind==='firebase'&&ACC.fb){ try{ await ACC.fb.auth.signOut(ACC.fb.au); }catch(e){} } }
 async function accGet(uid){
   const row=ACC.rows.find(r=>r.id===uid); if(row) return row;
   try{
-    if(ACC.kind==='claude'){ const s=await ON.db.doc('online/'+uid).get(); return s.exists?{id:uid,...s.data()}:null; }
-    if(ACC.kind==='firebase'){ const {fs,db}=ACC.fb; const s=await fs.getDoc(fs.doc(db,'players',uid)); return s.exists()?{id:uid,...s.data()}:null; }
+    if(ACC.kind==='claude'){ const s=await ON.db.doc('online/'+uid).get(); return s.exists?normRow(uid,s.data()):null; }
+    if(ACC.kind==='firebase'){ const {fs,db}=ACC.fb; const s=await fs.getDoc(fs.doc(db,'players',uid)); return s.exists()?normRow(uid,s.data()):null; }
   }catch(e){}
   return null;
 }
@@ -2146,7 +2212,7 @@ async function accRecord(game,r,opp){
   const upd=d=>{ d=d?JSON.parse(JSON.stringify(d)):emptyProf(); delete d.id; d.games=d.games||{}; d.hist=Array.isArray(d.hist)?d.hist:[];
     const g=d.games[game]=d.games[game]||{w:0,l:0,d:0,pts:0}; g[r]=(g[r]||0)+1; g.pts=(g.pts||0)+pts; d.pts=(d.pts||0)+pts;
     d.hist.unshift({g:game,o:cleanNick(opp).slice(0,16),r,at:Date.now()}); d.hist=d.hist.slice(0,15); d.updated=Date.now();
-    if(ACC.kind==='firebase') d.name=cleanNick(NICK)||ACC.name.split(' ')[0]; return d; };
+    if(ACC.kind==='firebase') d.name=cleanNick(NICK); return d; };
   try{
     if(ACC.kind==='claude'){ const ref=ON.db.doc('online/'+ACC.uid); const s=await ref.get(); await ref.set(upd(s.exists?s.data():null)); }
     else if(ACC.kind==='firebase'){ const {fs,db}=ACC.fb; const ref=fs.doc(db,'players',ACC.uid);
@@ -2167,9 +2233,10 @@ function onResult(){
 function onMaybeRecord(){
   if(!MT||!MT.started||MT.recMn===MT.mn) return;
   const r=onResult(); if(!r) return;
-  MT.recMn=MT.mn; accRecord(MT.game,r,MT.opp.nick);
+  MT.recMn=MT.mn; // le sfide online sono amichevoli: nessun punto
 }
-const accName=r=>r.id===ACC.uid?ACC.name:(cleanNick(r.name||'')||(ACC.names&&ACC.names[r.id])||t('player'));
+const anon=id=>t('player')+' '+String(id||'').slice(0,4).toUpperCase();
+const accName=r=>r.id===ACC.uid&&ACC.kind==='claude'?ACC.name:(r.hidden?anon(r.id):(safeNick(r.name||'')||(ACC.names&&ACC.names[r.id])||anon(r.id)));
 async function accResolveNames(){
   if(ACC.kind!=='claude'||!ON.user) return;
   const ids=ACC.rows.map(r=>r.id).filter(id=>!(ACC.names&&ACC.names[id]));
@@ -2186,7 +2253,7 @@ function renderAcct(){
   const el=document.getElementById('acct'); if(!el) return;
   let h='';
   if(ACC.uid){ const me=ACC.rows.find(r=>r.id===ACC.uid);
-    h=`<button class="btn ghost" id="amine">${esc(ACC.name)} · ${t('myProfile')}</button>`; }
+    h=`<button class="btn ghost" id="amine">${esc(ACC.kind==='firebase'?(safeNick(NICK)||anon(ACC.uid)):ACC.name)} · ${t('myProfile')}</button>`; }
   else if(ACC.kind==='firebase') h=`<button class="btn" id="alogin">${t('loginGoogle')}</button>`;
   el.innerHTML=h;
   const a=document.getElementById('amine'); if(a) a.onclick=()=>showProfile(ACC.uid);
@@ -2217,9 +2284,7 @@ const inMatch=()=>!!(MT&&MT.started&&onObj()&&onObj().phase!=='end'&&!MT.gone&&M
 const reAct=()=>{ if(ACTIVE==='filo') renderF(); else if(ACTIVE==='co') renderC(); else if(ACTIVE==='mb') renderM(); else render(); };
 // Riga sotto il pulsante Cerca: ricorda di accedere per far contare la partita
 function accHint(){
-  if(ACC.kind==='firebase'&&!ACC.uid) return `<div class="row"><span class="label">${t('loginToScore')}</span><button class="btn ghost" id="ologin">${t('loginGoogle')}</button></div>`;
-  if(ACC.uid) return `<p class="label">${t('countsAs',{n:esc(ACC.name)})}</p>`;
-  return '';
+  return `<p class="label">${t('onFriendly')}</p>`;
 }
 async function showProfile(uid,quiet){
   if(quiet&&!T.querySelector('#aclose')){ ACC.view=null; return; }
@@ -2230,7 +2295,7 @@ async function showProfile(uid,quiet){
   const d=await accGet(uid)||{id:uid,...emptyProf()};
   let cpu=d.cpu||null; const lr=LB.rows.find(x=>x.id===uid);
   if(!cpu&&lr) cpu={pts:lr.pts,games:lr.games};
-  if(!cpu&&ACC.kind==='claude'){ try{ const s=await ON.db.doc('scores/'+uid).get(); if(s.exists) cpu=s.data(); }catch(e){} }
+  if(!cpu&&ACC.kind==='claude'){ try{ const s=await ON.db.doc('scores/'+uid).get(); if(s.exists){ const x=normRow(uid,s.data()); cpu={pts:x.pts,games:x.games}; } }catch(e){} }
   cpu=cpu||{pts:0,games:{}};
   let pname=accName(d);
   if(ACC.kind==='claude'&&uid!==ACC.uid&&!(ACC.names&&ACC.names[uid])){ try{ const ps=await ON.user.profiles([uid]); pname=cleanNick(ps[uid]&&ps[uid].name||'')||pname; }catch(e){} }
@@ -2243,16 +2308,17 @@ async function showProfile(uid,quiet){
   T.innerHTML=`<div style="display:flex;flex-direction:column;gap:16px">
     <div class="bhead"><div><div class="eyebrow">${mine?t('myProfile'):t('playerProfile')}</div><h2>${esc(pname)}</h2></div>
       <div class="row">${mine&&ACC.kind==='firebase'?`<button class="btn ghost" id="alogout">${t('logout')}</button>`:''}<button class="btn ghost" id="aclose">${t('close')}</button></div></div>
-    <div class="cols" style="align-items:start">
-      <div style="display:flex;flex-direction:column;gap:10px"><span class="eyebrow">${t('oLbEyebrow')}</span>${srow(d.pts||0,rank,tot.w+tot.l+tot.d,t('matchesN'))}${gtab(d.games,ONGAMES)}</div>
-      <div style="display:flex;flex-direction:column;gap:10px"><span class="eyebrow">${t('vsCpu')}</span>${srow(cpu.pts||0,crank,ctot.w,t('winsN'))}${gtab(cpu.games,Object.keys(GNAMES))}</div>
-    </div>
-    <div>
-<span class="label">${t('lastMatches')}</span>${(d.hist||[]).length?`<div class="glist">${d.hist.map(h=>`<div><span class="${h.r==='w'?'ex':h.r==='l'?'sm':'label'}">${rr[h.r]||''}</span><span>${gname(h.g)||''}</span><span class="label">${t('vsN',{n:esc(cleanNick(h.o)||t('opponent'))})}</span><span class="label" style="margin-left:auto">${new Date(h.at||0).toLocaleDateString(LOCALES[LANG])}</span></div>`).join('')}</div>`:`<p class="label">${t('noMatchesYet')}</p>`}</div>
-    ${mine?`<p class="label">${ACC.kind==='claude'?t('profClaude'):t('profFb')}</p>`:''}
+    ${mine&&ACC.kind==='firebase'?`<div class="row"><label class="label" for="pnick">${t('nickPub')}</label><input class="inp" id="pnick" maxlength="16" autocomplete="off" value="${esc(cleanNick(NICK))}" placeholder="${t('nickPh')}"><button class="btn ghost" id="pnsave">${t('save')}</button><span class="label" id="pnmsg" role="status"></span></div><p class="label">${t('nickRule')}</p>`:''}
+    ${!mine&&ACC.kind==='firebase'?`<div class="row"><button class="btn ghost" id="areport">${t('reportBtn')}</button><span class="label" id="armsg" role="status"></span></div>`:''}
+    <div style="display:flex;flex-direction:column;gap:10px;max-width:560px"><span class="eyebrow">${t('vsCpu')}</span>${srow(cpu.pts||0,crank,ctot.w,t('winsN'))}${gtab(cpu.games,Object.keys(GNAMES))}</div>
+    ${mine?`<p class="label">${ACC.kind==='claude'?t('profClaude'):t('profFb')} <a href="https://nmammo.github.io/sala-delle-prove/privacy.html" target="_blank" rel="noopener">${t('privacy')}</a></p>`:''}
+    ${mine&&ACC.kind==='firebase'?`<div class="row" id="adelbox"><button class="btn ghost" id="adel">${t('delAcc')}</button></div>`:''}
   </div>`;
   const c=$('#aclose'); if(c) c.onclick=()=>{ACC.view=null;T.innerHTML='';reAct();};
   const lo=$('#alogout'); if(lo) lo.onclick=async()=>{await accSignOut();ACC.view=null;T.innerHTML='';reAct();};
+  const ns=$('#pnsave'); if(ns) ns.onclick=()=>accSetNick($('#pnick').value);
+  const rp=$('#areport'); if(rp) rp.onclick=async()=>{ const m=$('#armsg'); if(!ACC.uid){ m.textContent=t('reportLogin'); return; } rp.disabled=true; m.textContent=t(await accReport(uid,d.name||'','profile')?'reportDone':'reportFail'); };
+  const dl=$('#adel'); if(dl) dl.onclick=()=>{ const box=$('#adelbox'); box.innerHTML=`<p class="msg" style="flex-basis:100%">${t('delAsk')}</p><button class="btn" id="adelok">${t('delYes')}</button><button class="btn ghost" id="adelno">${t('cancel')}</button>`; $('#adelno').onclick=()=>showProfile(uid,true); $('#adelok').onclick=accDelete; };
   if(!quiet) T.scrollIntoView({behavior:'smooth',block:'start'});
 }
 
@@ -2287,6 +2353,7 @@ function setLang(l){
   renderBoard();
 }
 document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
+try{ if('serviceWorker' in navigator&&!window.claude&&window.isSecureContext) navigator.serviceWorker.register('sw.js'); }catch(e){}
 applyStatic();
 render();
 })();
