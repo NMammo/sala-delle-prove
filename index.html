@@ -2354,6 +2354,13 @@ function setLang(l){
 }
 document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
 try{ if('serviceWorker' in navigator&&!window.claude&&window.isSecureContext) navigator.serviceWorker.register('sw.js'); }catch(e){}
+// Tasto Indietro (app Android): dopo un tocco su un tavolo, Indietro riporta all'elenco dei giochi invece di chiudere l'app.
+// La partita resta com'è sul tavolo; un secondo Indietro dall'elenco chiude l'app come al solito.
+if(!window.claude&&window.history&&history.pushState){
+  const arm=()=>{ try{ if(!(history.state&&history.state.sdp)) history.pushState({sdp:'table'},''); }catch(e){} };
+  document.addEventListener('pointerdown',e=>{ if(e.target.closest&&e.target.closest('#table,.games')) arm(); },true);
+  addEventListener('popstate',()=>{ window.scrollTo({top:0,behavior:'smooth'}); });
+}
 applyStatic();
 render();
 })();
