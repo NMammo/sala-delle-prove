@@ -9,7 +9,16 @@
 <title>Sala delle Prove</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="artifact-thumbnail" href="thumb.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>/* Caratteri inclusi nell'app (licenza SIL OFL): nessun collegamento ai server di Google */
+@font-face{font-family:"Big Shoulders Display";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/big-shoulders-display-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Big Shoulders Display";font-style:normal;font-weight:900;font-display:swap;src:url(fonts/big-shoulders-display-latin-900-normal.woff2) format("woff2")}
+@font-face{font-family:"Manrope";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/manrope-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Manrope";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/manrope-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Manrope";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/manrope-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Manrope";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/manrope-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/jetbrains-mono-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/jetbrains-mono-latin-700-normal.woff2) format("woff2")}
+</style>
 <style>
 /* Layout: una sala da gioco notturna. Insegna in alto, quattro "tavoli" (i giochi) in fila, e sotto il tavolo verde dove si gioca.
    Look unico scuro e voluto: panno verde, ottone, carte color avorio. */
@@ -209,6 +218,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--brass);outline-
 .plink:focus-visible{outline:2px solid var(--brass);outline-offset:2px;border-radius:3px}
 @media (max-width:480px){.card{width:76px}.card .num{font-size:2.6rem}.hc{font-size:1.2rem}.pl .v{font-size:1.6rem}.table{padding:14px;border-radius:16px}.score{gap:6px}.mid strong{font-size:1.1rem}.pl{padding:8px 10px}.pl .n{white-space:normal;font-size:.7rem;letter-spacing:.03em;line-height:1.2}.mid{font-size:.58rem;letter-spacing:.04em;max-width:34vw}.mid strong{font-size:.95rem}.pl .v[style]{font-size:.8rem!important}}
 .foot a{color:inherit}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
 
 <div class="wrap">
@@ -269,11 +279,12 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--brass);outline-
     </article>
   </section>
 
-  <section class="table" id="table" aria-live="polite"></section>
+  <section class="table" id="table"></section>
+  <div id="sr" class="sr" aria-live="polite" aria-atomic="true"></div>
 
   <section class="board" id="board" aria-label="Classifica" data-i18n-aria="lbAria"></section>
 
-  <p class="foot"><span data-i18n="foot">Versione 1.3. Con l'accesso i tuoi punti contro il computer sono legati al tuo account; senza accesso restano solo su questo dispositivo.</span> <a href="https://nmammo.github.io/sala-delle-prove/privacy.html" target="_blank" rel="noopener" data-i18n="privacy">Privacy</a></p>
+  <p class="foot"><span data-i18n="foot">Versione 1.4. Con l'accesso i tuoi punti contro il computer sono legati al tuo account; senza accesso restano solo su questo dispositivo.</span> <a href="https://nmammo.github.io/sala-delle-prove/privacy.html" target="_blank" rel="noopener" data-i18n="privacy">Privacy</a></p>
 </div>
 
 <script>
@@ -310,7 +321,7 @@ const TR={"eyebrowTop":["Logica · bluff · deduzione","Logic · bluff · deduct
 "btnRules":["Regole","Rules","Règles","Regeln"],
 "co_emb":["2 al posto · somma 9","2 in place · sum 9","2 bien placés · somme 9","2 richtig · Summe 9"],
 "lbAria":["Classifica","Leaderboard","Classement","Rangliste"],
-"foot":["Versione 1.3. Con l'accesso i tuoi punti contro il computer sono legati al tuo account; senza accesso restano solo su questo dispositivo.", "Version 1.3. When you're signed in, your points against the computer are tied to your account; without signing in they stay on this device only.", "Version 1.3. Une fois connecté, tes points contre l'ordinateur sont liés à ton compte ; sans connexion, ils restent seulement sur cet appareil.", "Version 1.3. Wenn du angemeldet bist, sind deine Punkte gegen den Computer an dein Konto gebunden; ohne Anmeldung bleiben sie nur auf diesem Gerät."],
+"foot":["Versione 1.4. Con l'accesso i tuoi punti contro il computer sono legati al tuo account; senza accesso restano solo su questo dispositivo.", "Version 1.4. When you're signed in, your points against the computer are tied to your account; without signing in they stay on this device only.", "Version 1.4. Une fois connecté, tes points contre l'ordinateur sont liés à ton compte ; sans connexion, ils restent seulement sur cet appareil.", "Version 1.4. Wenn du angemeldet bist, sind deine Punkte gegen den Computer an dein Konto gebunden; ohne Anmeldung bleiben sie nur auf diesem Gerät."],
 "btnOnline":["Online", "Online", "En ligne", "Online"],
 "onDesc":["Gioca contro una persona su un altro dispositivo. Premi Cerca: appena un altro giocatore cerca una sfida allo stesso gioco, la partita parte da sola, con le stesse regole e gli stessi tempi.", "Play against a person on another device. Press Find: as soon as another player is looking for a match in the same game, it starts on its own, with the same rules and timers.", "Joue contre une personne sur un autre appareil. Appuie sur Chercher : dès qu'un autre joueur cherche une partie au même jeu, elle démarre toute seule, avec les mêmes règles et les mêmes temps.", "Spiele gegen eine Person auf einem anderen Gerät. Drück auf Suchen: Sobald jemand anderes eine Partie im selben Spiel sucht, startet sie von selbst, mit denselben Regeln und Zeiten."],
 "privacy":["Privacy","Privacy","Confidentialité","Datenschutz"],
@@ -436,8 +447,8 @@ const TR={"eyebrowTop":["Logica · bluff · deduzione","Logic · bluff · deduct
 "rib_r1":["Ogni giocatore ha le carte da <b>1 a 9</b>, ognuna si usa una sola volta. Ci sono <b>9 premi</b> (valori da 1 a 9) in ordine casuale.","Each player has cards <b>1 to 9</b>, each used only once. There are <b>9 prizes</b> (values 1 to 9) in random order.","Chaque joueur a les cartes de <b>1 à 9</b>, chacune utilisable une seule fois. Il y a <b>9 lots</b> (valeurs de 1 à 9) dans un ordre aléatoire.","Jeder Spieler hat die Karten <b>1 bis 9</b>, jede nur einmal spielbar. Es gibt <b>9 Preise</b> (Werte 1 bis 9) in zufälliger Reihenfolge."],
 "rib_r2":["A ogni round si scopre un premio e i due scelgono una carta in segreto. <b>La carta più alta vince il premio.</b>","Each round a prize is revealed and both players secretly choose a card. <b>The higher card wins the prize.</b>","À chaque manche, un lot est révélé et chacun choisit une carte en secret. <b>La carte la plus haute remporte le lot.</b>","In jeder Runde wird ein Preis aufgedeckt und beide wählen geheim eine Karte. <b>Die höhere Karte gewinnt den Preis.</b>"],
 "rib_r3":["<b>Ribaltone:</b> se la differenza tra le carte è <b>5 o più</b>, vince la carta più bassa.","<b>Turnabout:</b> if the cards differ by <b>5 or more</b>, the lower card wins.","<b>Volte-face :</b> si l'écart entre les cartes est de <b>5 ou plus</b>, la carte la plus basse gagne.","<b>Kehrtwende:</b> Liegen die Karten <b>5 oder mehr</b> auseinander, gewinnt die niedrigere."],
-"rib_r4":["In caso di pareggio il premio resta nel <b>piatto</b> e si somma al round successivo.","On a tie the prize stays in the <b>pot</b> and is added to the next round.","En cas d'égalité, le lot reste dans le <b>pot</b> et s'ajoute à la manche suivante.","Bei Gleichstand bleibt der Preis im <b>Topf</b> und kommt zur nächsten Runde dazu."],
-"rib_r5":["Dopo 9 round vince chi ha più punti. Le carte giocate sono pubbliche: tieni d'occhio cosa resta all'avversario.","After 9 rounds the player with the most points wins. Played cards are public: keep an eye on what your opponent has left.","Après 9 manches, celui qui a le plus de points gagne. Les cartes jouées sont publiques : surveille ce qu'il reste à l'adversaire.","Nach 9 Runden gewinnt, wer die meisten Punkte hat. Gespielte Karten sind offen: Behalte im Blick, was dem Gegner bleibt."],
+"rib_r4":["In caso di pareggio il premio resta nel <b>piatto</b> e si somma al round successivo. Un pareggio all'ultimo round fa perdere il piatto.", "On a tie the prize stays in the <b>pot</b> and is added to the next round. A tie in the last round loses the pot.", "En cas d'égalité, le lot reste dans le <b>pot</b> et s'ajoute à la manche suivante. Une égalité à la dernière manche fait perdre le pot.", "Bei Gleichstand bleibt der Preis im <b>Topf</b> und kommt zur nächsten Runde dazu. Ein Unentschieden in der letzten Runde lässt den Topf verfallen."],
+"rib_r5":["Dopo 9 round vince chi ha più punti. Le carte giocate sono pubbliche: tieni d'occhio cosa resta all'avversario. A parità di punti vince chi ha vinto più round; se anche quelli sono pari è pareggio.", "After 9 rounds the player with the most points wins. Played cards are public: keep an eye on what your opponent has left. If points are level, whoever won more rounds wins; if those are level too, it's a draw.", "Après 9 manches, celui qui a le plus de points gagne. Les cartes jouées sont publiques : surveille ce qu'il reste à l'adversaire. En cas d'égalité de points, gagne celui qui a remporté le plus de manches ; si c'est encore égal, c'est un match nul.", "Nach 9 Runden gewinnt, wer die meisten Punkte hat. Gespielte Karten sind offen: Behalte im Blick, was dem Gegner bleibt. Bei Punktgleichstand gewinnt, wer mehr Runden gewonnen hat; ist auch das gleich, endet es unentschieden."],
 "round":["Round","Round","Manche","Runde"],
 "prize":["Premio","Prize","Lot","Preis"],
 "prizeLab":["premio","prize","lot","Preis"],
@@ -622,7 +633,7 @@ const TR={"eyebrowTop":["Logica · bluff · deduzione","Logic · bluff · deduct
 "mb_r2":["A turno si fa il <b>venditore</b>: offri all'altro una carta coperta e dichiari il suo valore. Puoi mentire.","Players take turns as the <b>seller</b>: offer the other a face-down card and declare its value. You may lie.","À tour de rôle, on est <b>vendeur</b> : tu offres à l'autre une carte face cachée et tu annonces sa valeur. Tu peux mentir.","Abwechselnd ist man <b>Verkäufer</b>: Biete dem anderen eine verdeckte Karte an und nenne ihren Wert. Du darfst lügen."],
 "mb_r3":["Chi compra sceglie: <b>Compra</b> (paga il valore dichiarato e mette la carta nella sua bancarella, anche se era una bugia), <b>Bugiardo!</b> (si scopre la carta) oppure <b>Lascia</b> (paga 1 moneta e la carta va negli scarti).","The buyer chooses: <b>Buy</b> (pays the declared value and puts the card in their stall, even if it was a lie), <b>Liar!</b> (the card is revealed) or <b>Pass</b> (pays 1 coin and the card is discarded).","L'acheteur choisit : <b>Acheter</b> (il paie la valeur annoncée et met la carte dans son étal, même si c'était un mensonge), <b>Menteur !</b> (la carte est révélée) ou <b>Passer</b> (il paie 1 pièce et la carte va à la défausse).","Der Käufer wählt: <b>Kaufen</b> (zahlt den genannten Wert und legt die Karte in seinen Stand, auch wenn es gelogen war), <b>Lügner!</b> (die Karte wird aufgedeckt) oder <b>Ablehnen</b> (zahlt 1 Münze und die Karte kommt auf die Ablage)."],
 "mb_r4":["Se gridi \"Bugiardo!\" e avevi ragione, il venditore ti paga <b>{p} monete</b> e la carta va a te gratis. Se invece era vera, paghi tu {p} monete e la carta va nella bancarella del venditore.","If you shout \"Liar!\" and you were right, the seller pays you <b>{p} coins</b> and you get the card for free. If it was true, you pay {p} coins and the card goes to the seller's stall.","Si tu cries « Menteur ! » et que tu avais raison, le vendeur te paie <b>{p} pièces</b> et la carte est à toi gratuitement. Si c'était vrai, tu paies {p} pièces et la carte va dans l'étal du vendeur.","Rufst du „Lügner!“ und hast recht, zahlt dir der Verkäufer <b>{p} Münzen</b> und du bekommst die Karte gratis. War es wahr, zahlst du {p} Münzen und die Karte kommt in den Stand des Verkäufers."],
-"mb_r5":["Vince subito chi mette in bancarella una <b>serie di 3 numeri consecutivi</b> (per esempio 4, 5, 6). Se le carte finiscono prima, vince chi ha più monete.","The first to put a <b>run of 3 consecutive numbers</b> in their stall (e.g. 4, 5, 6) wins at once. If the cards run out first, the one with more coins wins.","Gagne immédiatement celui qui place dans son étal une <b>suite de 3 nombres consécutifs</b> (par exemple 4, 5, 6). Si les cartes s'épuisent avant, celui qui a le plus de pièces gagne.","Wer zuerst eine <b>Reihe aus 3 aufeinanderfolgenden Zahlen</b> (z. B. 4, 5, 6) im Stand hat, gewinnt sofort. Gehen vorher die Karten aus, gewinnt, wer mehr Münzen hat."],
+"mb_r5":["Vince subito chi mette in bancarella una <b>serie di 3 numeri consecutivi</b> (per esempio 4, 5, 6). Se le carte finiscono prima, vince chi ha più monete. A parità di monete è pareggio.", "The first to put a <b>run of 3 consecutive numbers</b> in their stall (e.g. 4, 5, 6) wins at once. If the cards run out first, the one with more coins wins. Equal coins means a draw.", "Gagne immédiatement celui qui place dans son étal une <b>suite de 3 nombres consécutifs</b> (par exemple 4, 5, 6). Si les cartes s'épuisent avant, celui qui a le plus de pièces gagne. À égalité de pièces, c'est un match nul.", "Wer zuerst eine <b>Reihe aus 3 aufeinanderfolgenden Zahlen</b> (z. B. 4, 5, 6) im Stand hat, gewinnt sofort. Gehen vorher die Karten aus, gewinnt, wer mehr Münzen hat. Bei gleich vielen Münzen endet es unentschieden."],
 "mb_r6":["Le bancarelle e gli scarti sono scoperti: conta le carte già uscite per smascherare le bugie.","Stalls and discards are face up: count the cards already played to catch the lies.","Les étals et la défausse sont visibles : compte les cartes déjà sorties pour démasquer les mensonges.","Stände und Ablage liegen offen: Zähle die gespielten Karten, um Lügen zu entlarven."],
 "stallOf":["Bancarella di {n}","{n}'s stall","Étal de {n}","Stand von {n}"],
 "stallOf_you":["La tua bancarella","Your stall","Ton étal","Dein Stand"],
@@ -742,6 +753,39 @@ const pick=a=>a[Math.floor(Math.random()*a.length)];
 function resolve(a,b){ if(a===b) return 0; const hi=a>b?1:2; return Math.abs(a-b)>=5 ? (hi===1?2:1) : hi; }
 
 // IA: simulazioni Monte Carlo del resto della partita
+// Livello difficile: il computer osserva come gioca l'avversario (sempre alto? vicino al premio? a caso?),
+// stima quale carta giocherà e sceglie la risposta migliore simulando il resto della partita.
+function ribRoll(m,o,fp,ms,os,p,mw,ow){
+  m=m.slice(); o=o.slice();
+  for(const pr of shuffle(fp)){ const a=m.splice(Math.floor(Math.random()*m.length),1)[0], b=o.splice(Math.floor(Math.random()*o.length),1)[0];
+    const r=resolve(a,b), val=pr+p; if(r===1){ms+=val;p=0;mw++;}else if(r===2){os+=val;p=0;ow++;}else p=val; }
+  return ms!==os?(ms>os?1:0):mw!==ow?(mw>ow?1:0):.5;
+}
+const RIB_MODELS={
+  rnd:()=>null, big:st=>Math.max(...st.my), small:st=>Math.min(...st.my),
+  near:st=>st.my.reduce((b,c)=>Math.abs(c-st.prize)<Math.abs(b-st.prize)?c:b,st.my[0]),
+  nearUp:st=>{const u=st.my.filter(c=>c>=st.prize);return u.length?Math.min(...u):Math.max(...st.my);},
+  med:st=>aiChoose(st.my,st.opp,st.prize,st.pot,st.fp,st.ms,st.os,'medio'),
+};
+function ribModelDist(k,st){ const c=RIB_MODELS[k](st), n=st.my.length, d={}; st.my.forEach(x=>d[x]=c==null?1/n:(x===c?.75:0)+.25/n); return d; }
+// Da chiamare dopo ogni mossa dell'avversario: quanto ogni modello l'aveva prevista
+function ribObserve(hist,st,c){ const pr={}; for(const k in RIB_MODELS) pr[k]=ribModelDist(k,st)[c]||1e-3; hist.push(pr); }
+function aiHard(my,opp,prize,pot,fp,ms,os,mw,ow,hist){
+  if(my.length===1) return my[0];
+  const W={}; let z=0; for(const k in RIB_MODELS){ let lw=0; for(const h of hist) lw+=Math.log(h[k]); W[k]=Math.exp(lw); z+=W[k]; }
+  const ost={my:opp,opp:my,prize,pot,fp,ms:os,os:ms}, bel={}; opp.forEach(c=>bel[c]=0);
+  for(const k in RIB_MODELS){ const d=ribModelDist(k,ost); for(const c of opp) bel[c]+=W[k]/z*d[c]; }
+  const S=60; let best=my[0],bv=-1;
+  for(const c of my){ let v=0;
+    for(const oc of opp){ if(bel[oc]<.005) continue;
+      const r=resolve(c,oc), val=prize+pot; let a=ms,b=os,p=pot,w1=mw,w2=ow;
+      if(r===1){a+=val;p=0;w1++;}else if(r===2){b+=val;p=0;w2++;}else p=val;
+      const m=my.filter(x=>x!==c), o=opp.filter(x=>x!==oc); let t=0;
+      if(!fp.length) t=(a!==b?(a>b?1:0):w1!==w2?(w1>w2?1:0):.5)*S; else for(let i=0;i<S;i++) t+=ribRoll(m,o,fp,a,b,p,w1,w2);
+      v+=bel[oc]*t/S; }
+    v+=Math.random()*.01; if(v>bv){bv=v;best=c;} }
+  return best;
+}
 function aiChoose(my,opp,prize,pot,futurePrizes,myScore,oppScore,level){
   if(level==='facile') return pick(my);
   const sims = level==='difficile'?500:80;
@@ -895,7 +939,10 @@ function play(who){
   if(G.mode==='2p' && who===0){G.phase='cover';render();return;}
   if(G.mode==='cpu'){
     const prize=G.prizes[G.round];
-    G.choice[1]=aiChoose(G.hands[1],G.hands[0],prize,G.pot,G.prizes.slice(G.round+1),G.score[1],G.score[0],level);
+    const fp=G.prizes.slice(G.round+1);
+    G.choice[1]=level==='difficile'?aiHard(G.hands[1],G.hands[0],prize,G.pot,fp,G.score[1],G.score[0],G.wins[1],G.wins[0],G.ohist||[])
+      :aiChoose(G.hands[1],G.hands[0],prize,G.pot,fp,G.score[1],G.score[0],level);
+    G.ohist=G.ohist||[]; ribObserve(G.ohist,{my:G.hands[0].slice(),opp:G.hands[1].slice(),prize,pot:G.pot,fp,ms:G.score[0],os:G.score[1]},G.choice[0]);
   }
   const [a,b]=G.choice, prize=G.prizes[G.round];
   const r=resolve(a,b), flip=r!==0 && Math.abs(a-b)>=5;
@@ -965,6 +1012,28 @@ function fSolve(walls,discs,budget){
   function from(k){if(k===P.length)return true;const path=[P[k].a];res[k]=path;return route(k,P[k].a,path);}
   try{ if(from(0)){const paths={};P.forEach((p,k)=>paths[p.s]=res[k].slice());return {st:'yes',paths,steps};} return {st:'no',steps}; }
   catch(e){ return {st:'unknown',steps}; }
+}
+
+// Il risolutore gira in un "worker" separato, così la pagina non si blocca mentre il computer ragiona.
+// Se il worker non è disponibile, si usa la pagina stessa ma lasciando respirare l'interfaccia tra un calcolo e l'altro.
+let FWK=null, FWKid=0; const FWKwait=new Map();
+function fWorker(){
+  if(FWK!==null) return FWK;
+  try{
+    const src=`let FN=9,NB=[];const FMIN=${FMIN};${buildNB.toString()}${fPairs.toString()}${fSolve.toString()}
+onmessage=e=>{const m=e.data;if(m.fn!==FN||!NB.length){FN=m.fn;buildNB();}postMessage({id:m.id,r:fSolve(new Set(m.w),new Map(m.d),m.b)});};`;
+    const url=URL.createObjectURL(new Blob([src],{type:'text/javascript'}));
+    FWK=new Worker(url);
+    FWK.onmessage=e=>{const f=FWKwait.get(e.data.id); if(f){FWKwait.delete(e.data.id); f.r(e.data.r);}};
+    FWK.onerror=()=>{ FWK=false; const ws=[...FWKwait.values()]; FWKwait.clear(); ws.forEach(f=>setTimeout(()=>f.r(fSolve(...f.a)),0)); };
+  }catch(e){ FWK=false; }
+  return FWK;
+}
+function fSolveA(walls,discs,budget){
+  const w=fWorker();
+  if(!w) return new Promise(r=>setTimeout(()=>r(fSolve(walls,discs,budget)),0));
+  const id=++FWKid;
+  return new Promise(r=>{ FWKwait.set(id,{r,a:[walls,discs,budget]}); w.postMessage({id,fn:FN,w:[...walls],d:[...discs],b:budget}); });
 }
 
 function fNew(mode){
@@ -1156,10 +1225,14 @@ function fEnd(winner,why){
   if(F.mode==='cpu'&&!F.rec){F.rec=true;recordResult('filo',F.lv||flevel,winner);}
   F.phase='end'; F.winner=winner; F.why=why; F.deadline=null; F.after='';
   if(winner===F.doubter&&F.prover!==undefined){
-    const r=fSolve(F.walls,F.discs,Math.round(800000*36/(FN*FN)));
-    if(r.st==='yes'){F.paths=r.paths;F.after=()=>t('solExisted');}
-    else if(r.st==='no'){F.paths={};F.after=()=>t('reallyImp');}
-    else F.after=()=>t('cpuUnsure');
+    const f=F; F.after=()=>t('cpuThinking');
+    fSolveA(F.walls,F.discs,Math.round(800000*36/(FN*FN))).then(r=>{
+      if(F!==f) return;
+      if(r.st==='yes'){F.paths=r.paths;F.after=()=>t('solExisted');}
+      else if(r.st==='no'){F.paths={};F.after=()=>t('reallyImp');}
+      else F.after=()=>t('cpuUnsure');
+      renderF();
+    });
   }
   renderF();
 }
@@ -1178,15 +1251,18 @@ function randMove(req){
   }
   return {mv,d};
 }
-function cpuAct(){
+async function cpuAct(){
   if(!F||F.phase==='end') return;
+  const f=F, ph=F.phase, gone=()=>F!==f||F.phase!==ph;
   if(F.phase==='proof'){
-    const r=fSolve(F.walls,F.discs,Math.round((flevel==='facile'?150000:flevel==='difficile'?3000000:1500000)*36/(FN*FN)));
+    const r=await fSolveA(F.walls,F.discs,Math.round((flevel==='facile'?150000:flevel==='difficile'?3000000:1500000)*36/(FN*FN)));
+    if(gone()) return;
     if(r.st==='yes'){F.paths=r.paths;fEnd(1,()=>t('cpuFound'));}
     else{F.paths={};F.prover=undefined;fEnd(0,()=>t('cpuFailed'));F.after=r.st==='no'?()=>t('andReallyImp'):'';renderF();}
     return;
   }
-  const cur=fSolve(F.walls,F.discs,(FN===6?40000:20000)*(flevel==='difficile'?2:1));
+  const cur=await fSolveA(F.walls,F.discs,(FN===6?40000:20000)*(flevel==='difficile'?2:1));
+  if(gone()) return;
   const hasPairs=fPairs(F.discs).length>0;
   if(F.phase==='declare'){
     if(cur.st==='yes'){F.prover=1;F.doubter=0;F.paths=cur.paths;fEnd(1,()=>t('cpuDeclPossible'));}
@@ -1200,7 +1276,8 @@ function cpuAct(){
   if(flevel==='facile'){tries=3;sb=2000;} else if(flevel==='difficile'){tries*=2;sb*=2;}
   for(let t=0;t<tries;t++){
     const {mv,d}=randMove(req); if(!fallback) fallback=mv;
-    const r=fSolve(F.walls,d,sb);
+    const r=await fSolveA(F.walls,d,sb);
+    if(gone()) return;
     if(r.st==='yes'){const closes=mv.filter(([c,s])=>cnt(d,s)===2).length;const sc=(flevel==='facile'?0:r.steps)+closes*60+Math.random()*30;if(sc>bestSc){bestSc=sc;best=mv;}}
     else if(r.st==='unknown'&&!unk) unk=mv;
   }
@@ -2353,6 +2430,16 @@ function setLang(l){
   renderBoard();
 }
 document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
+// Accessibilità: annuncia lo stato della partita ai lettori di schermo e non perde il punto in cui si trova il focus
+(()=>{ let key=null, said='', tm=0;
+  const keyOf=el=>{ if(!el||!T.contains(el)) return null; if(el.id) return '#'+CSS.escape(el.id);
+    const a=[...el.attributes].filter(x=>x.name.startsWith('data-')).map(x=>`[${x.name}="${CSS.escape(x.value)}"]`).join(''); return a?el.tagName.toLowerCase()+a:null; };
+  T.addEventListener('focusin',e=>{ key=keyOf(e.target); });
+  new MutationObserver(()=>{
+    if(key&&(document.activeElement===document.body||!document.activeElement||!T.contains(document.activeElement))){ const el=T.querySelector(key); if(el&&!el.disabled) el.focus({preventScroll:true}); }
+    clearTimeout(tm); tm=setTimeout(()=>{ const el=T.querySelector('.verdict .big,.cover h2,p.ctr,.msg:not(:empty)'); const x=el?el.textContent.trim():''; if(x&&x!==said){ said=x; const sr=document.getElementById('sr'); if(sr) sr.textContent=x; } },250);
+  }).observe(T,{childList:true});
+})();
 try{ if('serviceWorker' in navigator&&!window.claude&&window.isSecureContext) navigator.serviceWorker.register('sw.js'); }catch(e){}
 // Tasto Indietro (app Android): dopo un tocco su un tavolo, Indietro riporta all'elenco dei giochi invece di chiudere l'app.
 // La partita resta com'è sul tavolo; un secondo Indietro dall'elenco chiude l'app come al solito.
