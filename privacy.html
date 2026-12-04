@@ -19,6 +19,7 @@ nav{display:flex;gap:8px;margin-bottom:24px;flex-wrap:wrap}
 nav button{background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:6px 12px;font:inherit;cursor:pointer}
 nav button[aria-pressed=true]{border-color:var(--brass);color:var(--brass)}
 section[lang]{display:none} section[lang].on{display:block}
+ol,ul{padding-left:1.3em}
 </style>
 </head>
 <body>
@@ -29,91 +30,142 @@ section[lang]{display:none} section[lang].on{display:block}
 
 <section lang="it">
 <h1>Informativa sulla privacy</h1>
-<p class="muted">Sala delle Prove · ultimo aggiornamento: 1 dicembre 2026</p>
-<p>Sala delle Prove è una raccolta di giochi di logica e bluff. Si può giocare contro il computer o in due senza alcun account e senza inviare dati personali.</p>
-<h2>Dati salvati solo sul tuo dispositivo</h2>
-<p>Preferenze (lingua, livello, timer), il nome di gioco che scegli e le tue statistiche personali vengono salvati nella memoria locale del browser o dell'app. Non lasciano il dispositivo e si cancellano disinstallando l'app o cancellando i dati del sito.</p>
+<p class="muted">Sala delle Prove · ultimo aggiornamento: 3 dicembre 2026</p>
+<p>Sala delle Prove è una raccolta di giochi di logica e bluff. Puoi giocare contro il computer o in due sullo stesso dispositivo senza account. Questa pagina spiega quali dati usa l'app, perché e come cancellarli.</p>
+<h2>Titolare e contatti</h2>
+<p>Titolare del trattamento: Sala delle Prove. Per qualsiasi domanda sulla privacy o per esercitare i tuoi diritti scrivi a <a href="mailto:saladelleprove@gmail.com">saladelleprove@gmail.com</a>.</p>
+<h2>Dati salvati sul tuo dispositivo</h2>
+<p>Preferenze (lingua, livello, timer), le statistiche delle partite giocate senza account e il nome di gioco che scrivi vengono salvati nella memoria locale del browser o dell'app. Si cancellano disinstallando l'app o cancellando i dati del sito. Il nome di gioco lascia il dispositivo solo se giochi online o accedi (vedi sotto).</p>
 <h2>Accesso con Google (facoltativo)</h2>
-<p>Se scegli di accedere per la classifica online, l'accesso avviene tramite Google Firebase Authentication. Riceviamo un identificativo anonimo dell'account e il nome del profilo Google, usato solo per proporre il nome di gioco. In Google Cloud Firestore salviamo, legati a quell'identificativo: il nome di gioco, i punti e lo storico delle sfide online. Il nome di gioco e i punti sono visibili a tutti nella classifica; il nome e l'indirizzo email di Google non vengono mostrati.</p>
+<p>Se accedi per salvare i punti, l'accesso passa da Google Firebase Authentication, che conserva nel progetto Firebase dell'app: identificativo utente, indirizzo email, nome e foto del profilo Google, date di creazione e ultimo accesso. Nome, email e foto di Google non vengono mai mostrati agli altri giocatori. In Google Cloud Firestore salviamo, legati al tuo identificativo: il nome di gioco che scegli tu, i punti e le statistiche delle partite contro il computer (eventuali risultati online registrati con versioni precedenti restano finché non elimini l'account). <b>Nome di gioco e punti sono pubblici</b>: chiunque usi l'app può vederli nella classifica e nelle pagine dei giocatori. Le sfide online sono amichevoli e non vengono salvate.</p>
+<h2>Segnalazioni e blocchi</h2>
+<p>Se segnali il nome di un giocatore salviamo il tuo identificativo, quello del giocatore segnalato (o solo il suo nome di gioco, per le sfide online), il contesto e la data, per poter controllare e nascondere i nomi offensivi. L'elenco dei giocatori che blocchi resta solo sul tuo dispositivo.</p>
 <h2>Sfide online</h2>
-<p>Per le partite in tempo reale l'app scambia mosse e nome di gioco con l'avversario attraverso un server pubblico di messaggistica (MQTT: broker.hivemq.com o broker.emqx.io). Non vengono inviati altri dati personali.</p>
+<p>Per le partite in tempo reale l'app scambia con l'avversario le mosse, il nome di gioco e un codice casuale di sessione attraverso server pubblici di messaggistica MQTT (broker.emqx.io e broker.hivemq.com). Questi messaggi non sono cifrati end-to-end e potrebbero essere letti da chi si collega agli stessi server: non usare come nome di gioco dati personali come nome e cognome.</p>
+<h2>Collegamenti tecnici</h2>
+<p>Aprendo l'app il dispositivo si collega a GitHub Pages (che ospita l'app), a Google (librerie Firebase da gstatic.com e caratteri da Google Fonts) e, se giochi online, ai server MQTT. Come in ogni collegamento web, questi servizi ricevono l'indirizzo IP e i dati tecnici del browser, secondo le proprie informative.</p>
+<h2>Perché usiamo i dati</h2>
+<p>Solo per far funzionare i giochi, le sfide online e le classifiche che chiedi di usare (base giuridica: esecuzione del servizio richiesto, art. 6.1.b del GDPR). Non c'è pubblicità, profilazione né vendita di dati.</p>
+<h2>Per quanto tempo</h2>
+<p>Il profilo e i punti restano finché non elimini l'account. I dati di accesso di Firebase vengono cancellati insieme all'account. L'app non conserva i messaggi delle sfide online.</p>
+<h2 id="elimina-it">Eliminare l'account e i dati</h2>
+<p><b>Nell'app o sul sito</b> (<a href="https://nmammo.github.io/sala-delle-prove/">nmammo.github.io/sala-delle-prove</a>): accedi, tocca il tuo nome in alto, scegli <b>Elimina account</b> e conferma. Profilo, nome di gioco, punti e account di accesso vengono cancellati subito. In alternativa scrivi a <a href="mailto:saladelleprove@gmail.com">saladelleprove@gmail.com</a> dall'indirizzo del tuo account Google: cancelliamo tutto entro 30 giorni. Le statistiche salvate solo sul dispositivo si cancellano con i dati dell'app.</p>
+<h2>I tuoi diritti</h2>
+<p>Puoi chiedere accesso, correzione (il nome di gioco lo cambi tu dalla tua pagina), cancellazione, limitazione, portabilità dei dati e opporti al trattamento, scrivendo all'indirizzo sopra. Puoi anche presentare reclamo al Garante per la protezione dei dati personali (garanteprivacy.it) o all'autorità del tuo paese.</p>
+<h2>Età minima</h2>
+<p>Per accedere con Google e comparire nelle classifiche bisogna avere almeno 14 anni. Senza account si può giocare contro il computer o in due a qualsiasi età. Se scopriamo un account di una persona più giovane lo eliminiamo.</p>
 <h2>Cosa non facciamo</h2>
-<ul><li>Nessuna pubblicità e nessun tracciamento a fini pubblicitari.</li><li>Nessuna vendita o cessione dei dati a terzi.</li><li>Nessun accesso a posizione, contatti, fotocamera o microfono.</li></ul>
-<h2>Servizi di terze parti</h2>
-<p>Google Firebase (accesso e classifica), Google Fonts (caratteri), GitHub Pages (pubblicazione del sito), server MQTT pubblici (sfide online). Ognuno ha la propria informativa.</p>
-<h2>Cancellazione dei dati</h2>
-<p>Puoi chiedere la cancellazione del tuo profilo e dei tuoi punti scrivendo all'indirizzo email dello sviluppatore indicato nella scheda di Google Play, oppure aprendo una segnalazione su <a href="https://github.com/NMammo/sala-delle-prove/issues">GitHub</a>. I dati vengono cancellati entro 30 giorni.</p>
-<h2>Minori</h2>
-<p>L'app non è rivolta in modo specifico ai bambini sotto i 13 anni e non raccoglie consapevolmente i loro dati.</p>
+<ul><li>Nessuna pubblicità e nessun tracciamento a fini pubblicitari.</li><li>Nessuna vendita o cessione dei dati a terzi.</li><li>Nessun accesso a posizione, contatti, fotocamera, microfono o notifiche.</li></ul>
+<h2>Modifiche</h2>
+<p>Se questa informativa cambia, aggiorniamo la data in alto.</p>
 </section>
 
 <section lang="en">
 <h1>Privacy policy</h1>
-<p class="muted">Sala delle Prove · last updated: 1 December 2026</p>
-<p>Sala delle Prove is a collection of logic and bluffing games. You can play against the computer or with two players without any account and without sending personal data.</p>
-<h2>Data stored only on your device</h2>
-<p>Preferences (language, level, timer), the game name you choose and your personal statistics are stored in the browser's or app's local storage. They never leave the device and are removed when you uninstall the app or clear the site data.</p>
+<p class="muted">Sala delle Prove · last updated: 3 December 2026</p>
+<p>Sala delle Prove is a collection of logic and bluffing games. You can play against the computer or with two players on one device without an account. This page explains what data the app uses, why, and how to delete it.</p>
+<h2>Controller and contact</h2>
+<p>Data controller: Sala delle Prove. For any privacy question or to exercise your rights, write to <a href="mailto:saladelleprove@gmail.com">saladelleprove@gmail.com</a>.</p>
+<h2>Data stored on your device</h2>
+<p>Preferences (language, level, timer), statistics of games played without an account and the player name you type are stored in the browser's or app's local storage. They are removed when you uninstall the app or clear the site data. Your player name leaves the device only if you play online or sign in (see below).</p>
 <h2>Sign in with Google (optional)</h2>
-<p>If you choose to sign in for the online leaderboard, sign-in goes through Google Firebase Authentication. We receive an anonymous account identifier and your Google profile name, used only to suggest a game name. In Google Cloud Firestore we store, linked to that identifier: your game name, your points and your online match history. Game name and points are visible to everyone on the leaderboard; your Google name and email address are never shown.</p>
+<p>If you sign in to save your points, sign-in goes through Google Firebase Authentication, which keeps in the app's Firebase project: user ID, email address, Google profile name and photo, creation and last sign-in dates. Your Google name, email and photo are never shown to other players. In Google Cloud Firestore we store, linked to your ID: the player name you choose, your points and statistics for games against the computer (any online results recorded by earlier versions remain until you delete your account). <b>Player name and points are public</b>: anyone using the app can see them in the ranking and on player pages. Online matches are friendly and are not saved.</p>
+<h2>Reports and blocking</h2>
+<p>If you report a player's name we store your ID, the reported player's ID (or only their player name, for online matches), the context and the date, so that offensive names can be reviewed and hidden. The list of players you block stays only on your device.</p>
 <h2>Online matches</h2>
-<p>For real-time matches the app exchanges moves and game names with your opponent through a public messaging server (MQTT: broker.hivemq.com or broker.emqx.io). No other personal data is sent.</p>
+<p>For real-time matches the app exchanges moves, player names and a random session code with your opponent through public MQTT messaging servers (broker.emqx.io and broker.hivemq.com). These messages are not end-to-end encrypted and could be read by anyone connected to the same servers: don't use personal data such as your full name as player name.</p>
+<h2>Technical connections</h2>
+<p>When you open the app your device connects to GitHub Pages (which hosts the app), to Google (Firebase libraries from gstatic.com and fonts from Google Fonts) and, if you play online, to the MQTT servers. As with any web connection, these services receive your IP address and technical browser data, under their own privacy policies.</p>
+<h2>Why we use data</h2>
+<p>Only to run the games, online matches and rankings you choose to use (legal basis: performance of the requested service, Art. 6(1)(b) GDPR). No advertising, no profiling, no selling of data.</p>
+<h2>How long</h2>
+<p>Your profile and points are kept until you delete your account. Firebase sign-in data is deleted together with the account. The app does not keep online match messages.</p>
+<h2 id="elimina-en">Deleting your account and data</h2>
+<p><b>In the app or on the website</b> (<a href="https://nmammo.github.io/sala-delle-prove/">nmammo.github.io/sala-delle-prove</a>): sign in, tap your name at the top, choose <b>Delete account</b> and confirm. Profile, player name, points and sign-in account are deleted immediately. Alternatively write to <a href="mailto:saladelleprove@gmail.com">saladelleprove@gmail.com</a> from your Google account's address: we delete everything within 30 days. Statistics stored only on the device are removed with the app data.</p>
+<h2>Your rights</h2>
+<p>You can request access, correction (you can change your player name yourself on your page), deletion, restriction, portability and object to processing by writing to the address above. You can also lodge a complaint with your data protection authority (in Italy: Garante per la protezione dei dati personali).</p>
+<h2>Minimum age</h2>
+<p>You must be at least 14 to sign in with Google and appear in the rankings. Without an account anyone can play against the computer or with two players. If we find an account of a younger person we delete it.</p>
 <h2>What we don't do</h2>
-<ul><li>No advertising and no ad tracking.</li><li>No selling or sharing of data with third parties.</li><li>No access to location, contacts, camera or microphone.</li></ul>
-<h2>Third-party services</h2>
-<p>Google Firebase (sign-in and leaderboard), Google Fonts (typefaces), GitHub Pages (website hosting), public MQTT servers (online matches). Each has its own privacy policy.</p>
-<h2>Deleting your data</h2>
-<p>You can ask for your profile and points to be deleted by writing to the developer email shown on the Google Play listing, or by opening an issue on <a href="https://github.com/NMammo/sala-delle-prove/issues">GitHub</a>. Data is deleted within 30 days.</p>
-<h2>Children</h2>
-<p>The app is not specifically directed at children under 13 and does not knowingly collect their data.</p>
+<ul><li>No advertising and no ad tracking.</li><li>No selling or sharing of data with third parties.</li><li>No access to location, contacts, camera, microphone or notifications.</li></ul>
+<h2>Changes</h2>
+<p>If this policy changes, we update the date at the top.</p>
 </section>
 
 <section lang="fr">
 <h1>Politique de confidentialité</h1>
-<p class="muted">Sala delle Prove · dernière mise à jour : 1er décembre 2026</p>
-<p>Sala delle Prove est une collection de jeux de logique et de bluff. On peut jouer contre l'ordinateur ou à deux sans compte et sans envoyer de données personnelles.</p>
-<h2>Données enregistrées uniquement sur votre appareil</h2>
-<p>Les préférences (langue, niveau, minuteur), le nom de joueur choisi et vos statistiques personnelles sont enregistrés dans le stockage local du navigateur ou de l'application. Ils ne quittent pas l'appareil et sont supprimés en désinstallant l'application ou en effaçant les données du site.</p>
+<p class="muted">Sala delle Prove · dernière mise à jour : 3 décembre 2026</p>
+<p>Sala delle Prove est une collection de jeux de logique et de bluff. On peut jouer contre l'ordinateur ou à deux sur le même appareil sans compte. Cette page explique quelles données l'application utilise, pourquoi et comment les supprimer.</p>
+<h2>Responsable et contact</h2>
+<p>Responsable du traitement : Sala delle Prove. Pour toute question sur la confidentialité ou pour exercer vos droits, écrivez à <a href="mailto:saladelleprove@gmail.com">saladelleprove@gmail.com</a>.</p>
+<h2>Données enregistrées sur votre appareil</h2>
+<p>Les préférences (langue, niveau, minuteur), les statistiques des parties jouées sans compte et le nom de joueur que vous saisissez sont enregistrés dans le stockage local du navigateur ou de l'application. Ils sont supprimés en désinstallant l'application ou en effaçant les données du site. Le nom de joueur ne quitte l'appareil que si vous jouez en ligne ou vous connectez (voir ci-dessous).</p>
 <h2>Connexion avec Google (facultative)</h2>
-<p>Si vous choisissez de vous connecter pour le classement en ligne, la connexion passe par Google Firebase Authentication. Nous recevons un identifiant anonyme du compte et le nom du profil Google, utilisé uniquement pour proposer un nom de joueur. Dans Google Cloud Firestore nous enregistrons, liés à cet identifiant : le nom de joueur, les points et l'historique des défis en ligne. Le nom de joueur et les points sont visibles par tous dans le classement ; le nom et l'adresse e-mail Google ne sont jamais affichés.</p>
+<p>Si vous vous connectez pour enregistrer vos points, la connexion passe par Google Firebase Authentication, qui conserve dans le projet Firebase de l'application : identifiant utilisateur, adresse e-mail, nom et photo du profil Google, dates de création et de dernière connexion. Le nom, l'e-mail et la photo Google ne sont jamais montrés aux autres joueurs. Dans Google Cloud Firestore nous enregistrons, liés à votre identifiant : le nom de joueur que vous choisissez, vos points et statistiques des parties contre l'ordinateur (d'éventuels résultats en ligne enregistrés par des versions précédentes restent jusqu'à la suppression du compte). <b>Le nom de joueur et les points sont publics</b> : tout utilisateur de l'application peut les voir dans le classement et sur les pages des joueurs. Les défis en ligne sont amicaux et ne sont pas enregistrés.</p>
+<h2>Signalements et blocages</h2>
+<p>Si vous signalez le nom d'un joueur, nous enregistrons votre identifiant, celui du joueur signalé (ou seulement son nom de joueur, pour les défis en ligne), le contexte et la date, afin de pouvoir vérifier et masquer les noms offensants. La liste des joueurs que vous bloquez reste uniquement sur votre appareil.</p>
 <h2>Défis en ligne</h2>
-<p>Pour les parties en temps réel, l'application échange les coups et le nom de joueur avec l'adversaire via un serveur de messagerie public (MQTT : broker.hivemq.com ou broker.emqx.io). Aucune autre donnée personnelle n'est envoyée.</p>
+<p>Pour les parties en temps réel, l'application échange avec l'adversaire les coups, le nom de joueur et un code de session aléatoire via des serveurs de messagerie MQTT publics (broker.emqx.io et broker.hivemq.com). Ces messages ne sont pas chiffrés de bout en bout et pourraient être lus par quiconque se connecte aux mêmes serveurs : n'utilisez pas de données personnelles, comme vos nom et prénom, comme nom de joueur.</p>
+<h2>Connexions techniques</h2>
+<p>À l'ouverture de l'application, votre appareil se connecte à GitHub Pages (qui héberge l'application), à Google (bibliothèques Firebase depuis gstatic.com et polices Google Fonts) et, si vous jouez en ligne, aux serveurs MQTT. Comme pour toute connexion web, ces services reçoivent votre adresse IP et des données techniques du navigateur, selon leurs propres politiques.</p>
+<h2>Pourquoi nous utilisons les données</h2>
+<p>Uniquement pour faire fonctionner les jeux, les défis en ligne et les classements que vous choisissez d'utiliser (base légale : exécution du service demandé, art. 6.1.b du RGPD). Pas de publicité, pas de profilage, pas de vente de données.</p>
+<h2>Durée de conservation</h2>
+<p>Le profil et les points sont conservés jusqu'à la suppression du compte. Les données de connexion Firebase sont supprimées avec le compte. L'application ne conserve pas les messages des défis en ligne.</p>
+<h2 id="elimina-fr">Supprimer le compte et les données</h2>
+<p><b>Dans l'application ou sur le site</b> (<a href="https://nmammo.github.io/sala-delle-prove/">nmammo.github.io/sala-delle-prove</a>) : connectez-vous, touchez votre nom en haut, choisissez <b>Supprimer le compte</b> et confirmez. Le profil, le nom de joueur, les points et le compte de connexion sont supprimés immédiatement. Vous pouvez aussi écrire à <a href="mailto:saladelleprove@gmail.com">saladelleprove@gmail.com</a> depuis l'adresse de votre compte Google : nous supprimons tout sous 30 jours. Les statistiques enregistrées uniquement sur l'appareil sont supprimées avec les données de l'application.</p>
+<h2>Vos droits</h2>
+<p>Vous pouvez demander l'accès, la rectification (vous pouvez changer vous-même votre nom de joueur sur votre page), l'effacement, la limitation, la portabilité et vous opposer au traitement en écrivant à l'adresse ci-dessus. Vous pouvez aussi introduire une réclamation auprès de l'autorité de protection des données (en France : la CNIL).</p>
+<h2>Âge minimum</h2>
+<p>Il faut avoir au moins 14 ans pour se connecter avec Google et apparaître dans les classements. Sans compte, tout le monde peut jouer contre l'ordinateur ou à deux. Si nous découvrons le compte d'une personne plus jeune, nous le supprimons.</p>
 <h2>Ce que nous ne faisons pas</h2>
-<ul><li>Pas de publicité ni de suivi publicitaire.</li><li>Pas de vente ni de cession de données à des tiers.</li><li>Pas d'accès à la position, aux contacts, à l'appareil photo ou au micro.</li></ul>
-<h2>Services tiers</h2>
-<p>Google Firebase (connexion et classement), Google Fonts (polices), GitHub Pages (hébergement du site), serveurs MQTT publics (défis en ligne). Chacun a sa propre politique de confidentialité.</p>
-<h2>Suppression des données</h2>
-<p>Vous pouvez demander la suppression de votre profil et de vos points en écrivant à l'adresse e-mail du développeur indiquée sur la fiche Google Play, ou en ouvrant un ticket sur <a href="https://github.com/NMammo/sala-delle-prove/issues">GitHub</a>. Les données sont supprimées sous 30 jours.</p>
-<h2>Enfants</h2>
-<p>L'application ne s'adresse pas spécifiquement aux enfants de moins de 13 ans et ne collecte pas sciemment leurs données.</p>
+<ul><li>Pas de publicité ni de suivi publicitaire.</li><li>Pas de vente ni de cession de données à des tiers.</li><li>Pas d'accès à la position, aux contacts, à l'appareil photo, au micro ni aux notifications.</li></ul>
+<h2>Modifications</h2>
+<p>Si cette politique change, nous mettons à jour la date en haut.</p>
 </section>
 
 <section lang="de">
 <h1>Datenschutzerklärung</h1>
-<p class="muted">Sala delle Prove · zuletzt aktualisiert: 1. Dezember 2026</p>
-<p>Sala delle Prove ist eine Sammlung von Logik- und Bluffspielen. Man kann gegen den Computer oder zu zweit spielen, ohne Konto und ohne persönliche Daten zu senden.</p>
-<h2>Nur auf deinem Gerät gespeicherte Daten</h2>
-<p>Einstellungen (Sprache, Stufe, Timer), der gewählte Spielname und deine persönlichen Statistiken werden im lokalen Speicher des Browsers oder der App gespeichert. Sie verlassen das Gerät nicht und werden gelöscht, wenn du die App deinstallierst oder die Websitedaten löschst.</p>
+<p class="muted">Sala delle Prove · zuletzt aktualisiert: 3. Dezember 2026</p>
+<p>Sala delle Prove ist eine Sammlung von Logik- und Bluffspielen. Man kann ohne Konto gegen den Computer oder zu zweit auf einem Gerät spielen. Diese Seite erklärt, welche Daten die App nutzt, wozu und wie du sie löschen kannst.</p>
+<h2>Verantwortlicher und Kontakt</h2>
+<p>Verantwortlicher: Sala delle Prove. Für Fragen zum Datenschutz oder um deine Rechte auszuüben, schreib an <a href="mailto:saladelleprove@gmail.com">saladelleprove@gmail.com</a>.</p>
+<h2>Auf deinem Gerät gespeicherte Daten</h2>
+<p>Einstellungen (Sprache, Stufe, Timer), die Statistik der ohne Konto gespielten Partien und der Spielername, den du eingibst, werden im lokalen Speicher des Browsers oder der App gespeichert. Sie werden gelöscht, wenn du die App deinstallierst oder die Websitedaten löschst. Der Spielname verlässt das Gerät nur, wenn du online spielst oder dich anmeldest (siehe unten).</p>
 <h2>Anmeldung mit Google (freiwillig)</h2>
-<p>Wenn du dich für die Online-Rangliste anmeldest, erfolgt die Anmeldung über Google Firebase Authentication. Wir erhalten eine anonyme Kontokennung und den Namen deines Google-Profils, der nur als Vorschlag für den Spielnamen dient. In Google Cloud Firestore speichern wir, verknüpft mit dieser Kennung: Spielname, Punkte und Verlauf der Online-Duelle. Spielname und Punkte sind in der Rangliste für alle sichtbar; Google-Name und E-Mail-Adresse werden nie angezeigt.</p>
+<p>Wenn du dich anmeldest, um Punkte zu speichern, läuft die Anmeldung über Google Firebase Authentication. Dort werden im Firebase-Projekt der App gespeichert: Benutzerkennung, E-Mail-Adresse, Name und Foto des Google-Profils, Erstellungs- und letztes Anmeldedatum. Google-Name, E-Mail und Foto werden anderen Spielern nie angezeigt. In Google Cloud Firestore speichern wir, verknüpft mit deiner Kennung: den von dir gewählten Spielnamen, deine Punkte und Statistiken der Partien gegen den Computer (eventuell von früheren Versionen gespeicherte Online-Ergebnisse bleiben, bis du dein Konto löschst). <b>Spielname und Punkte sind öffentlich</b>: Alle Nutzer der App sehen sie in der Rangliste und auf den Spielerseiten. Online-Duelle sind Freundschaftsspiele und werden nicht gespeichert.</p>
+<h2>Meldungen und Blockieren</h2>
+<p>Wenn du einen Spielernamen meldest, speichern wir deine Kennung, die Kennung des gemeldeten Spielers (oder bei Online-Duellen nur seinen Spielnamen), den Zusammenhang und das Datum, damit beleidigende Namen geprüft und ausgeblendet werden können. Die Liste der von dir blockierten Spieler bleibt nur auf deinem Gerät.</p>
 <h2>Online-Duelle</h2>
-<p>Für Echtzeit-Partien tauscht die App Züge und Spielnamen mit dem Gegner über einen öffentlichen Nachrichtenserver aus (MQTT: broker.hivemq.com oder broker.emqx.io). Es werden keine weiteren persönlichen Daten gesendet.</p>
+<p>Für Echtzeit-Partien tauscht die App Züge, Spielnamen und einen zufälligen Sitzungscode mit dem Gegner über öffentliche MQTT-Nachrichtenserver aus (broker.emqx.io und broker.hivemq.com). Diese Nachrichten sind nicht Ende-zu-Ende-verschlüsselt und könnten von allen gelesen werden, die mit denselben Servern verbunden sind: Verwende keine persönlichen Daten wie deinen vollen Namen als Spielnamen.</p>
+<h2>Technische Verbindungen</h2>
+<p>Beim Öffnen der App verbindet sich dein Gerät mit GitHub Pages (Hosting der App), mit Google (Firebase-Bibliotheken von gstatic.com und Schriften von Google Fonts) und, wenn du online spielst, mit den MQTT-Servern. Wie bei jeder Webverbindung erhalten diese Dienste deine IP-Adresse und technische Browserdaten, gemäß ihren eigenen Datenschutzerklärungen.</p>
+<h2>Wozu wir Daten nutzen</h2>
+<p>Nur um die Spiele, Online-Duelle und Ranglisten bereitzustellen, die du nutzen möchtest (Rechtsgrundlage: Erfüllung des angefragten Dienstes, Art. 6 Abs. 1 lit. b DSGVO). Keine Werbung, kein Profiling, kein Verkauf von Daten.</p>
+<h2>Speicherdauer</h2>
+<p>Profil und Punkte bleiben gespeichert, bis du dein Konto löschst. Die Firebase-Anmeldedaten werden zusammen mit dem Konto gelöscht. Die App speichert keine Nachrichten der Online-Duelle.</p>
+<h2 id="elimina-de">Konto und Daten löschen</h2>
+<p><b>In der App oder auf der Website</b> (<a href="https://nmammo.github.io/sala-delle-prove/">nmammo.github.io/sala-delle-prove</a>): Melde dich an, tippe oben auf deinen Namen, wähle <b>Konto löschen</b> und bestätige. Profil, Spielname, Punkte und Anmeldekonto werden sofort gelöscht. Alternativ schreib von der Adresse deines Google-Kontos an <a href="mailto:saladelleprove@gmail.com">saladelleprove@gmail.com</a>: Wir löschen alles innerhalb von 30 Tagen. Nur auf dem Gerät gespeicherte Statistiken werden mit den App-Daten gelöscht.</p>
+<h2>Deine Rechte</h2>
+<p>Du kannst Auskunft, Berichtigung (deinen Spielnamen änderst du selbst auf deiner Seite), Löschung, Einschränkung und Datenübertragbarkeit verlangen und der Verarbeitung widersprechen, indem du an die Adresse oben schreibst. Du kannst dich auch bei einer Datenschutzaufsichtsbehörde beschweren.</p>
+<h2>Mindestalter</h2>
+<p>Um dich mit Google anzumelden und in den Ranglisten zu erscheinen, musst du mindestens 14 Jahre alt sein. Ohne Konto kann jeder gegen den Computer oder zu zweit spielen. Wenn wir ein Konto einer jüngeren Person entdecken, löschen wir es.</p>
 <h2>Was wir nicht tun</h2>
-<ul><li>Keine Werbung und kein Werbe-Tracking.</li><li>Kein Verkauf und keine Weitergabe von Daten an Dritte.</li><li>Kein Zugriff auf Standort, Kontakte, Kamera oder Mikrofon.</li></ul>
-<h2>Dienste von Drittanbietern</h2>
-<p>Google Firebase (Anmeldung und Rangliste), Google Fonts (Schriften), GitHub Pages (Website-Hosting), öffentliche MQTT-Server (Online-Duelle). Jeder Dienst hat eine eigene Datenschutzerklärung.</p>
-<h2>Löschung deiner Daten</h2>
-<p>Du kannst die Löschung deines Profils und deiner Punkte beantragen, indem du an die in Google Play angegebene E-Mail-Adresse des Entwicklers schreibst oder ein Issue auf <a href="https://github.com/NMammo/sala-delle-prove/issues">GitHub</a> eröffnest. Die Daten werden innerhalb von 30 Tagen gelöscht.</p>
-<h2>Kinder</h2>
-<p>Die App richtet sich nicht gezielt an Kinder unter 13 Jahren und erhebt nicht wissentlich deren Daten.</p>
+<ul><li>Keine Werbung und kein Werbe-Tracking.</li><li>Kein Verkauf und keine Weitergabe von Daten an Dritte.</li><li>Kein Zugriff auf Standort, Kontakte, Kamera, Mikrofon oder Benachrichtigungen.</li></ul>
+<h2>Änderungen</h2>
+<p>Wenn sich diese Erklärung ändert, aktualisieren wir das Datum oben.</p>
 </section>
+
 </main>
 <script>
 const L=['it','en','fr','de'];
 let l=(new URLSearchParams(location.search).get('lang'))||(()=>{try{return localStorage.getItem('sdp-lang')}catch(e){return null}})()||(navigator.language||'it').slice(0,2);
-if(!L.includes(l)) l='it';
+if(!L.includes(l)) l='en';
+const hl=(location.hash.match(/elimina-(\w\w)/)||[])[1]; if(L.includes(hl)) l=hl;
 function show(x){document.documentElement.lang=x;document.querySelectorAll('section[lang]').forEach(s=>s.classList.toggle('on',s.lang===x));document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===x));}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.l));
 show(l);
+if(location.hash){const e=document.getElementById(location.hash.slice(1)); if(e) e.scrollIntoView();}
 </script>
 </body>
 </html>
