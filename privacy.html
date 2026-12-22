@@ -30,18 +30,19 @@ ol,ul{padding-left:1.3em}
 
 <section lang="it">
 <h1>Informativa sulla privacy</h1>
-<p class="muted">Sala delle Prove · ultimo aggiornamento: 4 dicembre 2026</p>
+<p class="muted">Sala delle Prove · ultimo aggiornamento: 22 dicembre 2026</p>
 <p>Sala delle Prove è una raccolta di giochi di logica e bluff. Puoi giocare contro il computer o in due sullo stesso dispositivo senza account. Questa pagina spiega quali dati usa l'app, perché e come cancellarli.</p>
 <h2>Titolare e contatti</h2>
 <p>Titolare del trattamento: Sala delle Prove. Per qualsiasi domanda sulla privacy o per esercitare i tuoi diritti scrivi a <a href="mailto:saladelleprove@gmail.com">saladelleprove@gmail.com</a>.</p>
 <h2>Dati salvati sul tuo dispositivo</h2>
-<p>Preferenze (lingua, livello, timer), le statistiche delle partite giocate senza account e il nome di gioco che scrivi vengono salvati nella memoria locale del browser o dell'app. Si cancellano disinstallando l'app o cancellando i dati del sito. Il nome di gioco lascia il dispositivo solo se giochi online o accedi (vedi sotto).</p>
+<p>Preferenze (lingua, livello, timer), le statistiche delle partite giocate senza account, il nome di gioco che scrivi, i nomi degli ultimi amici sfidati e la scelta di ricevere richieste vengono salvati nella memoria locale del browser o dell'app. Si cancellano disinstallando l'app o cancellando i dati del sito. Il nome di gioco lascia il dispositivo solo se giochi online o accedi (vedi sotto).</p>
 <h2>Accesso con Google (facoltativo)</h2>
 <p>Se accedi per salvare i punti, l'accesso passa da Google Firebase Authentication, che conserva nel progetto Firebase dell'app: identificativo utente, indirizzo email, nome e foto del profilo Google, date di creazione e ultimo accesso. Nome, email e foto di Google non vengono mai mostrati agli altri giocatori. In Google Cloud Firestore salviamo, legati al tuo identificativo: il nome di gioco che scegli tu, i punti e le statistiche delle partite contro il computer (eventuali risultati online registrati con versioni precedenti restano finché non elimini l'account). <b>Nome di gioco e punti sono pubblici</b>: chiunque usi l'app può vederli nella classifica e nelle pagine dei giocatori. Le sfide online sono amichevoli e non vengono salvate.</p>
 <h2>Segnalazioni e blocchi</h2>
 <p>Se segnali il nome di un giocatore salviamo il tuo identificativo, quello del giocatore segnalato (o solo il suo nome di gioco, per le sfide online), il contesto e la data, per poter controllare e nascondere i nomi offensivi. L'elenco dei giocatori che blocchi resta solo sul tuo dispositivo.</p>
 <h2>Sfide online</h2>
 <p>Per le partite in tempo reale l'app scambia con l'avversario le mosse, il nome di gioco e un codice casuale di sessione attraverso server pubblici di messaggistica MQTT (broker.emqx.io e broker.hivemq.com). Questi messaggi non sono cifrati end-to-end e potrebbero essere letti da chi si collega agli stessi server: non usare come nome di gioco dati personali come nome e cognome.</p>
+<p>Sfide tra amici: dopo che hai usato una sfida online, e finché l'app è aperta, il dispositivo resta collegato a quei server per ricevere le richieste di chi conosce il tuo nome di gioco. Chi lo cerca vede se sei collegato e se stai giocando. Puoi disattivarlo in qualsiasi momento togliendo la spunta «Fatti trovare» nella schermata Online. I link d'invito contengono solo un codice casuale, valido 15 minuti.</p>
 <h2>Collegamenti tecnici</h2>
 <p>Aprendo l'app il dispositivo si collega a GitHub Pages (che ospita l'app), a Google (librerie Firebase da gstatic.com) e, se giochi online, ai server MQTT. Come in ogni collegamento web, questi servizi ricevono l'indirizzo IP e i dati tecnici del browser, secondo le proprie informative.</p>
 <h2>Perché usiamo i dati</h2>
@@ -62,18 +63,19 @@ ol,ul{padding-left:1.3em}
 
 <section lang="en">
 <h1>Privacy policy</h1>
-<p class="muted">Sala delle Prove · last updated: 4 December 2026</p>
+<p class="muted">Sala delle Prove · last updated: 22 December 2026</p>
 <p>Sala delle Prove is a collection of logic and bluffing games. You can play against the computer or with two players on one device without an account. This page explains what data the app uses, why, and how to delete it.</p>
 <h2>Controller and contact</h2>
 <p>Data controller: Sala delle Prove. For any privacy question or to exercise your rights, write to <a href="mailto:saladelleprove@gmail.com">saladelleprove@gmail.com</a>.</p>
 <h2>Data stored on your device</h2>
-<p>Preferences (language, level, timer), statistics of games played without an account and the player name you type are stored in the browser's or app's local storage. They are removed when you uninstall the app or clear the site data. Your player name leaves the device only if you play online or sign in (see below).</p>
+<p>Preferences (language, level, timer), statistics of games played without an account, the player name you type, the names of friends you recently challenged and your choice to receive requests are stored in the browser's or app's local storage. They are removed when you uninstall the app or clear the site data. Your player name leaves the device only if you play online or sign in (see below).</p>
 <h2>Sign in with Google (optional)</h2>
 <p>If you sign in to save your points, sign-in goes through Google Firebase Authentication, which keeps in the app's Firebase project: user ID, email address, Google profile name and photo, creation and last sign-in dates. Your Google name, email and photo are never shown to other players. In Google Cloud Firestore we store, linked to your ID: the player name you choose, your points and statistics for games against the computer (any online results recorded by earlier versions remain until you delete your account). <b>Player name and points are public</b>: anyone using the app can see them in the ranking and on player pages. Online matches are friendly and are not saved.</p>
 <h2>Reports and blocking</h2>
 <p>If you report a player's name we store your ID, the reported player's ID (or only their player name, for online matches), the context and the date, so that offensive names can be reviewed and hidden. The list of players you block stays only on your device.</p>
 <h2>Online matches</h2>
 <p>For real-time matches the app exchanges moves, player names and a random session code with your opponent through public MQTT messaging servers (broker.emqx.io and broker.hivemq.com). These messages are not end-to-end encrypted and could be read by anyone connected to the same servers: don't use personal data such as your full name as player name.</p>
+<p>Friend challenges: once you have used an online match, and while the app is open, your device stays connected to those servers to receive requests from people who know your player name. Anyone searching for it sees whether you are online and whether you are in a match. You can turn this off at any time by unticking "Let friends find you" on the Online screen. Invite links contain only a random code, valid for 15 minutes.</p>
 <h2>Technical connections</h2>
 <p>When you open the app your device connects to GitHub Pages (which hosts the app), to Google (Firebase libraries from gstatic.com) and, if you play online, to the MQTT servers. As with any web connection, these services receive your IP address and technical browser data, under their own privacy policies.</p>
 <h2>Why we use data</h2>
@@ -94,18 +96,19 @@ ol,ul{padding-left:1.3em}
 
 <section lang="fr">
 <h1>Politique de confidentialité</h1>
-<p class="muted">Sala delle Prove · dernière mise à jour : 4 décembre 2026</p>
+<p class="muted">Sala delle Prove · dernière mise à jour : 22 décembre 2026</p>
 <p>Sala delle Prove est une collection de jeux de logique et de bluff. On peut jouer contre l'ordinateur ou à deux sur le même appareil sans compte. Cette page explique quelles données l'application utilise, pourquoi et comment les supprimer.</p>
 <h2>Responsable et contact</h2>
 <p>Responsable du traitement : Sala delle Prove. Pour toute question sur la confidentialité ou pour exercer vos droits, écrivez à <a href="mailto:saladelleprove@gmail.com">saladelleprove@gmail.com</a>.</p>
 <h2>Données enregistrées sur votre appareil</h2>
-<p>Les préférences (langue, niveau, minuteur), les statistiques des parties jouées sans compte et le nom de joueur que vous saisissez sont enregistrés dans le stockage local du navigateur ou de l'application. Ils sont supprimés en désinstallant l'application ou en effaçant les données du site. Le nom de joueur ne quitte l'appareil que si vous jouez en ligne ou vous connectez (voir ci-dessous).</p>
+<p>Les préférences (langue, niveau, minuteur), les statistiques des parties jouées sans compte, le nom de joueur que vous saisissez, les noms des derniers amis défiés et votre choix de recevoir des demandes sont enregistrés dans le stockage local du navigateur ou de l'application. Ils sont supprimés en désinstallant l'application ou en effaçant les données du site. Le nom de joueur ne quitte l'appareil que si vous jouez en ligne ou vous connectez (voir ci-dessous).</p>
 <h2>Connexion avec Google (facultative)</h2>
 <p>Si vous vous connectez pour enregistrer vos points, la connexion passe par Google Firebase Authentication, qui conserve dans le projet Firebase de l'application : identifiant utilisateur, adresse e-mail, nom et photo du profil Google, dates de création et de dernière connexion. Le nom, l'e-mail et la photo Google ne sont jamais montrés aux autres joueurs. Dans Google Cloud Firestore nous enregistrons, liés à votre identifiant : le nom de joueur que vous choisissez, vos points et statistiques des parties contre l'ordinateur (d'éventuels résultats en ligne enregistrés par des versions précédentes restent jusqu'à la suppression du compte). <b>Le nom de joueur et les points sont publics</b> : tout utilisateur de l'application peut les voir dans le classement et sur les pages des joueurs. Les défis en ligne sont amicaux et ne sont pas enregistrés.</p>
 <h2>Signalements et blocages</h2>
 <p>Si vous signalez le nom d'un joueur, nous enregistrons votre identifiant, celui du joueur signalé (ou seulement son nom de joueur, pour les défis en ligne), le contexte et la date, afin de pouvoir vérifier et masquer les noms offensants. La liste des joueurs que vous bloquez reste uniquement sur votre appareil.</p>
 <h2>Défis en ligne</h2>
 <p>Pour les parties en temps réel, l'application échange avec l'adversaire les coups, le nom de joueur et un code de session aléatoire via des serveurs de messagerie MQTT publics (broker.emqx.io et broker.hivemq.com). Ces messages ne sont pas chiffrés de bout en bout et pourraient être lus par quiconque se connecte aux mêmes serveurs : n'utilisez pas de données personnelles, comme vos nom et prénom, comme nom de joueur.</p>
+<p>Défis entre amis : une fois que vous avez utilisé un défi en ligne, et tant que l'application est ouverte, votre appareil reste connecté à ces serveurs pour recevoir les demandes de ceux qui connaissent votre nom de joueur. Qui le recherche voit si vous êtes en ligne et si vous êtes en pleine partie. Vous pouvez désactiver cette fonction à tout moment en décochant « Te laisser trouver » dans l'écran En ligne. Les liens d'invitation ne contiennent qu'un code aléatoire, valable 15 minutes.</p>
 <h2>Connexions techniques</h2>
 <p>À l'ouverture de l'application, votre appareil se connecte à GitHub Pages (qui héberge l'application), à Google (bibliothèques Firebase depuis gstatic.com) et, si vous jouez en ligne, aux serveurs MQTT. Comme pour toute connexion web, ces services reçoivent votre adresse IP et des données techniques du navigateur, selon leurs propres politiques.</p>
 <h2>Pourquoi nous utilisons les données</h2>
@@ -126,18 +129,19 @@ ol,ul{padding-left:1.3em}
 
 <section lang="de">
 <h1>Datenschutzerklärung</h1>
-<p class="muted">Sala delle Prove · zuletzt aktualisiert: 4. Dezember 2026</p>
+<p class="muted">Sala delle Prove · zuletzt aktualisiert: 22. Dezember 2026</p>
 <p>Sala delle Prove ist eine Sammlung von Logik- und Bluffspielen. Man kann ohne Konto gegen den Computer oder zu zweit auf einem Gerät spielen. Diese Seite erklärt, welche Daten die App nutzt, wozu und wie du sie löschen kannst.</p>
 <h2>Verantwortlicher und Kontakt</h2>
 <p>Verantwortlicher: Sala delle Prove. Für Fragen zum Datenschutz oder um deine Rechte auszuüben, schreib an <a href="mailto:saladelleprove@gmail.com">saladelleprove@gmail.com</a>.</p>
 <h2>Auf deinem Gerät gespeicherte Daten</h2>
-<p>Einstellungen (Sprache, Stufe, Timer), die Statistik der ohne Konto gespielten Partien und der Spielername, den du eingibst, werden im lokalen Speicher des Browsers oder der App gespeichert. Sie werden gelöscht, wenn du die App deinstallierst oder die Websitedaten löschst. Der Spielname verlässt das Gerät nur, wenn du online spielst oder dich anmeldest (siehe unten).</p>
+<p>Einstellungen (Sprache, Stufe, Timer), die Statistik der ohne Konto gespielten Partien, der Spielername, den du eingibst, die Namen der zuletzt herausgeforderten Freunde und deine Entscheidung, Anfragen zu empfangen, werden im lokalen Speicher des Browsers oder der App gespeichert. Sie werden gelöscht, wenn du die App deinstallierst oder die Websitedaten löschst. Der Spielname verlässt das Gerät nur, wenn du online spielst oder dich anmeldest (siehe unten).</p>
 <h2>Anmeldung mit Google (freiwillig)</h2>
 <p>Wenn du dich anmeldest, um Punkte zu speichern, läuft die Anmeldung über Google Firebase Authentication. Dort werden im Firebase-Projekt der App gespeichert: Benutzerkennung, E-Mail-Adresse, Name und Foto des Google-Profils, Erstellungs- und letztes Anmeldedatum. Google-Name, E-Mail und Foto werden anderen Spielern nie angezeigt. In Google Cloud Firestore speichern wir, verknüpft mit deiner Kennung: den von dir gewählten Spielnamen, deine Punkte und Statistiken der Partien gegen den Computer (eventuell von früheren Versionen gespeicherte Online-Ergebnisse bleiben, bis du dein Konto löschst). <b>Spielname und Punkte sind öffentlich</b>: Alle Nutzer der App sehen sie in der Rangliste und auf den Spielerseiten. Online-Duelle sind Freundschaftsspiele und werden nicht gespeichert.</p>
 <h2>Meldungen und Blockieren</h2>
 <p>Wenn du einen Spielernamen meldest, speichern wir deine Kennung, die Kennung des gemeldeten Spielers (oder bei Online-Duellen nur seinen Spielnamen), den Zusammenhang und das Datum, damit beleidigende Namen geprüft und ausgeblendet werden können. Die Liste der von dir blockierten Spieler bleibt nur auf deinem Gerät.</p>
 <h2>Online-Duelle</h2>
 <p>Für Echtzeit-Partien tauscht die App Züge, Spielnamen und einen zufälligen Sitzungscode mit dem Gegner über öffentliche MQTT-Nachrichtenserver aus (broker.emqx.io und broker.hivemq.com). Diese Nachrichten sind nicht Ende-zu-Ende-verschlüsselt und könnten von allen gelesen werden, die mit denselben Servern verbunden sind: Verwende keine persönlichen Daten wie deinen vollen Namen als Spielnamen.</p>
+<p>Duelle unter Freunden: Sobald du ein Online-Duell genutzt hast und solange die App geöffnet ist, bleibt dein Gerät mit diesen Servern verbunden, um Anfragen von Personen zu empfangen, die deinen Spielernamen kennen. Wer danach sucht, sieht, ob du online bist und ob du gerade spielst. Du kannst das jederzeit abschalten, indem du das Häkchen bei „Gefunden werden“ auf dem Online-Bildschirm entfernst. Einladungslinks enthalten nur einen zufälligen Code, der 15 Minuten gilt.</p>
 <h2>Technische Verbindungen</h2>
 <p>Beim Öffnen der App verbindet sich dein Gerät mit GitHub Pages (Hosting der App), mit Google (Firebase-Bibliotheken von gstatic.com) und, wenn du online spielst, mit den MQTT-Servern. Wie bei jeder Webverbindung erhalten diese Dienste deine IP-Adresse und technische Browserdaten, gemäß ihren eigenen Datenschutzerklärungen.</p>
 <h2>Wozu wir Daten nutzen</h2>

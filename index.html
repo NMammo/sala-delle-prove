@@ -218,6 +218,17 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--brass);outline-
 .plink:focus-visible{outline:2px solid var(--brass);outline-offset:2px;border-radius:3px}
 @media (max-width:480px){.card{width:76px}.card .num{font-size:2.6rem}.hc{font-size:1.2rem}.pl .v{font-size:1.6rem}.table{padding:14px;border-radius:16px}.score{gap:6px}.mid strong{font-size:1.1rem}.pl{padding:8px 10px}.pl .n{white-space:normal;font-size:.7rem;letter-spacing:.03em;line-height:1.2}.mid{font-size:.58rem;letter-spacing:.04em;max-width:34vw}.mid strong{font-size:.95rem}.pl .v[style]{font-size:.8rem!important}}
 .foot a{color:inherit}
+.frbox{display:flex;flex-direction:column;gap:10px;padding:16px;border:1px solid var(--line2);border-radius:14px;background:var(--panel)}
+.frbox input[type=checkbox]{width:18px;height:18px;accent-color:var(--brass);flex:none}
+.frbox label.row{flex-wrap:nowrap;align-items:flex-start;cursor:pointer}
+.frbox .msg{min-height:0}
+.frfind{flex-wrap:nowrap}.frfind .inp{flex:0 1 260px}
+.frlist{display:flex;flex-direction:column;gap:8px;width:100%;max-width:440px}
+.frnote{color:var(--flip)}
+.invcode{font-family:var(--f-mono);font-size:2rem;font-weight:700;letter-spacing:.22em;color:var(--brass)}
+.invlink{width:min(100%,440px);text-align:center;font-size:.85rem}
+.ask{position:fixed;z-index:50;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));width:min(440px,calc(100vw - 24px));display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:16px;background:var(--panel2);border:1px solid var(--brass);box-shadow:0 18px 50px -10px #000}
+.ask b{color:var(--brass)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
 
@@ -284,7 +295,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--brass);outline-
 
   <section class="board" id="board" aria-label="Classifica" data-i18n-aria="lbAria"></section>
 
-  <p class="foot"><span data-i18n="foot">Versione 1.4. Con l'accesso i tuoi punti contro il computer sono legati al tuo account; senza accesso restano solo su questo dispositivo.</span> <a href="https://nmammo.github.io/sala-delle-prove/privacy.html" target="_blank" rel="noopener" data-i18n="privacy">Privacy</a></p>
+  <p class="foot"><span data-i18n="foot">Versione 1.5. Con l'accesso i tuoi punti contro il computer sono legati al tuo account; senza accesso restano solo su questo dispositivo.</span> <a href="https://nmammo.github.io/sala-delle-prove/privacy.html" target="_blank" rel="noopener" data-i18n="privacy">Privacy</a></p>
 </div>
 
 <script>
@@ -321,8 +332,54 @@ const TR={"eyebrowTop":["Logica · bluff · deduzione","Logic · bluff · deduct
 "btnRules":["Regole","Rules","Règles","Regeln"],
 "co_emb":["2 al posto · somma 9","2 in place · sum 9","2 bien placés · somme 9","2 richtig · Summe 9"],
 "lbAria":["Classifica","Leaderboard","Classement","Rangliste"],
-"foot":["Versione 1.4. Con l'accesso i tuoi punti contro il computer sono legati al tuo account; senza accesso restano solo su questo dispositivo.", "Version 1.4. When you're signed in, your points against the computer are tied to your account; without signing in they stay on this device only.", "Version 1.4. Une fois connecté, tes points contre l'ordinateur sont liés à ton compte ; sans connexion, ils restent seulement sur cet appareil.", "Version 1.4. Wenn du angemeldet bist, sind deine Punkte gegen den Computer an dein Konto gebunden; ohne Anmeldung bleiben sie nur auf diesem Gerät."],
+"foot":["Versione 1.5. Con l'accesso i tuoi punti contro il computer sono legati al tuo account; senza accesso restano solo su questo dispositivo.", "Version 1.5. When you're signed in, your points against the computer are tied to your account; without signing in they stay on this device only.", "Version 1.5. Une fois connecté, tes points contre l'ordinateur sont liés à ton compte ; sans connexion, ils restent seulement sur cet appareil.", "Version 1.5. Wenn du angemeldet bist, sind deine Punkte gegen den Computer an dein Konto gebunden; ohne Anmeldung bleiben sie nur auf diesem Gerät."],
 "btnOnline":["Online", "Online", "En ligne", "Online"],
+"frTitle":["Sfida un amico","Challenge a friend","Défie un ami","Fordere einen Freund heraus"],
+"frDesc":["Scrivi il suo nome di gioco: se ha l'app aperta gli arriva la tua richiesta. Altrimenti mandagli un link d'invito.","Type their player name: if they have the app open, they get your request. Otherwise send them an invite link.","Écris son nom de joueur : si l'application est ouverte chez lui, il reçoit ta demande. Sinon, envoie-lui un lien d'invitation.","Gib den Spielernamen ein: Ist die App dort geöffnet, kommt deine Anfrage an. Sonst schick einen Einladungslink."],
+"frName":["Nome di gioco dell'amico","Friend's player name","Nom de joueur de l'ami","Spielername des Freundes"],
+"frFind":["Trova","Find","Trouver","Finden"],
+"frRecent":["Ultimi amici sfidati:","Recent friends:","Amis récents :","Letzte Freunde:"],
+"frReach":["Fatti trovare: chi conosce il tuo nome di gioco può mandarti richieste di sfida mentre l'app è aperta.","Let friends find you: anyone who knows your player name can send you match requests while the app is open.","Te laisser trouver : ceux qui connaissent ton nom de joueur peuvent t'envoyer des défis quand l'application est ouverte.","Gefunden werden: Wer deinen Spielernamen kennt, kann dir Anfragen schicken, solange die App geöffnet ist."],
+"frNeed":["Scrivi il nome di gioco del tuo amico.","Type your friend's player name.","Écris le nom de joueur de ton ami.","Gib den Spielernamen deines Freundes ein."],
+"frSelf":["Questo è il tuo nome: scrivi quello del tuo amico.","That's your own name: type your friend's.","C'est ton propre nom : écris celui de ton ami.","Das ist dein eigener Name: Gib den deines Freundes ein."],
+"frLooking":["Cerco {n}…","Looking for {n}…","Je cherche {n}…","Suche {n}…"],
+"frFound":["Trovato!","Found!","Trouvé !","Gefunden!"],
+"frAsk":["Manda la sfida","Send challenge","Envoyer le défi","Herausfordern"],
+"frBusy":["sta giocando","in a match","en pleine partie","spielt gerade"],
+"frMany":["Più persone usano questo nome: chiedi al tuo amico di mandarti un link d'invito, se non sai qual è.","Several people use this name: if you're not sure which one it is, ask your friend for an invite link.","Plusieurs personnes utilisent ce nom : en cas de doute, demande un lien d'invitation à ton ami.","Mehrere Personen nutzen diesen Namen: Bitte im Zweifel deinen Freund um einen Einladungslink."],
+"frOff":["{n} non è collegato","{n} isn't online","{n} n'est pas en ligne","{n} ist nicht online"],
+"frOffDesc":["Resto in ascolto: se apre l'app compare qui. Oppure mandagli un link d'invito, per esempio su WhatsApp.","I'll keep listening: if they open the app they'll appear here. Or send them an invite link, for example on WhatsApp.","Je continue d'écouter : s'il ouvre l'application, il apparaîtra ici. Ou envoie-lui un lien d'invitation, par exemple sur WhatsApp.","Ich warte weiter: Sobald die App dort geöffnet wird, erscheint der Name hier. Oder schick einen Einladungslink, zum Beispiel per WhatsApp."],
+"askSent":["Richiesta inviata","Request sent","Demande envoyée","Anfrage gesendet"],
+"askWait":["Aspetto la risposta di {n}…","Waiting for {n} to answer…","J'attends la réponse de {n}…","Warte auf die Antwort von {n}…"],
+"askNo":["{n} non ha accettato la sfida.","{n} didn't accept the challenge.","{n} n'a pas accepté le défi.","{n} hat die Herausforderung nicht angenommen."],
+"askNone":["{n} non ha risposto.","{n} didn't answer.","{n} n'a pas répondu.","{n} hat nicht geantwortet."],
+"askBusy":["{n} sta giocando un'altra partita: riprova tra poco.","{n} is in another match: try again shortly.","{n} joue une autre partie : réessaie bientôt.","{n} spielt gerade eine andere Partie: Versuch es gleich noch einmal."],
+"askGone":["{n} si è scollegato.","{n} went offline.","{n} s'est déconnecté.","{n} ist offline gegangen."],
+"askTitle":["Richiesta di sfida","Match request","Demande de défi","Spielanfrage"],
+"askBody":["{n} ti sfida a {g}.","{n} challenges you to {g}.","{n} te défie à {g}.","{n} fordert dich zu {g} heraus."],
+"frYes":["Accetta","Accept","Accepter","Annehmen"],
+"frNo":["Rifiuta","Decline","Refuser","Ablehnen"],
+"invMake":["Crea link d'invito","Create invite link","Créer un lien d'invitation","Einladungslink erstellen"],
+"invCode":["Codice invito","Invite code","Code d'invitation","Einladungscode"],
+"invEnter":["Entra","Join","Rejoindre","Beitreten"],
+"invBad":["Il codice d'invito ha 6 caratteri.","The invite code has 6 characters.","Le code d'invitation comporte 6 caractères.","Der Einladungscode hat 6 Zeichen."],
+"invReady":["Invita il tuo amico","Invite your friend","Invite ton ami","Lade deinen Freund ein"],
+"invDesc":["Mandagli il link, oppure il codice. Tieni aperta questa pagina: appena accetta, la partita comincia. L'invito vale 15 minuti.","Send them the link or the code. Keep this page open: the match starts as soon as they accept. The invite lasts 15 minutes.","Envoie-lui le lien ou le code. Garde cette page ouverte : la partie commence dès qu'il accepte. L'invitation dure 15 minutes.","Schick den Link oder den Code. Lass diese Seite offen: Die Partie beginnt, sobald angenommen wird. Die Einladung gilt 15 Minuten."],
+"invDescCode":["Mandagli il codice: deve aprire questa stessa pagina, premere Online e scriverlo in Codice invito. Tieni aperta la pagina: appena accetta, la partita comincia. L'invito vale 15 minuti.","Send them the code: they open this same page, press Online and type it in Invite code. Keep the page open: the match starts as soon as they accept. The invite lasts 15 minutes.","Envoie-lui le code : il doit ouvrir cette même page, appuyer sur En ligne et l'écrire dans Code d'invitation. Garde la page ouverte : la partie commence dès qu'il accepte. L'invitation dure 15 minutes.","Schick den Code: Dein Freund öffnet dieselbe Seite, drückt auf Online und gibt ihn bei Einladungscode ein. Lass die Seite offen: Die Partie beginnt, sobald angenommen wird. Die Einladung gilt 15 Minuten."],
+"invShare":["Condividi","Share","Partager","Teilen"],
+"invCopy":["Copia link","Copy link","Copier le lien","Link kopieren"],
+"invCopyCode":["Copia codice","Copy code","Copier le code","Code kopieren"],
+"invCopied":["Copiato.","Copied.","Copié.","Kopiert."],
+"invCopyNo":["Non riesco a copiare: selezionalo a mano.","Couldn't copy: select it by hand.","Copie impossible : sélectionne-le à la main.","Kopieren nicht möglich: Markiere es von Hand."],
+"invText":["Ti sfido a {g} nella Sala delle Prove!","I challenge you to {g} in Sala delle Prove!","Je te défie à {g} dans Sala delle Prove !","Ich fordere dich in Sala delle Prove zu {g} heraus!"],
+"invFrom":["{n} ti ha invitato","{n} invited you","{n} t'a invité","{n} hat dich eingeladen"],
+"invUsed":["Questo invito è già stato usato","This invite has already been used","Cette invitation a déjà été utilisée","Diese Einladung wurde schon benutzt"],
+"invAway":["Chi ti ha invitato non è collegato","The person who invited you isn't online","La personne qui t'a invité n'est pas en ligne","Wer dich eingeladen hat, ist nicht online"],
+"invAwayDesc":["Resta qui: l'invito compare appena riapre la pagina. Se il link è vecchio, chiedigliene uno nuovo.","Stay here: the invite appears as soon as they reopen the page. If the link is old, ask for a new one.","Reste ici : l'invitation apparaît dès que la page est rouverte. Si le lien est ancien, demandes-en un nouveau.","Bleib hier: Die Einladung erscheint, sobald die Seite wieder geöffnet wird. Ist der Link alt, bitte um einen neuen."],
+"invOld":["L'invito è scaduto: creane uno nuovo.","The invite has expired: create a new one.","L'invitation a expiré : crée-en une nouvelle.","Die Einladung ist abgelaufen: Erstelle eine neue."],
+"frNoShow":["Il collegamento con il tuo amico non è riuscito: riprovate.","Couldn't connect to your friend: try again.","La connexion avec ton ami a échoué : réessayez.","Die Verbindung zu deinem Freund hat nicht geklappt: Versucht es noch einmal."],
+"frAnyone":["Un avversario qualsiasi","Any opponent","N'importe quel adversaire","Beliebiger Gegner"],
+"frChallenge":["Sfida","Challenge","Défier","Herausfordern"],
 "onDesc":["Gioca contro una persona su un altro dispositivo. Premi Cerca: appena un altro giocatore cerca una sfida allo stesso gioco, la partita parte da sola, con le stesse regole e gli stessi tempi.", "Play against a person on another device. Press Find: as soon as another player is looking for a match in the same game, it starts on its own, with the same rules and timers.", "Joue contre une personne sur un autre appareil. Appuie sur Chercher : dès qu'un autre joueur cherche une partie au même jeu, elle démarre toute seule, avec les mêmes règles et les mêmes temps.", "Spiele gegen eine Person auf einem anderen Gerät. Drück auf Suchen: Sobald jemand anderes eine Partie im selben Spiel sucht, startet sie von selbst, mit denselben Regeln und Zeiten."],
 "privacy":["Privacy","Privacy","Confidentialité","Datenschutz"],
 "delAcc":["Elimina account","Delete account","Supprimer le compte","Konto löschen"],
@@ -1511,20 +1568,21 @@ function netInit(){
     return NET.mode='mqtt';
   })();
 }
-async function netJoin(name){
+async function netJoin(name,quiet){
   await netInit();
   if(NET.mode==='room'){
-    let r; try{ r=await NET.room.join(name); }catch(e){ NET.mode='mqtt'; return psRoom(await mqttDriver(name)); }
+    let r; try{ r=await NET.room.join(name); NET.joined=true; }catch(e){ if(NET.joined) throw e; NET.mode='mqtt'; return psRoom(await mqttDriver(name),quiet); }
     return {presence:p=>r.presence(p).catch(()=>{}),
       peers:()=>r.peers().filter(p=>p.kind!=='agent').map(p=>({peer:p.peer,me:p.sameTab,pr:p.presence||{}})),
       onPeers:fn=>r.onPeers(()=>fn(),()=>{}),
       leave:()=>{r.leave().catch(()=>{});},
       ok:()=>r.connected()};
   }
-  return psRoom(NET.mode==='bc'?bcDriver(name):await mqttDriver(name));
+  return psRoom(NET.mode==='bc'?bcDriver(name):await mqttDriver(name),quiet);
 }
 // Stanza costruita su un canale "pubblica/ascolta": ognuno ripete il proprio stato ogni 2,5 s; chi tace per 9 s è uscito.
-function psRoom(drv){
+// quiet: finché è solo nella stanza non ripete nulla, risponde solo a chi entra.
+function psRoom(drv,quiet){
   const me=NET.peerId, peers=new Map(); let mine={}, fns=[], last=0, pend=null, timer;
   const out=()=>{pend=null;last=Date.now();drv.pub(JSON.stringify({i:me,p:mine}));};
   const send=()=>{if(pend)return;pend=setTimeout(out,Math.max(0,200-(Date.now()-last)));};
@@ -1537,7 +1595,7 @@ function psRoom(drv){
     if(!peers.has(m.i)) send(); // un nuovo arrivato riceve subito il nostro stato
     peers.set(m.i,{pr:m.p,at:Date.now()}); changed();
   });
-  timer=setInterval(()=>{const now=Date.now();let ch=false;for(const [k,v] of peers)if(now-v.at>9000){peers.delete(k);ch=true;}if(ch)changed();if(now-last>2500)send();},1000);
+  timer=setInterval(()=>{const now=Date.now();let ch=false;for(const [k,v] of peers)if(now-v.at>9000){peers.delete(k);ch=true;}if(ch)changed();if(now-last>2500&&!(quiet&&!peers.size))send();},1000);
   send();
   return {presence:p=>{for(const k in p){if(p[k]===null)delete mine[k];else mine[k]=p[k];}send();},
     peers:()=>[{peer:me,me:true,pr:mine},...[...peers].map(([k,v])=>({peer:k,me:false,pr:v.pr}))],
@@ -1603,29 +1661,31 @@ const ONGAMES=['rib','filo','co','mb'];
 let MM=null, MT=null, OSCR=null;
 const ON_FS=9; // tabellone di Filo Teso nelle sfide online
 let NICK=''; try{NICK=safeNick(localStorage.getItem('sdp-nick')||'');}catch(e){}
-ON.init.then(async()=>{ if(!NICK&&ON.user){ try{const m=await ON.user.me(); NICK=safeNick((m&&m.name||'').split(' ')[0]);}catch(e){} const i=document.getElementById('onick'); if(i&&!i.value) i.value=NICK; } });
+ON.init.then(async()=>{ if(!NICK&&ON.user){ try{const m=await ON.user.me(); NICK=safeNick((m&&m.name||'').split(' ')[0]);}catch(e){} const i=document.getElementById('onick'); if(i&&!i.value) i.value=NICK; } inboxSync(); });
 const myPeer=rm=>{const p=rm.peers().find(x=>x.me);return p&&p.peer;};
 
 function stopLocal(){ G=null; F=null; C=null; M=null; }
-function oClose(){ if(MT&&MT.starting) return; OSCR=null; mmStop(); netQuit(true); }
+function oClose(){ if(MT&&MT.starting) return; OSCR=null; fsStop(); mmStop(); netQuit(true); }
 function onlineIntro(g){
   oClose(); stopLocal(); OSCR=g; markGame(g);
   T.innerHTML=`<div style="display:flex;flex-direction:column;gap:14px">
     <div class="eyebrow">${t('gOnline',{g:gname(g)})}</div>
-    <p class="lede">${t('onDesc')}</p>
     <div class="row"><label class="label" for="onick">${t('nickL')}</label><input class="inp" id="onick" maxlength="16" autocomplete="nickname" placeholder="${t('nickPh')}" value="${esc(NICK)}"><span class="label" id="onickmsg" role="status"></span></div>
     <p class="label">${t('nickRule')}</p>
+    ${friendBox()}
+    <h3>${t('frAnyone')}</h3>
+    <p class="lede">${t('onDesc')}</p>
     <div class="row"><button class="btn" id="osearch">${t('findOpp')}</button><span class="label">${t('onT_'+g,{m:Math.round(180/60)})}</span></div>
     <p class="label">${t(window.claude?'onWhere':'onWhereFb')}</p>
     <div id="acchint">${accHint()}</div>
   </div>`;
-  const go=()=>{const n=cleanNick($('#onick').value); if(!n){$('#onick').focus();$('#onick').placeholder=t('nickNeed');return;} if(badNick(n)){$('#onickmsg').textContent=t('nickBad');$('#onick').focus();return;} NICK=n; try{localStorage.setItem('sdp-nick',n);}catch(e){} mmStart(g);};
-  $('#osearch').onclick=go; $('#onick').onkeydown=e=>{if(e.key==='Enter')go();};
+  const go=()=>{ if(takeNick()){ goReach(); mmStart(g); } };
+  $('#osearch').onclick=go; bindFriendBox(g);
   T.scrollIntoView({behavior:'smooth',block:'start'});
 }
 function mmStop(){ if(!MM) return; clearInterval(MM.iv); if(MM.unsub) MM.unsub(); if(MM.lobby) MM.lobby.leave(); MM=null; }
 async function mmStart(g,note){
-  mmStop(); netQuit(true); stopLocal(); OSCR=g; markGame(g);
+  mmStop(); fsStop(); netQuit(true); stopLocal(); OSCR=g; markGame(g);
   const m=MM={game:g,nick:NICK,state:'conn',want:null,wantAt:0,skip:{},t0:Date.now(),lobby:null,note:note||'',counts:{},n:0};
   renderSearch();
   let lob; try{ lob=await netJoin('lobby'); }catch(e){ if(MM===m){m.state='fail';renderSearch();} return; }
@@ -1679,11 +1739,207 @@ function mmFound(pa,me){
   matchStart({game:m.game,nick:m.nick,host,opp:{peer:pa.peer,nick:safeNick(pa.pr.n)||t('opponent'),raw:cleanNick(pa.pr.n)},name:'m'+hashStr(a+'|'+b)+hashStr(b+'|'+a)});
 }
 
+// ================= SFIDA UN AMICO (ricerca per nome di gioco, richiesta, link d'invito) =================
+// Chi è "raggiungibile" ascolta in una stanza legata al proprio nome di gioco, senza elenchi pubblici: per trovarlo
+// bisogna conoscere il nome. Lo sfidante entra in quella stanza, vede chi c'è e manda la richiesta; l'altro accetta o rifiuta.
+// Con il link d'invito la stanza è legata a un codice casuale, quindi non serve nemmeno conoscere il nome.
+const ASK_MS=45000, INV_MS=15*60000, SITE='https://nmammo.github.io/sala-delle-prove/';
+let FS=null;            // schermata "sfida un amico" in corso: ricerca, invito creato o invito ricevuto
+const IN={room:null,key:'',ask:null,ans:{},mute:{},busy:0,seq:0}; // la mia "cassetta" delle richieste
+const lsGet=k=>{try{return localStorage.getItem(k);}catch(e){return null;}};
+const lsSet=(k,v)=>{try{if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v);}catch(e){}};
+const friendKey=s=>cleanNick(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/ /g,'');
+const inboxName=k=>'u'+hashStr(k)+hashStr(k+'|sdp');
+const matchName=(code,a,b)=>'m'+hashStr(code+[a,b].sort().join('|'))+hashStr([a,b].sort().join('|')+code);
+const cleanCode=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,8);
+const reachOn=()=>lsGet('sdp-reach')!=='0';
+const matchBusy=()=>!!MT&&(!MT.started||inMatch());
+let PALS=[]; try{PALS=JSON.parse(lsGet('sdp-pals')||'[]');if(!Array.isArray(PALS))PALS=[];PALS=PALS.map(safeNick).filter(Boolean);}catch(e){PALS=[];}
+function addPal(n){ n=safeNick(n); if(!n) return; const k=friendKey(n); PALS=[n,...PALS.filter(x=>friendKey(x)!==k)].slice(0,6); lsSet('sdp-pals',JSON.stringify(PALS)); }
+
+// Da qui in poi chi usa le sfide online può ricevere richieste, se non ha tolto la spunta
+function goReach(){ if(lsGet('sdp-reach')===null) lsSet('sdp-reach','1'); inboxSync(); }
+async function inboxSync(){
+  const key=lsGet('sdp-reach')==='1'&&safeNick(NICK)?friendKey(NICK):'';
+  if(key===IN.key) return;
+  const seq=++IN.seq; IN.key=key; IN.ask=null; IN.ans={}; renderAsk();
+  if(IN.room){ IN.room.leave(); IN.room=null; }
+  if(!key) return;
+  let r; try{ r=await netJoin(inboxName(key),true); }catch(e){ if(IN.seq===seq){ IN.key=''; setTimeout(()=>{if(!IN.key)inboxSync();},60000); } return; }
+  if(IN.seq!==seq){ r.leave(); return; }
+  IN.room=r; IN.busy=matchBusy()?1:0;
+  r.presence({v:1,k:'in',n:NICK,b:IN.busy,ans:{}});
+  r.onPeers(inboxTick);
+}
+function answer(code,v){ IN.ans[code]=v; const ks=Object.keys(IN.ans); if(ks.length>6) delete IN.ans[ks[0]]; if(IN.room) IN.room.presence({ans:{...IN.ans}}); }
+function inboxTick(){
+  if(!IN.room) return;
+  const b=matchBusy()?1:0; if(b!==IN.busy){ IN.busy=b; IN.room.presence({b}); }
+  const me=myPeer(IN.room), now=Date.now();
+  const asks=IN.room.peers().filter(p=>!p.me&&p.pr&&p.pr.v===1&&p.pr.k==='ask'&&p.pr.to===me&&typeof p.pr.c==='string'&&p.pr.c.length<=12&&ONGAMES.includes(p.pr.g)&&!(p.pr.c in IN.ans)&&!isBlocked(cleanNick(p.pr.n)));
+  for(const p of asks) if(b) answer(p.pr.c,2); else if((IN.mute[p.peer]||0)>now) answer(p.pr.c,0);
+  const open=b?[]:asks.filter(p=>!(p.pr.c in IN.ans));
+  const cur=IN.ask&&open.find(p=>p.pr.c===IN.ask.code)||open[0];
+  const code=cur?cur.pr.c:'';
+  if(code!==(IN.ask?IN.ask.code:'')){ IN.ask=cur?{code,peer:cur.peer,g:cur.pr.g,raw:cleanNick(cur.pr.n)}:null; renderAsk(); }
+}
+setInterval(inboxTick,1000);
+const TITLE=document.title;
+function renderAsk(){
+  let el=document.getElementById('ask');
+  const a=IN.ask;
+  document.title=a?'● '+t('askTitle'):TITLE;
+  if(!a){ if(el) el.remove(); return; }
+  if(!el){ el=document.createElement('div'); el.id='ask'; el.className='ask'; el.setAttribute('role','alert'); document.body.appendChild(el); }
+  const n=esc(safeNick(a.raw)||t('opponent'));
+  el.innerHTML=`<div><b>${t('askTitle')}</b><p>${t('askBody',{n,g:gname(a.g)})}</p></div>
+    <div class="row"><button class="btn" id="askyes">${t('frYes')}</button><button class="btn ghost" id="askno">${t('frNo')}</button><button class="btn ghost" id="askblk">${t('blockBtn')}</button></div>`;
+  const shut=()=>{ IN.ask=null; renderAsk(); inboxTick(); };
+  $('#askyes').onclick=()=>{ const me=myPeer(IN.room); IN.ask=null; renderAsk(); answer(a.code,1); friendMatch(a.g,{peer:a.peer,raw:a.raw},me,a.code); };
+  $('#askno').onclick=()=>{ IN.mute[a.peer]=Date.now()+60000; answer(a.code,0); shut(); };
+  $('#askblk').onclick=()=>{ blockNick(a.raw); accReport('',a.raw,'online'); answer(a.code,0); shut(); };
+}
+function friendMatch(g,opp,me,code){
+  fsStop(true); mmStop(); netQuit(true); stopLocal(); OSCR=null; markGame(g); ACC.view=null;
+  addPal(opp.raw);
+  matchStart({game:g,nick:NICK,friend:true,host:me<opp.peer,opp:{peer:opp.peer,nick:safeNick(opp.raw)||t('opponent'),raw:opp.raw},name:matchName(code,me,opp.peer)});
+  T.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+// ---- Schermate dello sfidante ----
+// lento=true: la partita è partita, resto ancora un attimo nella stanza così l'altro vede la risposta
+function fsStop(lento){
+  const s=FS; if(!s) return; FS=null; clearInterval(s.iv);
+  if(s.kind==='host') lsSet('sdp-inv',null);
+  if(s.room){ if(lento) setTimeout(()=>s.room.leave(),4000); else s.room.leave(); }
+}
+async function fsOpen(s,name,pres){
+  oClose(); stopLocal(); OSCR=s.g; markGame(s.g); FS=s; s.state='conn'; s.t0=Date.now(); renderFS();
+  T.scrollIntoView({behavior:'smooth',block:'start'});
+  let r; try{ r=await netJoin(name); }catch(e){ if(FS===s){ s.state='fail'; renderFS(); } return; }
+  if(FS!==s){ r.leave(); return; }
+  s.room=r; s.state='on'; s.t0=Date.now(); r.presence(pres);
+  r.onPeers(()=>{ if(FS===s) fsTick(); }); s.iv=setInterval(()=>{ if(FS===s) fsTick(); },1000); renderFS(); fsTick();
+}
+function findFriend(g,name){
+  const n=cleanNick(name), k=friendKey(n);
+  goReach();
+  fsOpen({kind:'find',g,name:n,key:k,list:[],sent:null,note:''},inboxName(k),{v:1,k:'ask',n:NICK,to:null,g:null,c:null});
+}
+function hostInvite(g,code){
+  goReach(); const c=code||rid(6);
+  lsSet('sdp-inv',JSON.stringify({c,g,at:Date.now()}));
+  fsOpen({kind:'host',g,code:c},'i'+c,{v:1,k:'host',n:NICK,g,go:null});
+}
+function joinInvite(code){ fsOpen({kind:'guest',g:ACTIVE||'rib',code:cleanCode(code),host:null,ok:false},'i'+cleanCode(code),{v:1,k:'guest',n:null,ok:null}); }
+function fsTick(){
+  const s=FS; if(!s||!s.room||s.done) return;
+  const me=myPeer(s.room), now=Date.now(); if(!me) return;
+  const ps=s.room.peers().filter(p=>!p.me&&p.pr&&p.pr.v===1);
+  let view='';
+  if(s.kind==='find'){
+    const inb=ps.filter(p=>p.pr.k==='in'&&friendKey(p.pr.n)===s.key);
+    if(s.sent){
+      const p=inb.find(x=>x.peer===s.sent.peer), a=p&&p.pr.ans?p.pr.ans[s.sent.code]:undefined;
+      const end=x=>{ s.sent=null; s.note=x; s.room.presence({to:null,g:null,c:null}); };
+      if(a===1) return friendMatch(s.g,{peer:p.peer,raw:cleanNick(p.pr.n)},me,s.sent.code);
+      if(a===0) end('askNo'); else if(a===2) end('askBusy');
+      else if(!p) end('askGone'); else if(now-s.sent.at>ASK_MS) end('askNone');
+    }
+    s.list=inb.map(p=>({peer:p.peer,n:safeNick(p.pr.n)||t('opponent'),b:!!p.pr.b}));
+    s.wait=!s.list.length&&now-s.t0<4000;
+    view=JSON.stringify([s.list,s.wait,s.note,!!s.sent]);
+  } else if(s.kind==='host'){
+    if(now-s.t0>INV_MS) { const g=s.g; fsStop(); onlineIntro(g); fsMsg('invOld'); return; }
+    const p=ps.find(x=>x.pr.k==='guest'&&x.pr.ok&&!isBlocked(cleanNick(x.pr.n)));
+    if(p){ s.done=true; s.room.presence({go:p.peer}); return friendMatch(s.g,{peer:p.peer,raw:cleanNick(p.pr.n)},me,s.code); }
+  } else {
+    const h=ps.find(p=>p.pr.k==='host'&&ONGAMES.includes(p.pr.g));
+    if(h&&h.pr.go===me&&s.ok) return friendMatch(h.pr.g,{peer:h.peer,raw:cleanNick(h.pr.n)},me,s.code);
+    if(h&&s.g!==h.pr.g){ s.g=h.pr.g; OSCR=s.g; markGame(s.g); }
+    s.host=h?{n:safeNick(h.pr.n)||t('opponent'),used:!!h.pr.go}:null;
+    s.wait=!h&&now-s.t0<4000;
+    view=JSON.stringify([s.host,s.wait,s.ok]);
+  }
+  if(view!==s.vk){ s.vk=view; renderFS(); }
+}
+function fsMsg(k){ const m=$('#frmsg'); if(m) m.textContent=t(k); }
+function renderFS(){
+  const s=FS; if(!s) return;
+  const back=`<button class="btn ghost" id="fsback">${t(s.kind==='guest'?'close':'cancel')}</button>`, pulse='<div class="pulse" aria-hidden="true"></div>';
+  let eb=t('frTitle')+(s.kind==='guest'&&!s.host?'':' · '+gname(s.g)), h='';
+  if(s.state==='fail') h=`<h2>${t('onFail')}</h2><p class="lede">${t('onFailDesc')}</p>`;
+  else if(s.state==='conn') h=`${pulse}<h2>${t('connecting')}</h2>`;
+  else if(s.kind==='find'){
+    const n=esc(safeNick(s.name)||t('opponent')), note=s.note?`<p class="frnote">${t(s.note,{n})}</p>`:'';
+    if(s.sent) h=`${pulse}<h2>${t('askSent')}</h2><p class="lede">${t('askWait',{n})}</p>`;
+    else if(s.list.length) h=`<h2>${t('frFound')}</h2>${note}<div class="frlist">${s.list.map((p,i)=>`<div class="onbar"><span class="live ${p.b?'off':''}" aria-hidden="true"></span><b>${esc(p.n)}</b>${s.list.length>1?`<span class="label">${esc(p.peer.slice(0,4))}</span>`:''}${p.b?`<span class="label">${t('frBusy')}</span>`:''}<button class="btn" data-ask="${i}" ${p.b?'disabled':''}>${t('frAsk')}</button></div>`).join('')}</div>${s.list.length>1?`<p class="label">${t('frMany')}</p>`:''}`;
+    else if(s.wait) h=`${pulse}<h2>${t('frLooking',{n})}</h2>`;
+    else h=`${pulse}<h2>${t('frOff',{n})}</h2>${note}<p class="lede">${t('frOffDesc')}</p><button class="btn" id="fsinv">${t('invMake')}</button>`;
+  } else if(s.kind==='host'){
+    const link=window.claude?'':SITE+'?sfida='+s.code;
+    h=`${pulse}<h2>${t('invReady')}</h2><p class="lede">${t(link?'invDesc':'invDescCode')}</p>
+      <div class="invcode">${s.code.toUpperCase()}</div>
+      ${link?`<input class="inp invlink" id="invlink" readonly aria-label="${t('invMake')}" value="${esc(link)}">`:''}
+      <div class="row" style="justify-content:center">${link&&navigator.share?`<button class="btn" id="invshare">${t('invShare')}</button>`:''}<button class="btn ${link&&navigator.share?'ghost':''}" id="invcopy">${t(link?'invCopy':'invCopyCode')}</button></div>
+      <p class="label" id="frmsg" role="status"></p>`;
+  } else {
+    if(s.host&&s.host.used&&!s.ok) h=`<h2>${t('invUsed')}</h2>`;
+    else if(s.host&&!s.ok) h=`<h2>${t('invFrom',{n:esc(s.host.n)})}</h2><p class="lede">${t('askBody',{n:esc(s.host.n),g:gname(s.g)})}</p>
+      <div class="row" style="justify-content:center"><label class="label" for="onick">${t('nickL')}</label><input class="inp" id="onick" maxlength="16" autocomplete="nickname" placeholder="${t('nickPh')}" value="${esc(NICK)}"></div><p class="label" id="onickmsg" role="status"></p>
+      <button class="btn" id="invok">${t('frYes')}</button>`;
+    else if(s.host||s.wait) h=`${pulse}<h2>${t(s.host?'starting':'connecting')}</h2>`;
+    else h=`${pulse}<h2>${t('invAway')}</h2><p class="lede">${t('invAwayDesc')}</p>`;
+  }
+  T.innerHTML=`<div class="cover"><div class="eyebrow">${eb}</div>${h}${back}</div>`;
+  $('#fsback').onclick=()=>{ const g=s.g; fsStop(); onlineIntro(g); };
+  T.querySelectorAll('[data-ask]').forEach(b=>b.onclick=()=>{ const p=s.list[+b.dataset.ask]; if(!p) return; s.note=''; s.sent={peer:p.peer,code:rid(8),at:Date.now()}; s.room.presence({to:p.peer,g:s.g,c:s.sent.code}); s.vk=null; renderFS(); });
+  const iv=$('#fsinv'); if(iv) iv.onclick=()=>hostInvite(s.g);
+  const link=$('#invlink'); if(link) link.onfocus=()=>link.select();
+  const sh=$('#invshare'); if(sh) sh.onclick=()=>navigator.share({title:TITLE,text:t('invText',{g:gname(s.g)}),url:link.value}).catch(()=>{});
+  const cp=$('#invcopy'); if(cp) cp.onclick=async()=>{ try{ await navigator.clipboard.writeText(link?link.value:s.code.toUpperCase()); fsMsg('invCopied'); }catch(e){ if(link){ link.focus(); link.select(); } fsMsg('invCopyNo'); } };
+  const ok=$('#invok'); if(ok) ok.onclick=()=>{ if(!takeNick()) return; s.ok=true; s.room.presence({n:NICK,ok:1}); goReach(); fsTick(); };
+}
+// Legge e controlla il nome scritto nel campo "Il tuo nome di gioco"
+function takeNick(){
+  const i=$('#onick'), m=$('#onickmsg'), n=cleanNick(i.value);
+  if(!n||badNick(n)){ m.textContent=t(n?'nickBad':'nickNeed'); i.focus(); return false; }
+  NICK=n; lsSet('sdp-nick',n); m.textContent=''; renderAcct(); return true;
+}
+// Riquadro "Sfida un amico" nella schermata Online di ogni gioco
+function friendBox(){
+  return `<div class="frbox"><h3>${t('frTitle')}</h3><p class="label">${t('frDesc')}</p>
+    <div class="row frfind"><label class="sr" for="frname">${t('frName')}</label><input class="inp" id="frname" maxlength="16" autocomplete="off" placeholder="${t('frName')}"><button class="btn" id="frgo">${t('frFind')}</button></div>
+    ${PALS.length?`<div class="row"><span class="label">${t('frRecent')}</span>${PALS.map((p,i)=>`<button class="btn ghost" data-pal="${i}">${esc(p)}</button>`).join('')}</div>`:''}
+    <div class="row"><button class="btn ghost" id="frinv">${t('invMake')}</button><label class="sr" for="frcode">${t('invCode')}</label><input class="inp" id="frcode" maxlength="8" autocomplete="off" style="width:150px" placeholder="${t('invCode')}"><button class="btn ghost" id="frjoin">${t('invEnter')}</button></div>
+    <p class="msg" id="frmsg" role="status" style="text-align:left"></p>
+    <label class="row label"><input type="checkbox" id="frreach" ${reachOn()?'checked':''}> <span>${t('frReach')}</span></label></div>`;
+}
+function bindFriendBox(g){
+  const find=n=>{ if(!takeNick()) return; const k=friendKey(n); if(!k){ $('#frname').focus(); return fsMsg('frNeed'); } if(k===friendKey(NICK)) return fsMsg('frSelf'); findFriend(g,n); };
+  const join=()=>{ const c=cleanCode($('#frcode').value); if(c.length<6){ $('#frcode').focus(); return fsMsg('invBad'); } joinInvite(c); };
+  $('#frgo').onclick=()=>find($('#frname').value); $('#frname').onkeydown=e=>{if(e.key==='Enter')find($('#frname').value);};
+  T.querySelectorAll('[data-pal]').forEach(b=>b.onclick=()=>find(PALS[+b.dataset.pal]));
+  $('#frinv').onclick=()=>{ if(takeNick()) hostInvite(g); };
+  $('#frjoin').onclick=join; $('#frcode').onkeydown=e=>{if(e.key==='Enter')join();};
+  $('#frreach').onchange=e=>{ lsSet('sdp-reach',e.target.checked?'1':'0'); inboxSync(); };
+}
+// All'apertura: link d'invito ricevuto, oppure un invito mio ancora valido (il telefono può aver chiuso la pagina mentre lo mandavo)
+function friendBoot(){
+  const q=new URLSearchParams(location.search), c=cleanCode(q.get('sfida'));
+  if(q.has('sfida')){ q.delete('sfida'); const r=q.toString(); try{ history.replaceState(history.state,'',location.pathname+(r?'?'+r:'')+location.hash); }catch(e){} }
+  if(c.length>=6) joinInvite(c);
+  else { let v=null; try{ v=JSON.parse(lsGet('sdp-inv')||'null'); }catch(e){}
+    if(v&&ONGAMES.includes(v.g)&&cleanCode(v.c).length>=6&&Date.now()-v.at<INV_MS&&safeNick(NICK)) hostInvite(v.g,cleanCode(v.c)); else lsSet('sdp-inv',null); }
+  inboxSync();
+}
+
 // ---- Partita online ----
+function noShow(o){ if(o.friend){ onlineIntro(o.game); fsMsg('frNoShow'); } else mmStart(o.game,'noShow'); }
 async function matchStart(o){
   const mt=MT={...o,me:0,seed:0,hs:0,mn:0,ord:[],req:[],applied:0,taken:0,rm:[false,false],t0:Date.now(),seen:Date.now(),oppHere:false,started:false,gone:false,lag:false,quit:null,room:null};
   T.innerHTML=`<div class="cover"><div class="eyebrow">${t('gOnline',{g:gname(o.game)})}</div><h2>${t('foundOpp',{n:esc(o.opp.nick)})}</h2><p class="lede">${t('starting')}</p></div>`;
-  let rm; try{ rm=await netJoin(o.name); }catch(e){ if(MT===mt){MT=null;mmStart(o.game,'noShow');} return; }
+  let rm; try{ rm=await netJoin(o.name); }catch(e){ if(MT===mt){MT=null;noShow(o);} return; }
   if(MT!==mt){ rm.leave(); return; }
   mt.room=rm;
   rm.presence({v:1,n:o.nick,role:o.host?'h':'g',mn:0,r:[]});
@@ -1755,7 +2011,7 @@ function mtTick(){
   const m=MT; if(!m) return;
   const op=oppOf(), now=Date.now();
   if(op) m.seen=now;
-  if(!m.started){ if(now-m.t0>20000){ netQuit(false); mmStart(m.game,'noShow'); } return; }
+  if(!m.started){ if(now-m.t0>20000){ netQuit(false); noShow(m); } return; }
   const lag=!op&&now-m.seen>4000;
   if(!m.gone&&m.quit==null&&!op&&now-m.seen>15000){ m.gone=true; rerender(); return; }
   if(lag!==m.lag){ m.lag=lag; rerender(); }
@@ -2252,7 +2508,7 @@ async function accSetNick(v){
   const i=document.getElementById('onick'); if(i) i.value=n;
   if(ACC.kind==='firebase'&&ACC.uid){ const {fs,db}=ACC.fb, ref=fs.doc(db,'players',ACC.uid);
     try{ await fs.runTransaction(db,async tx=>{ const s=await tx.get(ref); if(s.exists()) tx.update(ref,{name:n}); }); }catch(e){ console.error(e); } }
-  if(m) m.textContent=t('nickSaved'); renderAcct(); renderBoard(); renderOBoard();
+  inboxSync(); if(m) m.textContent=t('nickSaved'); renderAcct(); renderBoard(); renderOBoard();
 }
 // Segnalazione di un nome (lo sviluppatore le legge nella console di Firebase, raccolta reports)
 async function accReport(uid,name,ctx){
@@ -2269,7 +2525,7 @@ async function accDelete(){
     try{ await auth.reauthenticateWithPopup(u,new auth.GoogleAuthProvider()); }catch(e){ if(e&&e.code==='auth/popup-closed-by-user'){ showProfile(u.uid,true); return; } }
     await fs.deleteDoc(fs.doc(db,'players',u.uid));
     await auth.deleteUser(u);
-    try{ localStorage.removeItem('sdp-nick'); }catch(e){} NICK='';
+    try{ localStorage.removeItem('sdp-nick'); }catch(e){} NICK=''; PALS=[]; lsSet('sdp-pals',null); lsSet('sdp-reach',null); inboxSync();
     ACC.view=null; T.innerHTML=`<div class="cover"><h2>${t('delAcc')}</h2><p class="lede">${t('delDone')}</p></div>`;
   }catch(e){ console.error(e); if(box) box.innerHTML=`<p class="msg">${t('delFail')}</p>`; }
 }
@@ -2386,7 +2642,7 @@ async function showProfile(uid,quiet){
     <div class="bhead"><div><div class="eyebrow">${mine?t('myProfile'):t('playerProfile')}</div><h2>${esc(pname)}</h2></div>
       <div class="row">${mine&&ACC.kind==='firebase'?`<button class="btn ghost" id="alogout">${t('logout')}</button>`:''}<button class="btn ghost" id="aclose">${t('close')}</button></div></div>
     ${mine&&ACC.kind==='firebase'?`<div class="row"><label class="label" for="pnick">${t('nickPub')}</label><input class="inp" id="pnick" maxlength="16" autocomplete="off" value="${esc(cleanNick(NICK))}" placeholder="${t('nickPh')}"><button class="btn ghost" id="pnsave">${t('save')}</button><span class="label" id="pnmsg" role="status"></span></div><p class="label">${t('nickRule')}</p>`:''}
-    ${!mine&&ACC.kind==='firebase'?`<div class="row"><button class="btn ghost" id="areport">${t('reportBtn')}</button><span class="label" id="armsg" role="status"></span></div>`:''}
+    ${!mine&&ACC.kind==='firebase'?`<div class="row">${safeNick(d.name||'')&&!d.hidden?`<button class="btn" id="achal">${t('frChallenge')}</button>`:''}<button class="btn ghost" id="areport">${t('reportBtn')}</button><span class="label" id="armsg" role="status"></span></div>`:''}
     <div style="display:flex;flex-direction:column;gap:10px;max-width:560px"><span class="eyebrow">${t('vsCpu')}</span>${srow(cpu.pts||0,crank,ctot.w,t('winsN'))}${gtab(cpu.games,Object.keys(GNAMES))}</div>
     ${mine?`<p class="label">${ACC.kind==='claude'?t('profClaude'):t('profFb')} <a href="https://nmammo.github.io/sala-delle-prove/privacy.html" target="_blank" rel="noopener">${t('privacy')}</a></p>`:''}
     ${mine&&ACC.kind==='firebase'?`<div class="row" id="adelbox"><button class="btn ghost" id="adel">${t('delAcc')}</button></div>`:''}
@@ -2394,6 +2650,7 @@ async function showProfile(uid,quiet){
   const c=$('#aclose'); if(c) c.onclick=()=>{ACC.view=null;T.innerHTML='';reAct();};
   const lo=$('#alogout'); if(lo) lo.onclick=async()=>{await accSignOut();ACC.view=null;T.innerHTML='';reAct();};
   const ns=$('#pnsave'); if(ns) ns.onclick=()=>accSetNick($('#pnick').value);
+  const ch=$('#achal'); if(ch) ch.onclick=()=>{ ACC.view=null; onlineIntro(ACTIVE||'rib'); $('#frname').value=safeNick(d.name); $('#frname').focus({preventScroll:true}); };
   const rp=$('#areport'); if(rp) rp.onclick=async()=>{ const m=$('#armsg'); if(!ACC.uid){ m.textContent=t('reportLogin'); return; } rp.disabled=true; m.textContent=t(await accReport(uid,d.name||'','profile')?'reportDone':'reportFail'); };
   const dl=$('#adel'); if(dl) dl.onclick=()=>{ const box=$('#adelbox'); box.innerHTML=`<p class="msg" style="flex-basis:100%">${t('delAsk')}</p><button class="btn" id="adelok">${t('delYes')}</button><button class="btn ghost" id="adelno">${t('cancel')}</button>`; $('#adelno').onclick=()=>showProfile(uid,true); $('#adelok').onclick=accDelete; };
   if(!quiet) T.scrollIntoView({behavior:'smooth',block:'start'});
@@ -2423,6 +2680,8 @@ function setLang(l){
   [G,F,C,M].forEach(o=>{if(o) o.names=pn(o.mode);});
   if(ACC.view&&T.querySelector('#aclose')){applyStatic();renderBoard();accRefresh();return;}
   renderAcct(); renderOBoard();
+  renderAsk();
+  if(FS){applyStatic();renderFS();renderBoard();return;}
   if(MM){applyStatic();renderSearch();renderBoard();return;}
   if(OSCR&&!onObj()){applyStatic();onlineIntro(OSCR);renderBoard();return;}
   applyStatic();
@@ -2450,6 +2709,7 @@ if(!window.claude&&window.history&&history.pushState){
 }
 applyStatic();
 render();
+friendBoot();
 })();
 </script>
 
