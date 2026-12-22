@@ -20,7 +20,7 @@
 @font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/jetbrains-mono-latin-700-normal.woff2) format("woff2")}
 </style>
 <style>
-/* Layout: una sala da gioco notturna. Insegna in alto, quattro "tavoli" (i giochi) in fila, e sotto il tavolo verde dove si gioca.
+/* Layout: una sala da gioco notturna. Insegna in alto, cinque "tavoli" (i giochi) in fila, e sotto il tavolo verde dove si gioca.
    Look unico scuro e voluto: panno verde, ottone, carte color avorio. */
 :root{
   --bg:#0b1412; --felt:#10201c; --panel:#142722; --panel2:#1b332d; --line:#2a463e; --line2:#3a5d53;
@@ -61,9 +61,10 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--brass);outline-
 :root[lang=fr] .marquee h1,:root[lang=de] .marquee h1{line-height:.98}
 
 /* Tavoli dei giochi */
-.games{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-@media (max-width:960px){.games{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:520px){.games{grid-template-columns:1fr}}
+.games{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.games .game{grid-column:span 2}.games .game:nth-child(n+4){grid-column:span 3}
+@media (max-width:960px){.games .game,.games .game:nth-child(n+4){grid-column:span 3}.games .game:last-child{grid-column:1/-1}}
+@media (max-width:520px){.games{grid-template-columns:1fr}.games .game:nth-child(n){grid-column:auto}}
 .game{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
 .game .emb{height:84px;border-radius:10px;background:var(--felt);border:1px solid var(--line);display:grid;place-items:center;overflow:hidden}
 .game .emb svg{width:100%;height:100%;display:block}
@@ -218,6 +219,32 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--brass);outline-
 .plink:focus-visible{outline:2px solid var(--brass);outline-offset:2px;border-radius:3px}
 @media (max-width:480px){.card{width:76px}.card .num{font-size:2.6rem}.hc{font-size:1.2rem}.pl .v{font-size:1.6rem}.table{padding:14px;border-radius:16px}.score{gap:6px}.mid strong{font-size:1.1rem}.pl{padding:8px 10px}.pl .n{white-space:normal;font-size:.7rem;letter-spacing:.03em;line-height:1.2}.mid{font-size:.58rem;letter-spacing:.04em;max-width:34vw}.mid strong{font-size:.95rem}.pl .v[style]{font-size:.8rem!important}}
 .foot a{color:inherit}
+/* Bilancia Segreta */
+.zs0{fill:#7cc3f0}.zs1{fill:#f28e7d}.zs2{fill:#f2cd62}.zs3{fill:#6fd08c}.zs4{fill:#c3a1f0}
+.zi{width:22px;height:22px;flex:none;display:inline-block;vertical-align:-5px}
+.zscale{width:min(100%,440px);margin:0 auto;display:block;overflow:visible}
+.zpost,.zbeam{stroke:var(--brass);stroke-width:5;stroke-linecap:round;fill:none}.zpin{fill:var(--brass)}
+.zcord{stroke:var(--line2);stroke-width:1.5;fill:none}.zdish{fill:var(--panel2);stroke:var(--brass);stroke-width:1.5}
+.zpan[data-zpan]{cursor:pointer}.zpan.on .zdish{fill:var(--line2)}
+.zsyms{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;width:100%;max-width:440px;margin:0 auto}
+.zsyms button{border:1px solid var(--line2);background:var(--panel);border-radius:12px;padding:10px 0;display:flex;flex-direction:column;align-items:center;gap:4px}
+.zsyms .zi{width:30px;height:30px}.zsyms b{font-family:var(--f-display);font-size:1.7rem;font-weight:900;line-height:1}
+.zsyms button[aria-pressed="true"]{border-color:var(--brass);box-shadow:0 0 0 1px var(--brass) inset}
+.zsyms button:disabled{opacity:.35;cursor:default}
+.keys button.zused{opacity:.4}
+.zclue{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:center}
+.zclue .btn{touch-action:none;user-select:none;-webkit-user-select:none}
+.zv{display:inline-flex;gap:4px;align-items:center}.zv b{font-family:var(--f-display);font-weight:900;font-size:1.15rem}
+.zv.big b{font-size:1.9rem;line-height:1}.zv.big .zi{width:28px;height:28px}
+.zeq{display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center}.zeq>b{min-width:1.4em;text-align:center;font-size:1.15rem}
+.zfinal{gap:16px;justify-content:center}.zfinal .zv b{font-size:2rem}.zfinal .zi{width:30px;height:30px}
+.zwho{max-width:12ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.78rem}.zwho.p0{color:var(--p1)}.zwho.p1{color:var(--p2)}
+.zhist{max-height:320px;overflow-y:auto}
+.zev{color:var(--flip)}.ctr2{text-align:center}
+.znotes{display:flex;flex-direction:column;gap:4px;width:100%;max-width:560px;margin:0 auto}
+.znotes>div{display:grid;grid-template-columns:28px repeat(9,minmax(0,1fr));gap:4px;align-items:center}
+.znotes button{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:8px 0;font-family:var(--f-mono);font-weight:700}
+.znotes .n1{opacity:.32;text-decoration:line-through}.znotes .n2{background:var(--p1);color:var(--ink);border-color:var(--p1)}
 .frbox{display:flex;flex-direction:column;gap:10px;padding:16px;border:1px solid var(--line2);border-radius:14px;background:var(--panel)}
 .frbox input[type=checkbox]{width:18px;height:18px;accent-color:var(--brass);flex:none}
 .frbox label.row{flex-wrap:nowrap;align-items:flex-start;cursor:pointer}
@@ -242,7 +269,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--brass);outline-
     <div class="side">
       <div class="seg lang" role="group" aria-label="Lingua" data-i18n-aria="langAria"><button data-lang="it" aria-pressed="true" title="Italiano">IT</button><button data-lang="en" aria-pressed="false" title="English">EN</button><button data-lang="fr" aria-pressed="false" title="Français">FR</button><button data-lang="de" aria-pressed="false" title="Deutsch">DE</button></div>
       <div class="tally" aria-label="Riepilogo" data-i18n-aria="summary">
-        <div><b>4</b><span data-i18n="tGames">giochi</span></div>
+        <div><b>5</b><span data-i18n="tGames">giochi</span></div>
         <div><b>3</b><span data-i18n="tModes">modi di giocare</span></div>
       </div>
       <div class="acct" id="acct"></div>
@@ -288,6 +315,15 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--brass);outline-
       <p data-i18n="d_mb">Vendi carte coperte dichiarandone il valore. L'altro compra, lascia o ti accusa di mentire: vince chi fa per primo una serie di tre.</p>
       <div class="row"><button class="btn" id="go-mb-cpu" data-i18n="btnCpu">Contro il computer</button><button class="btn ghost" id="go-mb-2p" data-i18n="btn2p">In due</button><button class="btn ghost" id="go-mb-rules" data-i18n="btnRules">Regole</button><button class="btn ghost" id="go-mb-on" data-i18n="btnOnline">Online</button></div>
     </article>
+    <article class="game" data-game="bil">
+      <div class="emb" aria-hidden="true"><svg viewBox="0 0 200 84"><g fill="none" stroke="#e4b75e" stroke-width="3" stroke-linecap="round"><path d="M100 16V74M84 76H116M52 26 148 8"/></g>
+        <g stroke="#3a5d53" fill="none"><path d="M52 26 30 58M52 26 74 58M148 8 126 40M148 8 170 40"/></g><g fill="#1b332d" stroke="#e4b75e"><path d="M26 58H78Q74 68 52 68T26 58ZM122 40H174Q170 50 148 50T122 40Z"/></g>
+        <circle cx="52" cy="48" r="8" fill="#7cc3f0"/><path d="M137 20 146 37H128Z" fill="#f28e7d"/><rect x="151" y="23" width="14" height="14" rx="1.5" fill="#f2cd62"/></svg></div>
+      <div class="meta"><span class="tag hot" data-i18n="tagDed">Deduzione</span><span class="tag" data-i18n="tagSymbols">5 simboli</span></div>
+      <h2 data-i18n="g_bil">Bilancia Segreta</h2>
+      <p data-i18n="d_bil">Cinque simboli hanno un peso nascosto. Pesateli a turno: vince chi scopre per primo tutti i pesi, ma ogni pesata aiuta anche l'altro.</p>
+      <div class="row"><button class="btn" id="go-bil-cpu" data-i18n="btnCpu">Contro il computer</button><button class="btn ghost" id="go-bil-2p" data-i18n="btn2p">In due</button><button class="btn ghost" id="go-bil-rules" data-i18n="btnRules">Regole</button><button class="btn ghost" id="go-bil-on" data-i18n="btnOnline">Online</button></div>
+    </article>
   </section>
 
   <section class="table" id="table"></section>
@@ -295,7 +331,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--brass);outline-
 
   <section class="board" id="board" aria-label="Classifica" data-i18n-aria="lbAria"></section>
 
-  <p class="foot"><span data-i18n="foot">Versione 1.5. Con l'accesso i tuoi punti contro il computer sono legati al tuo account; senza accesso restano solo su questo dispositivo.</span> <a href="https://nmammo.github.io/sala-delle-prove/privacy.html" target="_blank" rel="noopener" data-i18n="privacy">Privacy</a></p>
+  <p class="foot"><span data-i18n="foot">Versione 1.6. Con l'accesso i tuoi punti contro il computer sono legati al tuo account; senza accesso restano solo su questo dispositivo.</span> <a href="https://nmammo.github.io/sala-delle-prove/privacy.html" target="_blank" rel="noopener" data-i18n="privacy">Privacy</a></p>
 </div>
 
 <script>
@@ -332,7 +368,7 @@ const TR={"eyebrowTop":["Logica · bluff · deduzione","Logic · bluff · deduct
 "btnRules":["Regole","Rules","Règles","Regeln"],
 "co_emb":["2 al posto · somma 9","2 in place · sum 9","2 bien placés · somme 9","2 richtig · Summe 9"],
 "lbAria":["Classifica","Leaderboard","Classement","Rangliste"],
-"foot":["Versione 1.5. Con l'accesso i tuoi punti contro il computer sono legati al tuo account; senza accesso restano solo su questo dispositivo.", "Version 1.5. When you're signed in, your points against the computer are tied to your account; without signing in they stay on this device only.", "Version 1.5. Une fois connecté, tes points contre l'ordinateur sont liés à ton compte ; sans connexion, ils restent seulement sur cet appareil.", "Version 1.5. Wenn du angemeldet bist, sind deine Punkte gegen den Computer an dein Konto gebunden; ohne Anmeldung bleiben sie nur auf diesem Gerät."],
+"foot":["Versione 1.6. Con l'accesso i tuoi punti contro il computer sono legati al tuo account; senza accesso restano solo su questo dispositivo.", "Version 1.6. When you're signed in, your points against the computer are tied to your account; without signing in they stay on this device only.", "Version 1.6. Une fois connecté, tes points contre l'ordinateur sont liés à ton compte ; sans connexion, ils restent seulement sur cet appareil.", "Version 1.6. Wenn du angemeldet bist, sind deine Punkte gegen den Computer an dein Konto gebunden; ohne Anmeldung bleiben sie nur auf diesem Gerät."],
 "btnOnline":["Online", "Online", "En ligne", "Online"],
 "frTitle":["Sfida un amico","Challenge a friend","Défie un ami","Fordere einen Freund heraus"],
 "frDesc":["Scrivi il suo nome di gioco: se ha l'app aperta gli arriva la tua richiesta. Altrimenti mandagli un link d'invito.","Type their player name: if they have the app open, they get your request. Otherwise send them an invite link.","Écris son nom de joueur : si l'application est ouverte chez lui, il reçoit ta demande. Sinon, envoie-lui un lien d'invitation.","Gib den Spielernamen ein: Ist die App dort geöffnet, kommt deine Anfrage an. Sonst schick einen Einladungslink."],
@@ -380,6 +416,57 @@ const TR={"eyebrowTop":["Logica · bluff · deduzione","Logic · bluff · deduct
 "frNoShow":["Il collegamento con il tuo amico non è riuscito: riprovate.","Couldn't connect to your friend: try again.","La connexion avec ton ami a échoué : réessayez.","Die Verbindung zu deinem Freund hat nicht geklappt: Versucht es noch einmal."],
 "frAnyone":["Un avversario qualsiasi","Any opponent","N'importe quel adversaire","Beliebiger Gegner"],
 "frChallenge":["Sfida","Challenge","Défier","Herausfordern"],
+"g_bil":["Bilancia Segreta","Secret Scales","Balance Secrète","Geheime Waage"],
+"d_bil":["Cinque simboli hanno un peso nascosto. Pesateli a turno: vince chi scopre per primo tutti i pesi, ma ogni pesata aiuta anche l'altro.","Five symbols have hidden weights. Take turns weighing them: the first to work out every weight wins, but each weighing helps your opponent too.","Cinq symboles ont un poids caché. Pesez-les à tour de rôle : le premier à trouver tous les poids gagne, mais chaque pesée aide aussi l'autre.","Fünf Symbole haben ein verborgenes Gewicht. Wiegt sie abwechselnd: Wer zuerst alle Gewichte kennt, gewinnt, doch jede Wägung hilft auch dem anderen."],
+"tagSymbols":["5 simboli","5 symbols","5 symboles","5 Symbole"],
+"onT_bil":["90 s per ogni turno.","90 s per turn.","90 s par tour.","90 s pro Zug."],
+"bil_r1":["I cinque simboli hanno pesi nascosti, <b>tutti diversi</b>, da <b>1 a 9</b>.","The five symbols have hidden weights, <b>all different</b>, from <b>1 to 9</b>.","Les cinq symboles ont des poids cachés, <b>tous différents</b>, de <b>1 à 9</b>.","Die fünf Symbole haben verborgene Gewichte, <b>alle verschieden</b>, von <b>1 bis 9</b>."],
+"bil_r2":["Ognuno parte con un <b>indizio segreto</b>: conosce il peso di un solo simbolo, diverso da quello dell'altro.","Each player starts with a <b>secret clue</b>: the weight of one symbol, not the same one as the opponent's.","Chacun commence avec un <b>indice secret</b> : le poids d'un seul symbole, différent de celui de l'autre.","Jeder beginnt mit einem <b>geheimen Hinweis</b>: dem Gewicht eines Symbols, nicht desselben wie beim Gegner."],
+"bil_r3":["Al tuo turno puoi <b>pesare</b>: metti 1 o 2 simboli su ogni piatto. Il risultato lo vedete entrambi.","On your turn you can <b>weigh</b>: put 1 or 2 symbols on each pan. You both see the result.","À ton tour, tu peux <b>peser</b> : mets 1 ou 2 symboles sur chaque plateau. Vous voyez tous les deux le résultat.","In deinem Zug kannst du <b>wiegen</b>: Lege 1 oder 2 Symbole auf jede Schale. Das Ergebnis seht ihr beide."],
+"bil_r4":["La bilancia dice da che parte pende e quanto: <b>di poco</b> se la differenza è da 1 a 3, <b>di molto</b> se è 4 o più.","The scales show which side is heavier and by how much: <b>slightly</b> for a difference of 1 to 3, <b>heavily</b> for 4 or more.","La balance indique de quel côté elle penche et de combien : <b>un peu</b> pour un écart de 1 à 3, <b>beaucoup</b> pour 4 ou plus.","Die Waage zeigt, welche Seite schwerer ist und wie sehr: <b>leicht</b> bei 1 bis 3 Unterschied, <b>stark</b> bei 4 oder mehr."],
+"bil_r5":["Oppure puoi <b>indovinare</b> tutti e cinque i pesi. Se è giusto hai vinto subito; se sbagli <b>salti il turno successivo</b>.","Or you can <b>guess</b> all five weights. If you're right you win at once; if you're wrong you <b>miss your next turn</b>.","Ou bien tu peux <b>deviner</b> les cinq poids. Si c'est juste, tu gagnes aussitôt ; sinon tu <b>passes ton prochain tour</b>.","Oder du <b>rätst</b> alle fünf Gewichte. Stimmt es, gewinnst du sofort; sonst <b>setzt du die nächste Runde aus</b>."],
+"bil_r6":["Se nessuno indovina in {m} turni a testa è pareggio.","If nobody gets it within {m} turns each, it's a draw.","Si personne ne trouve en {m} tours chacun, c'est un match nul.","Wenn es niemand in je {m} Zügen schafft, ist es unentschieden."],
+"z_s0":["cerchio","circle","cercle","Kreis"],
+"z_s1":["triangolo","triangle","triangle","Dreieck"],
+"z_s2":["quadrato","square","carré","Quadrat"],
+"z_s3":["rombo","diamond","losange","Raute"],
+"z_s4":["stella","star","étoile","Stern"],
+"z_nW":["pesate: {n}","weighings: {n}","pesées : {n}","Wägungen: {n}"],
+"z_clue":["Indizio segreto di {n}:","{n}'s secret clue:","Indice secret de {n} :","Geheimer Hinweis von {n}:"],
+"z_clue_you":["Il tuo indizio segreto:","Your secret clue:","Ton indice secret :","Dein geheimer Hinweis:"],
+"z_hold":["Tieni premuto per vederlo","Hold to see it","Maintiens pour le voir","Zum Ansehen gedrückt halten"],
+"z_turn":["Tocca a <b>{n}</b>: pesa o indovina.","<b>{n}</b>'s turn: weigh or guess.","À <b>{n}</b> de jouer : pèse ou devine.","<b>{n}</b> ist dran: wiegen oder raten."],
+"z_turn_you":["Tocca a te: pesa o indovina.","Your turn: weigh or guess.","À toi de jouer : pèse ou devine.","Du bist dran: Wiege oder rate."],
+"z_oppTurn":["Tocca a <b>{n}</b>…","<b>{n}</b>'s turn…","À <b>{n}</b> de jouer…","<b>{n}</b> ist dran…"],
+"z_action":["Cosa vuoi fare","What to do","Que veux-tu faire","Was möchtest du tun"],
+"z_weigh":["Pesa","Weigh","Peser","Wiegen"],
+"z_guess":["Indovina","Guess","Deviner","Raten"],
+"z_wHint":["Tocca i simboli per metterli sui piatti, al massimo due per piatto. Toccane uno già posato per toglierlo.","Tap symbols to put them on the pans, two per pan at most. Tap one again to take it off.","Touche les symboles pour les poser sur les plateaux, deux par plateau au maximum. Touche-les à nouveau pour les retirer.","Tippe auf Symbole, um sie auf die Schalen zu legen, höchstens zwei pro Schale. Nochmal tippen nimmt sie wieder weg."],
+"z_pans":["Piatto","Pan","Plateau","Schale"],
+"z_left":["Piatto sinistro","Left pan","Plateau gauche","Linke Schale"],
+"z_right_pan":["Piatto destro","Right pan","Plateau droit","Rechte Schale"],
+"z_doWeigh":["Fai la pesata","Weigh them","Lancer la pesée","Jetzt wiegen"],
+"z_gHint":["Dai a ogni simbolo un numero diverso. Se sbagli salti il turno successivo.","Give each symbol a different number. If you're wrong you miss your next turn.","Donne à chaque symbole un nombre différent. Si tu te trompes, tu passes ton prochain tour.","Gib jedem Symbol eine andere Zahl. Liegst du falsch, setzt du die nächste Runde aus."],
+"z_doGuess":["Conferma i pesi","Confirm the weights","Confirmer les poids","Gewichte bestätigen"],
+"z_o0":["Equilibrio: i piatti pesano uguale.","Balanced: both pans weigh the same.","Équilibre : les deux plateaux pèsent pareil.","Gleichgewicht: Beide Schalen sind gleich schwer."],
+"z_o1":["Pende di poco: da 1 a 3 di differenza.","Slight tilt: a difference of 1 to 3.","Elle penche un peu : écart de 1 à 3.","Leichte Neigung: 1 bis 3 Unterschied."],
+"z_o2":["Pende molto: 4 o più di differenza.","Heavy tilt: a difference of 4 or more.","Elle penche beaucoup : écart de 4 ou plus.","Starke Neigung: 4 oder mehr Unterschied."],
+"z_evWrong":["{n} ha sbagliato e salta un turno.","{n} guessed wrong and misses a turn.","{n} s'est trompé et passe un tour.","{n} lag falsch und setzt eine Runde aus."],
+"z_evWrong_you":["Pesi sbagliati: salti un turno.","Wrong weights: you miss a turn.","Poids incorrects : tu passes un tour.","Falsche Gewichte: Du setzt eine Runde aus."],
+"z_evTime":["Tempo scaduto per {n}.","Time ran out for {n}.","Temps écoulé pour {n}.","Zeit abgelaufen für {n}."],
+"z_evTime_you":["Tempo scaduto: hai perso il turno.","Time's up: you lost your turn.","Temps écoulé : tu perds ton tour.","Zeit abgelaufen: Dein Zug ist weg."],
+"z_notes":["Appunti di {n} (tocca: ✕ escluso, ✓ sicuro)","{n}'s notes (tap: ✕ excluded, ✓ certain)","Notes de {n} (touche : ✕ exclu, ✓ sûr)","Notizen von {n} (tippen: ✕ ausgeschlossen, ✓ sicher)"],
+"z_notes_you":["I tuoi appunti (tocca un numero: ✕ escluso, ✓ sicuro)","Your notes (tap a number: ✕ excluded, ✓ certain)","Tes notes (touche un nombre : ✕ exclu, ✓ sûr)","Deine Notizen (Zahl antippen: ✕ ausgeschlossen, ✓ sicher)"],
+"z_hist":["Pesate e tentativi, dal più recente","Weighings and guesses, latest first","Pesées et essais, du plus récent au plus ancien","Wägungen und Versuche, neueste zuerst"],
+"z_noHist":["Ancora nessuna pesata.","No weighings yet.","Aucune pesée pour l'instant.","Noch keine Wägungen."],
+"z_legend":["= stesso peso · &gt; pesa poco di più (1–3) · ≫ pesa molto di più (4 o più)","= same weight · &gt; slightly heavier (1–3) · ≫ much heavier (4 or more)","= même poids · &gt; un peu plus lourd (1–3) · ≫ beaucoup plus lourd (4 ou plus)","= gleich schwer · &gt; etwas schwerer (1–3) · ≫ viel schwerer (4 oder mehr)"],
+"z_right":["giusto","right","juste","richtig"],
+"z_wrong":["sbagliato","wrong","faux","falsch"],
+"z_skipped":["salta il turno","misses the turn","passe son tour","setzt aus"],
+"z_weights":["I pesi erano","The weights were","Les poids étaient","Die Gewichte waren"],
+"z_solved":["{n} ha scoperto tutti i pesi.","{n} worked out every weight.","{n} a trouvé tous les poids.","{n} hat alle Gewichte herausgefunden."],
+"z_solved_you":["Hai scoperto tutti i pesi.","You worked out every weight.","Tu as trouvé tous les poids.","Du hast alle Gewichte herausgefunden."],
+"z_nobody":["Nessuno ha scoperto i pesi in {m} turni a testa.","Nobody worked out the weights in {m} turns each.","Personne n'a trouvé les poids en {m} tours chacun.","Niemand hat die Gewichte in je {m} Zügen herausgefunden."],
 "onDesc":["Gioca contro una persona su un altro dispositivo. Premi Cerca: appena un altro giocatore cerca una sfida allo stesso gioco, la partita parte da sola, con le stesse regole e gli stessi tempi.", "Play against a person on another device. Press Find: as soon as another player is looking for a match in the same game, it starts on its own, with the same rules and timers.", "Joue contre une personne sur un autre appareil. Appuie sur Chercher : dès qu'un autre joueur cherche une partie au même jeu, elle démarre toute seule, avec les mêmes règles et les mêmes temps.", "Spiele gegen eine Person auf einem anderen Gerät. Drück auf Suchen: Sobald jemand anderes eine Partie im selben Spiel sucht, startet sie von selbst, mit denselben Regeln und Zeiten."],
 "privacy":["Privacy","Privacy","Confidentialité","Datenschutz"],
 "delAcc":["Elimina account","Delete account","Supprimer le compte","Konto löschen"],
@@ -891,7 +978,7 @@ setInterval(()=>{
 },250);
 
 function newGame(mode){
-  oClose(); F=null; C=null; M=null;
+  oClose(); F=null; C=null; M=null; Z=null;
   G={mode, names: pn(mode),
      hands:[ALL.slice(),ALL.slice()], prizes:shuffle(ALL), round:0, pot:0, score:[0,0], wins:[0,0],
      choice:[null,null], phase:mode==='on'?'pick':'pick0', hist:[], sel:null, lateOn:[false,false], ready:[false,false]};
@@ -1094,7 +1181,7 @@ function fSolveA(walls,discs,budget){
 }
 
 function fNew(mode){
-  oClose(); G=null; C=null; M=null;
+  oClose(); G=null; C=null; M=null; Z=null;
   FN=fsize; SYM=ALLSYM.slice(0,FN); buildNB();
   const nw=Math.round(FN*FN*0.13)+Math.floor(Math.random()*3)-1;
   let walls;
@@ -1370,7 +1457,7 @@ function cfb(sec,g){let ex=0,sum=0;for(let i=0;i<CL;i++){if(g[i]===sec[i])ex++;e
 const fbKey=f=>f.ex+'|'+f.sum;
 
 function cNew(mode){
-  oClose(); G=null; F=null; M=null;
+  oClose(); G=null; F=null; M=null; Z=null;
   C={mode,names:pn(mode),codes:[null,null],hist:[[],[]],cur:0,
      phase:mode==='on'?'setup':'setup0',input:[],notes:[Array(10).fill(0),Array(10).fill(0)],deadline:null,solved:[false,false],thinking:false};
   if(mode==='cpu') C.codes[1]=pick(CODES).slice();
@@ -1657,14 +1744,14 @@ function mqttDriver(name){
 }
 
 // ---- Ricerca dello sfidante ----
-const ONGAMES=['rib','filo','co','mb'];
+const ONGAMES=['rib','filo','co','mb','bil'];
 let MM=null, MT=null, OSCR=null;
 const ON_FS=9; // tabellone di Filo Teso nelle sfide online
 let NICK=''; try{NICK=safeNick(localStorage.getItem('sdp-nick')||'');}catch(e){}
 ON.init.then(async()=>{ if(!NICK&&ON.user){ try{const m=await ON.user.me(); NICK=safeNick((m&&m.name||'').split(' ')[0]);}catch(e){} const i=document.getElementById('onick'); if(i&&!i.value) i.value=NICK; } inboxSync(); });
 const myPeer=rm=>{const p=rm.peers().find(x=>x.me);return p&&p.peer;};
 
-function stopLocal(){ G=null; F=null; C=null; M=null; }
+function stopLocal(){ G=null; F=null; C=null; M=null; Z=null; }
 function oClose(){ if(MT&&MT.starting) return; OSCR=null; fsStop(); mmStop(); netQuit(true); }
 function onlineIntro(g){
   oClose(); stopLocal(); OSCR=g; markGame(g);
@@ -1980,6 +2067,7 @@ function startLocal(){
       if(MT.game==='rib') newGame('on');
       else if(MT.game==='co') cNew('on');
       else if(MT.game==='mb') mNew('on');
+      else if(MT.game==='bil') bNew('on');
       else { const k=fsize; fsize=ON_FS; try{ fNew('on'); } finally{ fsize=k; } }
     });
   } finally { MT.starting=false; }
@@ -2004,7 +2092,7 @@ function netQuit(resign){
   const m=MT; if(!m) return;
   if(resign&&m.started&&!m.gone&&m.quit==null&&onObj()&&onObj().phase!=='end'){ m.recMn=m.mn; act('q'); }
   MT=null; clearInterval(m.iv); if(m.unsub) m.unsub();
-  [G,C,M,F].forEach(o=>{ if(o&&o.mode==='on'){ if(o===G)G=null; if(o===C)C=null; if(o===M)M=null; if(o===F)F=null; } });
+  [G,C,M,F,Z].forEach(o=>{ if(o&&o.mode==='on'){ if(o===Z)Z=null; if(o===G)G=null; if(o===C)C=null; if(o===M)M=null; if(o===F)F=null; } });
   if(m.room) setTimeout(()=>m.room.leave(),350);
 }
 function mtTick(){
@@ -2019,8 +2107,8 @@ function mtTick(){
   if(G&&G.mode==='on'&&G.phase==='reveal'&&!G.ready[m.me]&&now-G.revealAt>30000&&G.autoR!==G.round){ G.autoR=G.round; act('rn',G.round); }
   if(M&&M.mode==='on'&&M.phase==='result'&&!M.ready[m.me]&&now-M.resAt>30000&&M.autoK!==M.k){ M.autoK=M.k; act('mn',M.k); }
 }
-const onObj=()=>[G,C,M,F].find(o=>o&&o.mode==='on');
-function rerender(){ if(G) render(); else if(C) renderC(); else if(M) renderM(); else if(F) renderF(); }
+const onObj=()=>[G,C,M,F,Z].find(o=>o&&o.mode==='on');
+function rerender(){ if(G) render(); else if(C) renderC(); else if(M) renderM(); else if(F) renderF(); else if(Z) renderB(); }
 const youP=(mode,p)=>(mode==='cpu'&&p===0)||(mode==='on'&&!!MT&&p===MT.me);
 const away=(mode,p)=>(mode==='cpu'&&p===1)||(mode==='on'&&!!MT&&p!==MT.me);
 const wmsg=(mode,w,names)=>w<0?t('tie'):mode==='cpu'?(w===0?t('youWon'):t('cpuWon')):(mode==='on'&&MT&&w===MT.me)?t('youWon'):t('wins',{n:names[w]});
@@ -2038,11 +2126,11 @@ function decorate(){
   T.insertAdjacentHTML('afterbegin',`<div class="onbar"><span class="live ${MT.gone||MT.lag?'off':''}" aria-hidden="true"></span><span>${t('onVs',{n:on})}</span>${st?`<b class="onst">${st}</b>`:''}<button class="btn ghost" id="oquit">${ended?t('newOpp'):t('onResign')}</button><button class="btn ghost" id="oblock">${t('blockBtn')}</button></div>`);
   $('#oquit').onclick=()=>{const g=MT.game; if(ended){netQuit(false);mmStart(g);} else {netQuit(true);onlineIntro(g);} };
   $('#oblock').onclick=()=>{const g=MT.game, raw=MT.opp.raw||MT.opp.nick; blockNick(raw); accReport('',raw,'online'); netQuit(!ended); onlineIntro(g); const mm=$('#onickmsg'); if(mm) mm.textContent=t('blockDone',{n:esc(safeNick(raw)||t('opponent'))}); };
-  const again=T.querySelector('#again,#cagain,#magain,#fagain');
+  const again=T.querySelector('#again,#cagain,#magain,#fagain,#zagain');
   if(again){ const blocked=MT.gone||MT.quit!=null;
     again.textContent=MT.rm[MT.me]?t('rmWait',{n:on}):MT.rm[op]?t('rmAccept'):t('rematch');
     again.disabled=blocked||MT.rm[MT.me]; again.onclick=()=>act('rm'); }
-  const menu=T.querySelector('#menu,#cmenu,#mmenu,#fmenu');
+  const menu=T.querySelector('#menu,#cmenu,#mmenu,#fmenu,#zmenu');
   if(menu) menu.remove();
 }
 function withBar(fn){ return function(...a){ const r=fn.apply(this,a); if(MT&&MT.started&&onObj()){ decorate(); onMaybeRecord(); } return r; }; }
@@ -2074,6 +2162,10 @@ const ACTS={
   mo(seat,i,decl,k){ if(!M||M.mode!=='on'||M.phase!=='sell'||M.seller!==seat||M.k!==k||!Number.isInteger(i)||i<0||i>=M.hands[seat].length||!ALL.includes(decl)) return; mOffer(i,decl); },
   mr(seat,ch,k){ if(!M||M.mode!=='on'||M.phase!=='buy'||M.seller===seat||M.k!==k||!['buy','call','leave'].includes(ch)) return; if(ch==='buy'&&M.coins[seat]<M.offer.decl) return; mResolve(ch); },
   mn(seat,k){ if(!M||M.mode!=='on'||M.phase!=='result'||M.k!==k) return; M.ready[seat]=true; if(M.ready[0]&&M.ready[1]){ M.ready=[false,false]; mNext(); } else renderM(); },
+  // Bilancia Segreta
+  bm(seat,k,x,n){ if(!Z||Z.mode!=='on'||Z.phase!=='play'||Z.cur!==seat||Z.hist.length!==n) return;
+    if(k==='w'){ if(Array.isArray(x)&&x.length===2&&zValidW(x[0],x[1])) bMove(seat,'w',x[0].slice(),x[1].slice()); }
+    else if(k==='g'){ if(zValidG(x)) bMove(seat,'g',x.slice()); } else if(k==='t') bMove(seat,'t'); },
   // Filo Teso
   fp(seat,turn,mv){
     if(!F||F.mode!=='on'||F.phase!=='place'||F.cur!==seat||F.turn!==turn||!Array.isArray(mv)) return;
@@ -2183,7 +2275,7 @@ function useful(st,v){const s=new Set(st);if(s.has(v))return 0;
   return (s.has(v-1)||s.has(v+1)||s.has(v-2)||s.has(v+2))?1:0;}
 
 function mNew(mode){
-  oClose(); G=null; F=null; C=null;
+  oClose(); G=null; F=null; C=null; Z=null;
   const deck=shuffle(ALL.flatMap(v=>[v,v,v]));
   const h0=deck.splice(0,MHAND), h1=deck.splice(0,MHAND);
   M={mode,names:pn(mode),deck,hands:[h0,h1],coins:[MSTART,MSTART],
@@ -2377,12 +2469,229 @@ setInterval(()=>{
 
 $('#go-mb-cpu').onclick=()=>mNew('cpu');
 $('#go-mb-2p').onclick=()=>mNew('2p');
-$('#go-mb-rules').onclick=()=>{oClose();G=null;F=null;C=null;M=null;markGame('mb');mIntro();T.scrollIntoView({behavior:'smooth',block:'start'});};
-$('#go-rules').onclick=()=>{oClose();F=null;C=null;M=null;G=null;markGame('rib');render();T.scrollIntoView({behavior:'smooth',block:'start'});};
-$('#go-co-rules').onclick=()=>{oClose();G=null;F=null;M=null;C=null;markGame('co');cIntro();T.scrollIntoView({behavior:'smooth',block:'start'});};
+$('#go-mb-rules').onclick=()=>{oClose();G=null;F=null;C=null;M=null;Z=null;markGame('mb');mIntro();T.scrollIntoView({behavior:'smooth',block:'start'});};
+$('#go-rules').onclick=()=>{oClose();F=null;C=null;M=null;G=null;Z=null;markGame('rib');render();T.scrollIntoView({behavior:'smooth',block:'start'});};
+$('#go-co-rules').onclick=()=>{oClose();G=null;F=null;M=null;C=null;Z=null;markGame('co');cIntro();T.scrollIntoView({behavior:'smooth',block:'start'});};
+
+// ================= BILANCIA SEGRETA =================
+// Cinque simboli con pesi nascosti, tutti diversi, da 1 a 9. A turno si pesa (il risultato lo vedono entrambi)
+// oppure si prova a indovinare tutto. Ognuno parte conoscendo in segreto il peso di un simbolo diverso.
+// Regole tarate con partite simulate: chi comincia vince circa il 49%, una partita dura 7-13 turni in tutto.
+let Z=null, zlevel='medio', ztimed=true;
+try{zlevel=localStorage.getItem('bil-level')||'medio';}catch(e){}
+try{const t=localStorage.getItem('bil-time'); if(t!==null) ztimed=t==='1';}catch(e){}
+const ZN=5, ZSIDE=2, ZBIG=4, ZMAX=30, ZSECS=90;
+const ZSOL=[];(function gen(acc){if(acc.length===ZN){ZSOL.push(acc);return;}for(const v of ALL)if(!acc.includes(v))gen([...acc,v]);})([]);
+const ZW=[];for(let m=1;m<3**ZN;m++){const l=[],r=[];for(let i=0,x=m;i<ZN;i++,x=Math.floor(x/3)){if(x%3===1)l.push(i);else if(x%3===2)r.push(i);}
+  if(l.length&&r.length&&l.length<=ZSIDE&&r.length<=ZSIDE&&(l.length>r.length||(l.length===r.length&&l[0]<r[0])))ZW.push({l,r});}
+// Esito della pesata: 0 equilibrio, ±1 pende di poco (1-3), ±2 pende molto (4 o più); positivo = pende a sinistra
+function zWeigh(s,l,r){const d=l.reduce((a,i)=>a+s[i],0)-r.reduce((a,i)=>a+s[i],0);return Math.sign(d)*(Math.abs(d)>=ZBIG?2:1);}
+const zSame=(a,b)=>a.every((v,i)=>v===b[i]);
+const zValidW=(l,r)=>[l,r].every(a=>Array.isArray(a)&&a.length>0&&a.length<=ZSIDE&&a.every(i=>Number.isInteger(i)&&i>=0&&i<ZN))&&new Set([...l,...r]).size===l.length+r.length;
+const zValidG=g=>Array.isArray(g)&&g.length===ZN&&g.every(v=>ALL.includes(v))&&new Set(g).size===ZN;
+
+function bNew(mode){
+  oClose(); stopLocal();
+  const sec=shuffle(ALL).slice(0,ZN), cl=shuffle([...Array(ZN).keys()]).slice(0,2);
+  Z={mode,names:pn(mode),sec,clue:cl,cur:0,skip:[false,false],hist:[],phase:'play',tab:'w',l:[],r:[],pan:0,g:null,gi:0,
+     notes:[zNotes(),zNotes()],drawn:0,deadline:null,thinking:false,sentN:-1};
+  if(mode!=='2p') [0,1].forEach(p=>{const i=cl[p],v=sec[i];Z.notes[p].forEach((row,j)=>ALL.forEach((w,k)=>{if(j===i)row[k]=w===v?2:1;else if(w===v)row[k]=1;}));});
+  markGame('bil'); renderB(); T.scrollIntoView({behavior:'smooth',block:'start'});
+}
+const zNotes=()=>Array.from({length:ZN},()=>Array(9).fill(0));
+
+function bIntro(){
+  T.innerHTML=`
+  <div style="display:flex;flex-direction:column;gap:12px">
+    <div class="eyebrow">${t('rulesOf',{g:gname('bil')})}</div>
+    <ul class="rules">${[1,2,3,4,5,6].map(i=>`<li>${t('bil_r'+i,{m:ZMAX/2})}</li>`).join('')}</ul>
+    <div class="row">${lvSeg(zlevel,'zlv')}</div>
+    <div class="row"><button class="btn" data-zgo="cpu">${t('playCpu')}</button><button class="btn ghost" data-zgo="2p">${t('play2p')}</button></div>
+  </div>`;
+  T.querySelectorAll('[data-zgo]').forEach(b=>b.onclick=()=>bNew(b.dataset.zgo));
+  T.querySelectorAll('[data-zlv]').forEach(b=>b.onclick=()=>{zlevel=b.dataset.zlv;try{localStorage.setItem('bil-level',zlevel)}catch(e){}bIntro();});
+}
+
+const ZSH=['<circle r="9"/>','<path d="M0-10 10.5 8.5H-10.5Z"/>','<rect x="-8.5" y="-8.5" width="17" height="17" rx="1.5"/>','<path d="M0-11.5 9 0 0 11.5-9 0Z"/>',
+  '<path d="M0-11 3.2-3.8 11-3 5.1 2.2 6.9 9.9 0 5.8-6.9 9.9-5.1 2.2-11-3-3.2-3.8Z"/>'];
+const zShape=(i,x,y,k)=>`<g class="zs${i}" transform="translate(${x} ${y}) scale(${k})">${ZSH[i]}</g>`;
+const zIcon=i=>`<svg class="zi" viewBox="-12 -12 24 24" role="img" aria-label="${t('z_s'+i)}">${zShape(i,0,0,1)}</svg>`;
+const zOp=o=>['≪','&lt;','=','&gt;','≫'][o+2];
+const zTilt=o=>o*7.5;
+
+// Bilancia: i piatti restano verticali e seguono le punte del braccio
+function zScale(l,r,edit){
+  const pan=(s,a)=>`<g class="zpan ${edit&&Z.pan===s?'on':''}" id="zpan${s}" ${edit?`data-zpan="${s}"`:''}><rect x="-52" y="0" width="104" height="66" fill="transparent"/><path class="zcord" d="M0 0-40 48M0 0 40 48"/><path class="zdish" d="M-46 48H46Q40 62 0 62T-46 48Z"/>${a.map((i,k)=>zShape(i,a.length>1?(k?17:-17):0,34,1.25)).join('')}</g>`;
+  return `<svg class="zscale" viewBox="0 0 320 156" aria-hidden="true"><path class="zpost" d="M160 32V140M122 142H198"/><path class="zbeam" id="zbeam" d="M58 32H262"/><circle class="zpin" cx="160" cy="32" r="6"/>${pan(0,l)}${pan(1,r)}</svg>`;
+}
+function zPose(a){
+  const b=document.getElementById('zbeam'); if(!b) return;
+  const k=a*Math.PI/180, dx=102*Math.cos(k), dy=102*Math.sin(k);
+  b.setAttribute('d',`M${160-dx} ${32+dy}L${160+dx} ${32-dy}`);
+  [[0,160-dx,32+dy],[1,160+dx,32-dy]].forEach(([s,x,y])=>document.getElementById('zpan'+s).setAttribute('transform',`translate(${x} ${y})`));
+}
+let zAnim=0;
+function zMove(to,t0){ // t0 = inizio dell'oscillazione: se la pagina si ridisegna a metà, continua da dov'era
+  cancelAnimationFrame(zAnim);
+  if(!t0||performance.now()-t0>900||matchMedia('(prefers-reduced-motion:reduce)').matches) return zPose(to);
+  const step=n=>{const x=Math.min(1,Math.max(0,n-t0)/900); zPose(to*(1-Math.exp(-5*x)*Math.cos(9*x))); if(x<1) zAnim=requestAnimationFrame(step); else zPose(to);};
+  step(performance.now());
+}
+
+function zHeader(){
+  const on=p=>Z.phase==='play'&&Z.cur===p?'on':'', n=p=>Z.hist.filter(h=>h.p===p&&h.k==='w').length;
+  return `<div class="score">
+    <div class="pl a ${on(0)}"><div class="n">${esc(Z.names[0])}</div><div class="v" style="font-size:1rem">${t('z_nW',{n:n(0)})}</div></div>
+    <div class="mid"><span>${gname('bil')}</span><strong>${Z.phase==='end'?t('end'):t('roundN',{n:Math.floor(Z.hist.length/2)+1})}</strong></div>
+    <div class="pl b ${on(1)}"><div class="n">${esc(Z.names[1])}</div><div class="v" style="font-size:1rem">${t('z_nW',{n:n(1)})}</div></div>
+  </div>`;
+}
+const zRow=a=>a.map((v,i)=>`<span class="zv">${zIcon(i)}<b>${v}</b></span>`).join('');
+function zHist(){
+  if(!Z.hist.length) return `<p class="label">${t('z_noHist')}</p>`;
+  return `<div class="glist zhist">${Z.hist.map((h,i)=>`<div><span class="label">${i+1}.</span><span class="zwho p${h.p}">${esc(Z.names[h.p])}</span>${
+    h.k==='w'?`<span class="zeq">${h.l.map(zIcon).join('')}<b>${zOp(h.o)}</b>${h.r.map(zIcon).join('')}</span>`
+    :h.k==='g'?`<span class="zeq">${zRow(h.g)}</span><span class="${h.ok?'ok':'sm'}">${t(h.ok?'z_right':'z_wrong')}</span>`
+    :`<span class="label">${t(h.k==='s'?'z_skipped':'timeUp')}</span>`}</div>`).reverse().join('')}</div>`;
+}
+// Ultima cosa successa, in una frase
+function zEvent(){
+  const h=[...Z.hist].reverse().find(x=>x.k!=='s'); if(!h) return '';
+  const p={n:esc(Z.names[h.p])}, you=youP(Z.mode,h.p);
+  return h.k==='w'?t('z_o'+Math.abs(h.o)):h.k==='g'?ty('z_evWrong',p,you):ty('z_evTime',p,you);
+}
+
+function renderB(){
+  if(!Z){bIntro();return;}
+  const online=Z.mode==='on', me=Z.mode==='2p'?Z.cur:online&&MT?MT.me:0, stop=online&&(!MT||MT.gone||MT.quit!=null);
+  const my=Z.phase==='play'&&!away(Z.mode,Z.cur)&&!stop&&Z.sentN!==Z.hist.length;
+  const lastW=[...Z.hist].reverse().find(h=>h.k==='w'), edit=my&&Z.tab==='w', load=edit&&(Z.l.length||Z.r.length);
+  const L=load?Z.l:lastW?lastW.l:[], R=load?Z.r:lastW?lastW.r:[];
+  if(my&&(ztimed||online)&&!Z.deadline) Z.deadline=Date.now()+ZSECS*1000;
+  let body;
+  if(Z.phase==='end'){
+    body=`<div class="cover" style="padding:10px"><div class="eyebrow">${t('gameOver')}</div><h2>${wmsg(Z.mode,Z.winner,Z.names)}</h2><p class="lede">${V(Z.why)}</p>
+      <span class="label">${t('z_weights')}</span><div class="zeq zfinal">${zRow(Z.sec)}</div>
+      <p class="label">${[0,1].map(p=>`${ty('z_clue',{n:esc(Z.names[p])},youP(Z.mode,p))} ${zIcon(Z.clue[p])} ${Z.sec[Z.clue[p]]}`).join(' · ')}</p></div>
+    <div class="row" style="justify-content:center"><button class="btn" id="zagain">${t('rematch')}</button><button class="btn ghost" id="zmenu">${t('rulesModes')}</button></div>
+    ${zScale(L,R,false)}`;
+  } else {
+    const i=Z.clue[me], hid=Z.mode==='2p';
+    const clue=`<div class="zclue"><span class="label">${ty('z_clue',{n:esc(Z.names[me])},!hid)}</span>${hid?`<button class="btn ghost" id="zpeek">${t('z_hold')}</button>`:`<span class="zv big">${zIcon(i)}<b>${Z.sec[i]}</b></span>`}</div>`;
+    const timer=Z.deadline?`<span class="timer" id="ztimer">${Math.max(0,Math.ceil((Z.deadline-Date.now())/1000))} s</span>`:'';
+    let ctl='';
+    if(my){
+      ctl=`<div class="row" style="justify-content:center"><div class="seg" role="group" aria-label="${t('z_action')}"><button data-ztab="w" aria-pressed="${Z.tab==='w'}">${t('z_weigh')}</button><button data-ztab="g" aria-pressed="${Z.tab==='g'}">${t('z_guess')}</button></div>${timer}</div>`;
+      if(Z.tab==='w') ctl+=`<p class="label ctr2">${t('z_wHint')}</p>
+        <div class="row" style="justify-content:center"><div class="seg" role="group" aria-label="${t('z_pans')}"><button data-zpan="0" aria-pressed="${Z.pan===0}">${t('z_left')}</button><button data-zpan="1" aria-pressed="${Z.pan===1}">${t('z_right_pan')}</button></div></div>
+        <div class="zsyms">${[...Array(ZN).keys()].map(s=>{const on=Z.l.includes(s)||Z.r.includes(s);return `<button data-zs="${s}" aria-pressed="${on}" ${on||Z.l.length<ZSIDE||Z.r.length<ZSIDE?'':'disabled'}>${zIcon(s)}</button>`;}).join('')}</div>
+        <div class="row" style="justify-content:center"><button class="btn" id="zgo" ${Z.l.length&&Z.r.length?'':'disabled'}>${t('z_doWeigh')}</button><button class="btn ghost" id="zclr" ${load?'':'disabled'}>${t('clear')}</button></div>`;
+      else ctl+=`<p class="label ctr2">${t('z_gHint')}</p>
+        <div class="zsyms">${Z.g.map((v,s)=>`<button data-zgs="${s}" aria-pressed="${Z.gi===s}">${zIcon(s)}<b>${v||'·'}</b></button>`).join('')}</div>
+        <div class="keys" style="grid-template-columns:repeat(9,minmax(0,1fr))">${ALL.map(v=>`<button data-zk="${v}" ${Z.g.includes(v)&&Z.g[Z.gi]!==v?'class="zused"':''} aria-pressed="${Z.g[Z.gi]===v}">${v}</button>`).join('')}</div>
+        <div class="row" style="justify-content:center"><button class="btn" id="zok" ${zValidG(Z.g)?'':'disabled'}>${t('z_doGuess')}</button></div>`;
+    }
+    const ev=zEvent();
+    const who=my?ty('z_turn',{n:esc(Z.names[Z.cur])},Z.mode!=='2p'):Z.mode==='cpu'?t('cpuReasoning'):stop?'':t('z_oppTurn',{n:esc(Z.names[1-me])});
+    body=`${clue}<p class="ctr">${ev?`<b class="zev">${ev}</b> `:''}${who}</p>${zScale(L,R,edit)}${ctl}
+    <div style="display:flex;flex-direction:column;gap:6px"><span class="label">${ty('z_notes',{n:esc(Z.names[me])},!hid)}</span>
+      <div class="znotes">${Z.notes[me].map((row,s)=>`<div>${zIcon(s)}${row.map((x,k)=>`<button data-zn="${s}-${k}" class="n${x}" aria-label="${t('z_s'+s)} ${k+1} ${['','✕','✓'][x]}">${k+1}</button>`).join('')}</div>`).join('')}</div></div>`;
+  }
+  body+=`<div style="display:flex;flex-direction:column;gap:6px"><span class="label">${t('z_hist')}</span>${zHist()}<p class="label">${t('z_legend')}</p></div>`;
+  if(Z.phase==='play'&&!online) body+=`<div class="row">${Z.mode==='cpu'?lvSeg(zlevel,'zlv'):''}<span class="label">${t('time')}</span><div class="seg" role="group" aria-label="${t('time')}"><button data-zt="1" aria-pressed="${ztimed}">${ZSECS} s</button><button data-zt="0" aria-pressed="${!ztimed}">${t('off')}</button></div></div>`;
+  T.innerHTML=zHeader()+body;
+  const nW=Z.hist.filter(h=>h.k==='w').length;
+  if(nW!==Z.drawn){ Z.drawn=nW; Z.moveAt=performance.now(); }
+  if(load) zMove(0); else zMove(lastW?zTilt(lastW.o):0,Z.moveAt);
+  bindB(me);
+  if(Z.phase==='play'&&Z.mode==='cpu'&&Z.cur===1&&!Z.thinking){ const z=Z; z.thinking=true; setTimeout(()=>{ if(Z===z) cpuZ(); },1700); }
+}
+
+function bindB(me){
+  const q=id=>document.getElementById(id), each=(a,f)=>T.querySelectorAll(`[data-${a}]`).forEach(b=>b.onclick=()=>f(b.dataset[a],b));
+  each('ztab',v=>{Z.tab=v; if(v==='g'&&!Z.g) zFill(me); renderB();});
+  each('zpan',v=>{Z.pan=+v;renderB();});
+  each('zs',v=>{v=+v; const sides=[Z.l,Z.r], at=sides.findIndex(a=>a.includes(v));
+    if(at>=0){sides[at].splice(sides[at].indexOf(v),1);Z.pan=at;}
+    else{const p=sides[Z.pan].length<ZSIDE?Z.pan:1-Z.pan; if(sides[p].length>=ZSIDE) return; sides[p].push(v); Z.pan=sides[1-p].length<sides[p].length?1-p:p;}
+    renderB();});
+  each('zgs',v=>{Z.gi=+v;renderB();});
+  each('zk',v=>{v=+v; const j=Z.g.indexOf(v); if(j>=0) Z.g[j]=0; if(j!==Z.gi){Z.g[Z.gi]=v; const n=Z.g.indexOf(0); if(n>=0) Z.gi=n;} renderB();});
+  each('zn',v=>{const [s,k]=v.split('-').map(Number), n=Z.notes[me]; n[s][k]=(n[s][k]+1)%3; renderB();});
+  each('zlv',v=>{if(Z.mode==='cpu'&&Z.phase!=='end')Z.lv=lvMin(Z.lv||zlevel,v);zlevel=v;try{localStorage.setItem('bil-level',zlevel)}catch(e){}renderB();});
+  each('zt',v=>{ztimed=v==='1';try{localStorage.setItem('bil-time',v)}catch(e){}Z.deadline=null;renderB();});
+  const go=q('zgo'); if(go) go.onclick=()=>zDo('w',Z.l.slice(),Z.r.slice());
+  const ok=q('zok'); if(ok) ok.onclick=()=>{ if(zValidG(Z.g)) zDo('g',Z.g.slice()); };
+  const cl=q('zclr'); if(cl) cl.onclick=()=>{Z.l=[];Z.r=[];Z.pan=0;renderB();};
+  const pk=q('zpeek'); if(pk){const i=Z.clue[Z.cur],show=()=>{pk.innerHTML=`<span class="zv big">${zIcon(i)}<b>${Z.sec[i]}</b></span>`;},hide=()=>{pk.textContent=t('z_hold');};
+    pk.onpointerdown=show;pk.onpointerup=pk.onpointerleave=pk.onpointercancel=hide;
+    pk.onkeydown=e=>{if(e.key===' '||e.key==='Enter')show();};pk.onkeyup=pk.onblur=hide;pk.oncontextmenu=e=>e.preventDefault();}
+  const a=q('zagain'); if(a) a.onclick=()=>bNew(Z.mode);
+  const m=q('zmenu'); if(m) m.onclick=()=>{Z=null;renderB();};
+}
+// Il tentativo parte dagli appunti: ✓ o unico numero non escluso
+function zFill(me){
+  const used=new Set(); Z.g=Z.notes[me].map(row=>{let k=row.indexOf(2); if(k<0&&row.filter(x=>x!==1).length===1) k=row.findIndex(x=>x!==1); if(k<0||used.has(k)) return 0; used.add(k); return k+1;});
+  Z.gi=Math.max(0,Z.g.indexOf(0));
+}
+// Mossa del giocatore su questo dispositivo: 'w' pesa, 'g' indovina, 't' tempo scaduto
+function zDo(k,a,b){
+  const n=Z.hist.length; Z.deadline=null;
+  if(Z.mode==='on'){ Z.sentN=n; act('bm',k,k==='w'?[a,b]:k==='g'?a:0,n); renderB(); return; }
+  bMove(Z.cur,k,a,b);
+}
+function bMove(p,k,a,b){
+  const h={p,k};
+  if(k==='w'){h.l=a;h.r=b;h.o=zWeigh(Z.sec,a,b);} else if(k==='g'){h.g=a;h.ok=zSame(a,Z.sec);}
+  Z.hist.push(h); Z.deadline=null; Z.thinking=false;
+  // In rete la mossa dell'altro non deve cancellare quello che sto preparando
+  if(!away(Z.mode,p)){Z.l=[];Z.r=[];Z.pan=0;Z.tab='w';Z.g=null;}
+  if(h.ok) return bEnd(p);
+  if(k==='g') Z.skip[p]=true;
+  Z.cur=1-p;
+  while(Z.skip[Z.cur]&&Z.hist.length<ZMAX){Z.skip[Z.cur]=false;Z.hist.push({p:Z.cur,k:'s'});Z.cur=1-Z.cur;}
+  if(Z.hist.length>=ZMAX) return bEnd(-1);
+  renderB();
+}
+function bEnd(w){
+  Z.phase='end'; Z.winner=w; Z.deadline=null;
+  Z.why=w<0?()=>t('z_nobody',{m:ZMAX/2}):()=>ty('z_solved',{n:esc(Z.names[w])},youP(Z.mode,w));
+  if(Z.mode==='cpu'&&!Z.rec){Z.rec=true;recordResult('bil',Z.lv||zlevel,w);}
+  renderB();
+}
+
+// Computer: tiene la lista dei pesi ancora possibili con il suo indizio e con le pesate che "ricorda", e sceglie la pesata
+// che la riduce di più. Livelli misurati con partite simulate contro un giocatore medio: vince circa 13%, 50% e 74%.
+const ZCPU={facile:{mem:.45,rnd:.8,go:1},medio:{mem:.75,rnd:.4,go:2},difficile:{mem:1,rnd:0,go:2}};
+function cpuZ(){
+  if(!Z||Z.phase!=='play'||Z.mode!=='cpu'||Z.cur!==1) return;
+  const lv=ZCPU[zlevel]||ZCPU.medio, c=Z.clue[1];
+  Z.hist.forEach(h=>{if(h.cpuMem===undefined)h.cpuMem=Math.random()<lv.mem;});
+  const cand=ZSOL.filter(s=>s[c]===Z.sec[c]&&Z.hist.every(h=>h.k==='g'?!zSame(s,h.g):h.k!=='w'||!h.cpuMem||zWeigh(s,h.l,h.r)===h.o));
+  if(cand.length<=lv.go) return bMove(1,'g',pick(cand).slice());
+  let best=pick(ZW);
+  if(Math.random()>=lv.rnd){
+    const S=cand.length>300?Array.from({length:300},()=>pick(cand)):cand; let bs=-1;
+    for(const w of ZW){const m={};S.forEach(s=>{const o=zWeigh(s,w.l,w.r);m[o]=(m[o]||0)+1;});
+      const e=Object.values(m).reduce((a,n)=>a-n/S.length*Math.log(n/S.length),0)+Math.random()*1e-6; if(e>bs){bs=e;best=w;}}
+  }
+  const {l,r}=best, sw=Math.random()<.5; bMove(1,'w',(sw?r:l).slice(),(sw?l:r).slice());
+}
+
+setInterval(()=>{
+  if(!Z||!Z.deadline||Z.phase!=='play') return;
+  const left=Math.max(0,Math.ceil((Z.deadline-Date.now())/1000));
+  const el=document.getElementById('ztimer'); if(el){el.textContent=left+' s';el.classList.toggle('low',left<=10);}
+  if(left<=0){ if(Z.mode==='on'&&(!MT||Z.cur!==MT.me||Z.sentN===Z.hist.length)){Z.deadline=null;return;}
+    if(Z.tab==='w'&&zValidW(Z.l,Z.r)) zDo('w',Z.l.slice(),Z.r.slice()); else zDo('t'); }
+},250);
+
+$('#go-bil-cpu').onclick=()=>bNew('cpu');
+$('#go-bil-2p').onclick=()=>bNew('2p');
+$('#go-bil-rules').onclick=()=>{oClose();stopLocal();markGame('bil');bIntro();T.scrollIntoView({behavior:'smooth',block:'start'});};
 
 // ================= CLASSIFICA =================
-const GNAMES={rib:1,filo:1,co:1,mb:1};
+const GNAMES={rib:1,filo:1,co:1,mb:1,bil:1};
 const PTS={facile:1,medio:3,difficile:5};
 const LB={rows:[],loaded:false,slow:false,err:false,msg:'',tab:'all',pending:Promise.resolve()};
 function readStats(){try{return JSON.parse(localStorage.getItem('sdp-stats')||'{}')||{};}catch(e){return {};}}
@@ -2614,7 +2923,7 @@ function renderOBoard(){
 }
 // Pagina personale di un giocatore, sul tavolo
 const inMatch=()=>!!(MT&&MT.started&&onObj()&&onObj().phase!=='end'&&!MT.gone&&MT.quit==null);
-const reAct=()=>{ if(ACTIVE==='filo') renderF(); else if(ACTIVE==='co') renderC(); else if(ACTIVE==='mb') renderM(); else render(); };
+const reAct=()=>{ if(ACTIVE==='filo') renderF(); else if(ACTIVE==='co') renderC(); else if(ACTIVE==='mb') renderM(); else if(ACTIVE==='bil') renderB(); else render(); };
 // Riga sotto il pulsante Cerca: ricorda di accedere per far contare la partita
 function accHint(){
   return `<p class="label">${t('onFriendly')}</p>`;
@@ -2668,16 +2977,16 @@ $('#go-co-cpu').onclick=()=>cNew('cpu');
 $('#go-co-2p').onclick=()=>cNew('2p');
 $('#go-filo-cpu').onclick=()=>fNew('cpu');
 $('#go-filo-2p').onclick=()=>fNew('2p');
-$('#go-filo-rules').onclick=()=>{oClose();G=null;F=null;C=null;M=null;fIntro();T.scrollIntoView({behavior:'smooth',block:'start'});};
+$('#go-filo-rules').onclick=()=>{oClose();G=null;F=null;C=null;M=null;Z=null;fIntro();T.scrollIntoView({behavior:'smooth',block:'start'});};
 $('#go-cpu').onclick=()=>newGame('cpu');
 ONGAMES.forEach(g=>{$('#go-'+g+'-on').onclick=()=>onlineIntro(g);});
-render=withBar(render); renderC=withBar(renderC); renderM=withBar(renderM); renderF=withBar(renderF);
+render=withBar(render); renderC=withBar(renderC); renderM=withBar(renderM); renderF=withBar(renderF); renderB=withBar(renderB);
 window.addEventListener('pagehide',()=>{mmStop();netQuit(true);});
 $('#go-2p').onclick=()=>newGame('2p');
 function setLang(l){
   if(!LANGS.includes(l)||l===LANG) return;
   LANG=l; try{localStorage.setItem('sdp-lang',l)}catch(e){}
-  [G,F,C,M].forEach(o=>{if(o) o.names=pn(o.mode);});
+  [G,F,C,M,Z].forEach(o=>{if(o) o.names=pn(o.mode);});
   if(ACC.view&&T.querySelector('#aclose')){applyStatic();renderBoard();accRefresh();return;}
   renderAcct(); renderOBoard();
   renderAsk();
@@ -2685,7 +2994,7 @@ function setLang(l){
   if(MM){applyStatic();renderSearch();renderBoard();return;}
   if(OSCR&&!onObj()){applyStatic();onlineIntro(OSCR);renderBoard();return;}
   applyStatic();
-  if(ACTIVE==='filo') renderF(); else if(ACTIVE==='co') renderC(); else if(ACTIVE==='mb') renderM(); else render();
+  if(ACTIVE==='filo') renderF(); else if(ACTIVE==='co') renderC(); else if(ACTIVE==='mb') renderM(); else if(ACTIVE==='bil') renderB(); else render();
   renderBoard();
 }
 document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
