@@ -20,7 +20,7 @@
 @font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/jetbrains-mono-latin-700-normal.woff2) format("woff2")}
 </style>
 <style>
-/* Layout: una sala da gioco notturna. Insegna in alto, sei "tavoli" (i giochi) in fila, e sotto il tavolo verde dove si gioca.
+/* Layout: una sala da gioco notturna. Insegna in alto, sette "tavoli" (i giochi) in fila, e sotto il tavolo verde dove si gioca.
    Look unico scuro e voluto: panno verde, ottone, carte color avorio. */
 :root{
   --bg:#0b1412; --felt:#10201c; --panel:#142722; --panel2:#1b332d; --line:#2a463e; --line2:#3a5d53;
@@ -277,6 +277,30 @@ button.kc:disabled{cursor:default}
 .ask{position:fixed;z-index:50;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));width:min(440px,calc(100vw - 24px));display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:16px;background:var(--panel2);border:1px solid var(--brass);box-shadow:0 18px 50px -10px #000}
 .ask b{color:var(--brass)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* Terra Murata */
+@media (min-width:521px) and (max-width:960px){.games .game:last-child:nth-child(odd){grid-column:1/-1}}
+@media (min-width:961px){.games .game:last-child:nth-child(3n+1){grid-column:1/-1}}
+.uwrap{display:grid;grid-template-columns:18px minmax(0,1fr);grid-template-rows:18px auto;gap:4px;width:100%;max-width:470px;margin:0 auto;font-family:var(--f-mono);font-size:.74rem;color:var(--muted)}
+.ucols{grid-column:2;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center}
+.urows{display:grid;grid-template-rows:repeat(7,minmax(0,1fr));align-items:center;text-align:center}
+.ugrid{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));outline:3px solid var(--line2);border-radius:4px;background:var(--line)}
+.uc{position:relative;aspect-ratio:1;display:grid;place-items:center;margin:0;padding:0;border:1px solid var(--line);border-radius:0;background:#0d1a17;color:var(--fg);min-width:0}
+.uc:disabled{cursor:default}
+.uc.t0{background:color-mix(in srgb,var(--p1) 30%,#0d1a17)}.uc.t1{background:color-mix(in srgb,var(--p2) 30%,#0d1a17)}
+.uc.can{box-shadow:0 0 0 2px var(--brass) inset}.uc.can:hover{background-color:var(--line2)}
+.uc:focus-visible{z-index:2;outline-offset:-3px}
+.uc.was::before{content:"";width:22%;height:22%;border-radius:50%;border:2px dashed var(--muted)}
+.uc.was:has(.upiece)::before{display:none}
+.upiece{display:block;width:56%;height:56%;box-shadow:0 2px 5px rgba(0,0,0,.45)}
+.upiece.p0{background:var(--p1);border-radius:50%}.upiece.p1{background:var(--p2);border-radius:22%}
+.upiece.sel{outline:3px solid var(--brass);outline-offset:2px}.upiece.last{outline:2px dashed var(--fg);outline-offset:2px}.upiece.ghost{opacity:.28;box-shadow:none}
+.uwalls{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.uwalls path{fill:none;stroke-width:.13;stroke-linecap:round}.uwalls .p0{stroke:var(--p1)}.uwalls .p1{stroke:var(--p2)}
+.uwalls .new{stroke-width:.19;filter:drop-shadow(0 0 .06px #fff)}
+.uh{position:absolute;z-index:1;width:11%;height:6.5%;transform:translate(-50%,-50%);padding:0;border:2px solid var(--brass-ink);border-radius:99px;background:var(--brass);opacity:.92}
+.uh.v{width:6.5%;height:11%}.uh::after{content:"";position:absolute;inset:-8px 0}.uh.v::after{inset:0 -8px}
+.uh.on{opacity:0}
+.umsg{min-height:3.1em}
 </style>
 
 <div class="wrap">
@@ -289,7 +313,7 @@ button.kc:disabled{cursor:default}
     <div class="side">
       <div class="seg lang" role="group" aria-label="Lingua" data-i18n-aria="langAria"><button data-lang="it" aria-pressed="true" title="Italiano">IT</button><button data-lang="en" aria-pressed="false" title="English">EN</button><button data-lang="fr" aria-pressed="false" title="Français">FR</button><button data-lang="de" aria-pressed="false" title="Deutsch">DE</button></div>
       <div class="tally" aria-label="Riepilogo" data-i18n-aria="summary">
-        <div><b>6</b><span data-i18n="tGames">giochi</span></div>
+        <div><b>7</b><span data-i18n="tGames">giochi</span></div>
         <div><b>3</b><span data-i18n="tModes">modi di giocare</span></div>
       </div>
       <div class="acct" id="acct"></div>
@@ -354,6 +378,16 @@ button.kc:disabled{cursor:default}
       <p data-i18n="d_pas">Siete nella stessa stanza buia e non vi vedete. A ogni turno fai un passo oppure ascolti quanto è lontano l'altro: vince chi lo trova per primo.</p>
       <div class="row"><button class="btn" id="go-pas-cpu" data-i18n="btnCpu">Contro il computer</button><button class="btn ghost" id="go-pas-2p" data-i18n="btn2p">In due</button><button class="btn ghost" id="go-pas-rules" data-i18n="btnRules">Regole</button><button class="btn ghost" id="go-pas-on" data-i18n="btnOnline">Online</button></div>
     </article>
+    <article class="game" data-game="mur">
+      <div class="emb" aria-hidden="true"><svg viewBox="0 0 200 84"><g fill="#0d1a17" stroke="#2a463e"><path d="M44 6h112v72H44z"/><path d="M60 6v72M76 6v72M92 6v72M108 6v72M124 6v72M140 6v72M44 24h112M44 42h112M44 60h112" fill="none"/></g>
+        <path d="M44 6h48v36H76v18H44z" fill="#7cc3f0" opacity=".28"/><path d="M108 42h48v36h-48z" fill="#f28e7d" opacity=".28"/>
+        <g fill="none" stroke-width="4" stroke-linecap="round"><path d="M92 8v32M78 42h12M76 44v14M46 60h28" stroke="#7cc3f0"/><path d="M110 42h44M108 44v32" stroke="#f28e7d"/></g>
+        <g fill="#7cc3f0"><circle cx="68" cy="33" r="6"/><circle cx="52" cy="15" r="6"/><circle cx="100" cy="51" r="6"/></g><g fill="#f28e7d"><rect x="126.5" y="45.5" width="11" height="11" rx="2.5"/><rect x="142.5" y="63.5" width="11" height="11" rx="2.5"/><rect x="110.5" y="9.5" width="11" height="11" rx="2.5"/></g></svg></div>
+      <div class="meta"><span class="tag hot" data-i18n="tagLand">Territorio</span><span class="tag">7×7</span></div>
+      <h2 data-i18n="g_mur">Terra Murata</h2>
+      <p data-i18n="d_mur">Muovi una pedina e costruisci un muro, un turno alla volta. Quando i muri vi hanno separati, vince chi ha chiuso più caselle.</p>
+      <div class="row"><button class="btn" id="go-mur-cpu" data-i18n="btnCpu">Contro il computer</button><button class="btn ghost" id="go-mur-2p" data-i18n="btn2p">In due</button><button class="btn ghost" id="go-mur-rules" data-i18n="btnRules">Regole</button><button class="btn ghost" id="go-mur-on" data-i18n="btnOnline">Online</button></div>
+    </article>
   </section>
 
   <section class="table" id="table"></section>
@@ -361,7 +395,7 @@ button.kc:disabled{cursor:default}
 
   <section class="board" id="board" aria-label="Classifica" data-i18n-aria="lbAria"></section>
 
-  <p class="foot"><span data-i18n="foot">Versione 1.7. Con l'accesso i tuoi punti contro il computer sono legati al tuo account; senza accesso restano solo su questo dispositivo.</span> <a href="https://nmammo.github.io/sala-delle-prove/privacy.html" target="_blank" rel="noopener" data-i18n="privacy">Privacy</a></p>
+  <p class="foot"><span data-i18n="foot">Versione 1.8. Con l'accesso i tuoi punti contro il computer sono legati al tuo account; senza accesso restano solo su questo dispositivo.</span> <a href="https://nmammo.github.io/sala-delle-prove/privacy.html" target="_blank" rel="noopener" data-i18n="privacy">Privacy</a></p>
 </div>
 
 <script>
@@ -398,7 +432,7 @@ const TR={"eyebrowTop":["Logica · bluff · deduzione","Logic · bluff · deduct
 "btnRules":["Regole","Rules","Règles","Regeln"],
 "co_emb":["2 al posto · somma 9","2 in place · sum 9","2 bien placés · somme 9","2 richtig · Summe 9"],
 "lbAria":["Classifica","Leaderboard","Classement","Rangliste"],
-"foot":["Versione 1.7. Con l'accesso i tuoi punti contro il computer sono legati al tuo account; senza accesso restano solo su questo dispositivo.", "Version 1.7. When you're signed in, your points against the computer are tied to your account; without signing in they stay on this device only.", "Version 1.7. Une fois connecté, tes points contre l'ordinateur sont liés à ton compte ; sans connexion, ils restent seulement sur cet appareil.", "Version 1.7. Wenn du angemeldet bist, sind deine Punkte gegen den Computer an dein Konto gebunden; ohne Anmeldung bleiben sie nur auf diesem Gerät."],
+"foot":["Versione 1.8. Con l'accesso i tuoi punti contro il computer sono legati al tuo account; senza accesso restano solo su questo dispositivo.", "Version 1.8. When you're signed in, your points against the computer are tied to your account; without signing in they stay on this device only.", "Version 1.8. Une fois connecté, tes points contre l'ordinateur sont liés à ton compte ; sans connexion, ils restent seulement sur cet appareil.", "Version 1.8. Wenn du angemeldet bist, sind deine Punkte gegen den Computer an dein Konto gebunden; ohne Anmeldung bleiben sie nur auf diesem Gerät."],
 "btnOnline":["Online", "Online", "En ligne", "Online"],
 "frTitle":["Sfida un amico","Challenge a friend","Défie un ami","Fordere einen Freund heraus"],
 "frDesc":["Scrivi il suo nome di gioco: se ha l'app aperta gli arriva la tua richiesta. Altrimenti mandagli un link d'invito.","Type their player name: if they have the app open, they get your request. Otherwise send them an invite link.","Écris son nom de joueur : si l'application est ouverte chez lui, il reçoit ta demande. Sinon, envoie-lui un lien d'invitation.","Gib den Spielernamen ein: Ist die App dort geöffnet, kommt deine Anfrage an. Sonst schick einen Einladungslink."],
@@ -547,6 +581,43 @@ const TR={"eyebrowTop":["Logica · bluff · deduzione","Logic · bluff · deduct
 "k_foundBy":["{n} ti ha trovato in {c}.","{n} found you on {c}.","{n} t'a trouvé en {c}.","{n} hat dich auf {c} gefunden."],
 "k_nobody":["In {m} turni a testa nessuno ha trovato l'altro.","Nobody found the other within {m} turns each.","En {m} tours chacun, personne n'a trouvé l'autre.","In je {m} Zügen hat keiner den anderen gefunden."],
 "k_trails":["Ecco i percorsi di tutti e due. Il punto è la partenza.","Here are both players' paths. The dot is where each one started.","Voici les parcours des deux joueurs. Le point indique le départ.","Das sind die Wege von euch beiden. Der Punkt ist der Start."],
+"g_mur":["Terra Murata","Walled Land","Terre Murée","Mauerland"],
+"d_mur":["Muovi una pedina e costruisci un muro, un turno alla volta. Quando i muri vi hanno separati, vince chi ha chiuso più caselle.","Move a piece and build a wall, one turn at a time. Once the walls have split you apart, whoever has closed off more squares wins.","Déplace un pion et construis un mur, tour après tour. Quand les murs vous ont séparés, celui qui a enfermé le plus de cases gagne.","Zieh eine Figur und bau eine Mauer, Zug um Zug. Wenn die Mauern euch getrennt haben, gewinnt, wer mehr Felder eingeschlossen hat."],
+"tagLand":["Territorio","Territory","Territoire","Gebiet"],
+"onT_mur":["90 s per ogni turno.","90 s per turn.","90 s par tour.","90 s pro Zug."],
+"mur_r1":["Si gioca su una griglia <b>7×7</b> con <b>4 pedine a testa</b>. Due sono già al loro posto; le altre due le mettete voi dove volete: prima uno, poi due volte l'altro, poi di nuovo il primo.","You play on a <b>7×7</b> grid with <b>4 pieces each</b>. Two are already in place; you put the other two wherever you like: first one player, then the other twice, then the first again.","On joue sur une grille de <b>7×7</b> avec <b>4 pions chacun</b>. Deux sont déjà en place ; vous posez les deux autres où vous voulez : d'abord l'un, puis deux fois l'autre, puis de nouveau le premier.","Gespielt wird auf einem <b>7×7</b>-Raster mit <b>je 4 Figuren</b>. Zwei stehen schon, die anderen zwei setzt ihr, wohin ihr wollt: erst der eine, dann zweimal der andere, dann wieder der erste."],
+"mur_r2":["Al tuo turno muovi una pedina di <b>0, 1 o 2 caselle</b>, anche girando l'angolo ma mai in diagonale. Non si attraversano né i muri né le altre pedine.","On your turn, move one piece <b>0, 1 or 2 squares</b>; it may turn a corner but never goes diagonally. You can't pass through walls or other pieces.","À ton tour, déplace un pion de <b>0, 1 ou 2 cases</b> ; il peut tourner, mais jamais aller en diagonale. On ne traverse ni les murs ni les autres pions.","In deinem Zug bewegst du eine Figur <b>0, 1 oder 2 Felder</b>, auch um die Ecke, aber nie diagonal. Durch Mauern und andere Figuren geht es nicht."],
+"mur_r3":["Poi costruisci <b>un muro</b> su un lato libero della casella dove si trova quella pedina. È obbligatorio, e i muri restano per sempre: fermano anche te.","Then build <b>one wall</b> on an open side of the square that piece is on. You must build it, and walls are permanent: they stop you too.","Ensuite, construis <b>un mur</b> sur un côté libre de la case où se trouve ce pion. C'est obligatoire, et les murs restent pour toujours : ils t'arrêtent aussi.","Dann baust du <b>eine Mauer</b> an eine offene Seite des Feldes, auf dem diese Figur steht. Das ist Pflicht, und Mauern bleiben für immer: Sie halten auch dich auf."],
+"mur_r4":["Una zona chiusa dai muri e dal bordo è <b>tua</b> se dentro ci sono solo pedine tue. Le zone vuote non sono di nessuno.","An area closed off by walls and the edge is <b>yours</b> if only your pieces are inside. Empty areas belong to nobody.","Une zone fermée par les murs et le bord est <b>à toi</b> si elle ne contient que tes pions. Les zones vides ne sont à personne.","Ein von Mauern und Rand umschlossenes Gebiet gehört <b>dir</b>, wenn nur deine Figuren darin stehen. Leere Gebiete gehören niemandem."],
+"mur_r5":["La partita finisce quando <b>nessuna zona contiene pedine di tutti e due</b>. Vince chi ha più caselle; se sono pari, chi ha la zona singola più grande.","The game ends when <b>no area holds pieces of both players</b>. Whoever has more squares wins; if equal, whoever has the largest single area.","La partie se termine quand <b>aucune zone ne contient des pions des deux joueurs</b>. Celui qui a le plus de cases gagne ; en cas d'égalité, celui qui a la plus grande zone.","Das Spiel endet, wenn <b>in keinem Gebiet mehr Figuren von beiden</b> stehen. Es gewinnt, wer mehr Felder hat; bei Gleichstand, wer das größte einzelne Gebiet hat."],
+"mur_r6":["Se il tempo del turno ({s} s) scade, si gioca una mossa a caso; se hai già scelto anche il muro, vale la mossa scelta.","If your turn's time ({s} s) runs out, a random move is played; if you had already picked the wall too, your chosen move counts.","Si le temps du tour ({s} s) est écoulé, un coup est joué au hasard ; si tu avais déjà choisi le mur aussi, c'est ton coup qui compte.","Läuft die Zeit für den Zug ({s} s) ab, wird zufällig gezogen. Hast du auch die Mauer schon gewählt, gilt dein gewählter Zug."],
+"u_nC":["caselle: {n}","squares: {n}","cases : {n}","Felder: {n}"],
+"u_setup":["Pedine","Setup","Pions","Aufbau"],
+"u_doPlace":["metti una pedina in una casella libera.","place a piece on a free square.","pose un pion sur une case libre.","setz eine Figur auf ein freies Feld."],
+"u_doPick":["scegli la pedina da muovere.","choose the piece to move.","choisis le pion à déplacer.","wähl die Figur, die du bewegen willst."],
+"u_doGo":["tocca la casella d'arrivo, o di nuovo la pedina per lasciarla ferma.","tap where to go, or the piece again to leave it where it is.","touche la case d'arrivée, ou de nouveau le pion pour le laisser sur place.","tippe auf das Zielfeld oder noch einmal auf die Figur, um sie stehen zu lassen."],
+"u_doWall":["scegli dove costruire il muro: tocca un lato dorato.","choose where to build the wall: tap a gold side.","choisis où construire le mur : touche un côté doré.","wähl, wo die Mauer hin soll: Tippe auf eine goldene Seite."],
+"u_doOk":["conferma, o tocca un altro lato per spostare il muro.","confirm, or tap another side to move the wall.","confirme, ou touche un autre côté pour déplacer le mur.","bestätige oder tippe auf eine andere Seite, um die Mauer zu versetzen."],
+"u_ok":["Conferma mossa","Confirm move","Confirmer le coup","Zug bestätigen"],
+"u_undo":["Annulla","Undo","Annuler","Zurück"],
+"u_oPlace":["{n} ha messo una pedina in {c}.","{n} placed a piece on {c}.","{n} a posé un pion en {c}.","{n} hat eine Figur auf {c} gesetzt."],
+"u_oMove":["{n}: da {a} a {c}, con un muro.","{n}: {a} to {c}, plus a wall.","{n} : de {a} à {c}, plus un mur.","{n}: von {a} nach {c}, dazu eine Mauer."],
+"u_oStay":["{n}: fermo in {c}, con un muro.","{n}: stayed on {c}, plus a wall.","{n} : sur place en {c}, plus un mur.","{n}: bleibt auf {c}, dazu eine Mauer."],
+"u_late":["Tempo scaduto per {n}: mossa a caso.","Time's up for {n}: random move.","Temps écoulé pour {n} : coup au hasard.","Zeit abgelaufen für {n}: zufälliger Zug."],
+"u_late_you":["Tempo scaduto: mossa a caso.","Time's up: random move.","Temps écoulé : coup au hasard.","Zeit abgelaufen: zufälliger Zug."],
+"u_legend":["Il colore del muro dice chi l'ha costruito. Le caselle colorate sono territorio già chiuso.","A wall's colour shows who built it. Coloured squares are territory already closed off.","La couleur du mur indique qui l'a construit. Les cases colorées sont des territoires déjà fermés.","Die Farbe der Mauer zeigt, wer sie gebaut hat. Farbige Felder sind schon eingeschlossenes Gebiet."],
+"u_final":["Caselle: {n} {a}, {m} {b}.","Squares: {n} {a}, {m} {b}.","Cases : {n} {a}, {m} {b}.","Felder: {n} {a}, {m} {b}."],
+"u_big":["Pari, ma decide la zona più grande: {a} a {b}.","Level, so the largest area decides: {a} to {b}.","Égalité, la plus grande zone décide : {a} à {b}.","Gleichstand, also entscheidet das größte Gebiet: {a} zu {b}."],
+"u_same":["Anche la zona più grande è uguale.","The largest areas are equal too.","Les plus grandes zones sont égales aussi.","Auch die größten Gebiete sind gleich groß."],
+"u_landOf":["territorio di {n}","{n}'s territory","territoire de {n}","Gebiet von {n}"],
+"u_aPlace":["puoi mettere qui la pedina","you can place here","tu peux poser ici","hier kannst du setzen"],
+"u_aPick":["scegli questa pedina","choose this piece","choisir ce pion","diese Figur wählen"],
+"u_aStay":["resta ferma qui","stay here","rester ici","hier stehen bleiben"],
+"u_aGo":["puoi andarci","you can move here","tu peux y aller","hierhin kannst du ziehen"],
+"u_side0":["muro sopra","wall above","mur au-dessus","Mauer oben"],
+"u_side1":["muro a destra","wall on the right","mur à droite","Mauer rechts"],
+"u_side2":["muro sotto","wall below","mur en dessous","Mauer unten"],
+"u_side3":["muro a sinistra","wall on the left","mur à gauche","Mauer links"],
 "onDesc":["Gioca contro una persona su un altro dispositivo. Premi Cerca: appena un altro giocatore cerca una sfida allo stesso gioco, la partita parte da sola, con le stesse regole e gli stessi tempi.", "Play against a person on another device. Press Find: as soon as another player is looking for a match in the same game, it starts on its own, with the same rules and timers.", "Joue contre une personne sur un autre appareil. Appuie sur Chercher : dès qu'un autre joueur cherche une partie au même jeu, elle démarre toute seule, avec les mêmes règles et les mêmes temps.", "Spiele gegen eine Person auf einem anderen Gerät. Drück auf Suchen: Sobald jemand anderes eine Partie im selben Spiel sucht, startet sie von selbst, mit denselben Regeln und Zeiten."],
 "privacy":["Privacy","Privacy","Confidentialité","Datenschutz"],
 "delAcc":["Elimina account","Delete account","Supprimer le compte","Konto löschen"],
@@ -1058,7 +1129,7 @@ setInterval(()=>{
 },250);
 
 function newGame(mode){
-  oClose(); F=null; C=null; M=null; Z=null; PB=null;
+  oClose(); F=null; C=null; M=null; Z=null; PB=null; WG=null;
   G={mode, names: pn(mode),
      hands:[ALL.slice(),ALL.slice()], prizes:shuffle(ALL), round:0, pot:0, score:[0,0], wins:[0,0],
      choice:[null,null], phase:mode==='on'?'pick':'pick0', hist:[], sel:null, lateOn:[false,false], ready:[false,false]};
@@ -1261,7 +1332,7 @@ function fSolveA(walls,discs,budget){
 }
 
 function fNew(mode){
-  oClose(); G=null; C=null; M=null; Z=null; PB=null;
+  oClose(); G=null; C=null; M=null; Z=null; PB=null; WG=null;
   FN=fsize; SYM=ALLSYM.slice(0,FN); buildNB();
   const nw=Math.round(FN*FN*0.13)+Math.floor(Math.random()*3)-1;
   let walls;
@@ -1537,7 +1608,7 @@ function cfb(sec,g){let ex=0,sum=0;for(let i=0;i<CL;i++){if(g[i]===sec[i])ex++;e
 const fbKey=f=>f.ex+'|'+f.sum;
 
 function cNew(mode){
-  oClose(); G=null; F=null; M=null; Z=null; PB=null;
+  oClose(); G=null; F=null; M=null; Z=null; PB=null; WG=null;
   C={mode,names:pn(mode),codes:[null,null],hist:[[],[]],cur:0,
      phase:mode==='on'?'setup':'setup0',input:[],notes:[Array(10).fill(0),Array(10).fill(0)],deadline:null,solved:[false,false],thinking:false};
   if(mode==='cpu') C.codes[1]=pick(CODES).slice();
@@ -1824,14 +1895,14 @@ function mqttDriver(name){
 }
 
 // ---- Ricerca dello sfidante ----
-const ONGAMES=['rib','filo','co','mb','bil','pas'];
+const ONGAMES=['rib','filo','co','mb','bil','pas','mur'];
 let MM=null, MT=null, OSCR=null;
 const ON_FS=9; // tabellone di Filo Teso nelle sfide online
 let NICK=''; try{NICK=safeNick(localStorage.getItem('sdp-nick')||'');}catch(e){}
 ON.init.then(async()=>{ if(!NICK&&ON.user){ try{const m=await ON.user.me(); NICK=safeNick((m&&m.name||'').split(' ')[0]);}catch(e){} const i=document.getElementById('onick'); if(i&&!i.value) i.value=NICK; } inboxSync(); });
 const myPeer=rm=>{const p=rm.peers().find(x=>x.me);return p&&p.peer;};
 
-function stopLocal(){ G=null; F=null; C=null; M=null; Z=null; PB=null; }
+function stopLocal(){ G=null; F=null; C=null; M=null; Z=null; PB=null; WG=null; }
 function oClose(){ if(MT&&MT.starting) return; OSCR=null; fsStop(); mmStop(); netQuit(true); }
 function onlineIntro(g){
   oClose(); stopLocal(); OSCR=g; markGame(g);
@@ -2149,6 +2220,7 @@ function startLocal(){
       else if(MT.game==='mb') mNew('on');
       else if(MT.game==='bil') bNew('on');
       else if(MT.game==='pas') kNew('on');
+      else if(MT.game==='mur') uNew('on');
       else { const k=fsize; fsize=ON_FS; try{ fNew('on'); } finally{ fsize=k; } }
     });
   } finally { MT.starting=false; }
@@ -2173,7 +2245,7 @@ function netQuit(resign){
   const m=MT; if(!m) return;
   if(resign&&m.started&&!m.gone&&m.quit==null&&onObj()&&onObj().phase!=='end'){ m.recMn=m.mn; act('q'); }
   MT=null; clearInterval(m.iv); if(m.unsub) m.unsub();
-  [G,C,M,F,Z,PB].forEach(o=>{ if(o&&o.mode==='on'){ if(o===PB)PB=null; if(o===Z)Z=null; if(o===G)G=null; if(o===C)C=null; if(o===M)M=null; if(o===F)F=null; } });
+  [G,C,M,F,Z,PB,WG].forEach(o=>{ if(o&&o.mode==='on'){ if(o===WG)WG=null; if(o===PB)PB=null; if(o===Z)Z=null; if(o===G)G=null; if(o===C)C=null; if(o===M)M=null; if(o===F)F=null; } });
   if(m.room) setTimeout(()=>m.room.leave(),350);
 }
 function mtTick(){
@@ -2188,8 +2260,8 @@ function mtTick(){
   if(G&&G.mode==='on'&&G.phase==='reveal'&&!G.ready[m.me]&&now-G.revealAt>30000&&G.autoR!==G.round){ G.autoR=G.round; act('rn',G.round); }
   if(M&&M.mode==='on'&&M.phase==='result'&&!M.ready[m.me]&&now-M.resAt>30000&&M.autoK!==M.k){ M.autoK=M.k; act('mn',M.k); }
 }
-const onObj=()=>[G,C,M,F,Z,PB].find(o=>o&&o.mode==='on');
-function rerender(){ if(G) render(); else if(C) renderC(); else if(M) renderM(); else if(F) renderF(); else if(Z) renderB(); else if(PB) renderK(); }
+const onObj=()=>[G,C,M,F,Z,PB,WG].find(o=>o&&o.mode==='on');
+function rerender(){ if(G) render(); else if(C) renderC(); else if(M) renderM(); else if(F) renderF(); else if(Z) renderB(); else if(PB) renderK(); else if(WG) renderU(); }
 const youP=(mode,p)=>(mode==='cpu'&&p===0)||(mode==='on'&&!!MT&&p===MT.me);
 const away=(mode,p)=>(mode==='cpu'&&p===1)||(mode==='on'&&!!MT&&p!==MT.me);
 const wmsg=(mode,w,names)=>w<0?t('tie'):mode==='cpu'?(w===0?t('youWon'):t('cpuWon')):(mode==='on'&&MT&&w===MT.me)?t('youWon'):t('wins',{n:names[w]});
@@ -2207,11 +2279,11 @@ function decorate(){
   T.insertAdjacentHTML('afterbegin',`<div class="onbar"><span class="live ${MT.gone||MT.lag?'off':''}" aria-hidden="true"></span><span>${t('onVs',{n:on})}</span>${st?`<b class="onst">${st}</b>`:''}<button class="btn ghost" id="oquit">${ended?t('newOpp'):t('onResign')}</button><button class="btn ghost" id="oblock">${t('blockBtn')}</button></div>`);
   $('#oquit').onclick=()=>{const g=MT.game; if(ended){netQuit(false);mmStart(g);} else {netQuit(true);onlineIntro(g);} };
   $('#oblock').onclick=()=>{const g=MT.game, raw=MT.opp.raw||MT.opp.nick; blockNick(raw); accReport('',raw,'online'); netQuit(!ended); onlineIntro(g); const mm=$('#onickmsg'); if(mm) mm.textContent=t('blockDone',{n:esc(safeNick(raw)||t('opponent'))}); };
-  const again=T.querySelector('#again,#cagain,#magain,#fagain,#zagain,#kagain');
+  const again=T.querySelector('#again,#cagain,#magain,#fagain,#zagain,#kagain,#uagain');
   if(again){ const blocked=MT.gone||MT.quit!=null;
     again.textContent=MT.rm[MT.me]?t('rmWait',{n:on}):MT.rm[op]?t('rmAccept'):t('rematch');
     again.disabled=blocked||MT.rm[MT.me]; again.onclick=()=>act('rm'); }
-  const menu=T.querySelector('#menu,#cmenu,#mmenu,#fmenu,#zmenu,#kmenu');
+  const menu=T.querySelector('#menu,#cmenu,#mmenu,#fmenu,#zmenu,#kmenu,#umenu');
   if(menu) menu.remove();
 }
 function withBar(fn){ return function(...a){ const r=fn.apply(this,a); if(MT&&MT.started&&onObj()){ decorate(); onMaybeRecord(); } return r; }; }
@@ -2249,6 +2321,8 @@ const ACTS={
     else if(k==='g'){ if(zValidG(x)) bMove(seat,'g',x.slice()); } else if(k==='t') bMove(seat,'t'); },
   // Passi nel Buio
   ks(seat,k,c,late,n){ if(!PB||PB.mode!=='on'||PB.phase!=='play'||PB.cur!==seat||PB.hist.length!==n||!kValid(seat,k,c)) return; kMove(seat,k,c,!!late); },
+  // Terra Murata
+  um(seat,k,a,b,d,late,n){ if(!WG||WG.mode!=='on'||WG.phase!=='play'||WG.cur!==seat||WG.hist.length!==n||!uValid(seat,k,a,b,d)) return; uMove(seat,k,a,b,d,!!late); },
   // Filo Teso
   fp(seat,turn,mv){
     if(!F||F.mode!=='on'||F.phase!=='place'||F.cur!==seat||F.turn!==turn||!Array.isArray(mv)) return;
@@ -2358,7 +2432,7 @@ function useful(st,v){const s=new Set(st);if(s.has(v))return 0;
   return (s.has(v-1)||s.has(v+1)||s.has(v-2)||s.has(v+2))?1:0;}
 
 function mNew(mode){
-  oClose(); G=null; F=null; C=null; Z=null; PB=null;
+  oClose(); G=null; F=null; C=null; Z=null; PB=null; WG=null;
   const deck=shuffle(ALL.flatMap(v=>[v,v,v]));
   const h0=deck.splice(0,MHAND), h1=deck.splice(0,MHAND);
   M={mode,names:pn(mode),deck,hands:[h0,h1],coins:[MSTART,MSTART],
@@ -2552,9 +2626,9 @@ setInterval(()=>{
 
 $('#go-mb-cpu').onclick=()=>mNew('cpu');
 $('#go-mb-2p').onclick=()=>mNew('2p');
-$('#go-mb-rules').onclick=()=>{oClose();G=null;F=null;C=null;M=null;Z=null; PB=null;markGame('mb');mIntro();T.scrollIntoView({behavior:'smooth',block:'start'});};
-$('#go-rules').onclick=()=>{oClose();F=null;C=null;M=null;G=null;Z=null; PB=null;markGame('rib');render();T.scrollIntoView({behavior:'smooth',block:'start'});};
-$('#go-co-rules').onclick=()=>{oClose();G=null;F=null;M=null;C=null;Z=null; PB=null;markGame('co');cIntro();T.scrollIntoView({behavior:'smooth',block:'start'});};
+$('#go-mb-rules').onclick=()=>{oClose();G=null;F=null;C=null;M=null;Z=null; PB=null; WG=null;markGame('mb');mIntro();T.scrollIntoView({behavior:'smooth',block:'start'});};
+$('#go-rules').onclick=()=>{oClose();F=null;C=null;M=null;G=null;Z=null; PB=null; WG=null;markGame('rib');render();T.scrollIntoView({behavior:'smooth',block:'start'});};
+$('#go-co-rules').onclick=()=>{oClose();G=null;F=null;M=null;C=null;Z=null; PB=null; WG=null;markGame('co');cIntro();T.scrollIntoView({behavior:'smooth',block:'start'});};
 
 // ================= BILANCIA SEGRETA =================
 // Cinque simboli con pesi nascosti, tutti diversi, da 1 a 9. A turno si pesa (il risultato lo vedono entrambi)
@@ -2710,7 +2784,7 @@ function bindB(me){
     pk.onpointerdown=show;pk.onpointerup=pk.onpointerleave=pk.onpointercancel=hide;
     pk.onkeydown=e=>{if(e.key===' '||e.key==='Enter')show();};pk.onkeyup=pk.onblur=hide;pk.oncontextmenu=e=>e.preventDefault();}
   const a=q('zagain'); if(a) a.onclick=()=>bNew(Z.mode);
-  const m=q('zmenu'); if(m) m.onclick=()=>{Z=null; PB=null;renderB();};
+  const m=q('zmenu'); if(m) m.onclick=()=>{Z=null; PB=null; WG=null;renderB();};
 }
 // Il tentativo parte dagli appunti: ✓ o unico numero non escluso
 function zFill(me){
@@ -2977,8 +3051,219 @@ setInterval(()=>{
 $('#go-pas-cpu').onclick=()=>kNew('cpu');
 $('#go-pas-2p').onclick=()=>kNew('2p');
 $('#go-pas-rules').onclick=()=>{oClose();stopLocal();markGame('pas');kIntro();T.scrollIntoView({behavior:'smooth',block:'start'});};
+// ================= TERRA MURATA =================
+// Griglia 7×7, quattro pedine a testa. A turno si muove una pedina di 0-2 passi e si costruisce un muro su un lato della sua casella.
+// Quando nessuna zona contiene pedine di tutti e due la partita finisce: ogni zona vale le sue caselle per chi ci sta dentro.
+let WG=null, ulevel='medio', utimed=true;
+try{ulevel=localStorage.getItem('mur-level')||'medio';}catch(e){}
+try{const t=localStorage.getItem('mur-time'); if(t!==null) utimed=t==='1';}catch(e){}
+const UN=7, UU=UN*UN, UP=4, USECS=90;
+const UFIX=[[8,40],[12,36]]; // pedine già sulla griglia: B2 e F6 per il primo colore, F2 e B6 per il secondo
+const uPos=i=>'ABCDEFG'[i%UN]+(Math.floor(i/UN)+1);
+// Lati di una casella: 0 su, 1 destra, 2 giù, 3 sinistra. UE = muro corrispondente (-1 = bordo), UV = casella di là
+const UE=[], UV=[];
+for(let i=0;i<UU;i++){ const x=i%UN, y=Math.floor(i/UN);
+  UE.push([y?(i-UN)*2+1:-1, x<UN-1?i*2:-1, y<UN-1?i*2+1:-1, x?(i-1)*2:-1]); UV.push([y?i-UN:-1, x<UN-1?i+1:-1, y<UN-1?i+UN:-1, x?i-1:-1]); }
+const uOpen=(s,i,d)=>UE[i][d]>=0&&!s.w[UE[i][d]];
+
+// Caselle raggiungibili da una pedina, con la strada più corta; restare fermi vale come mossa
+function uReach(s,c){
+  const from={[c]:-1}, out=[c]; let q=[c];
+  for(let k=0;k<2;k++){ const n=[]; for(const i of q) for(let d=0;d<4;d++){ const j=UV[i][d]; if(!uOpen(s,i,d)||j in from||s.occ[j]) continue; from[j]=i; n.push(j); out.push(j); } q=n; }
+  return out.filter(i=>[0,1,2,3].some(d=>uOpen(s,i,d)));
+}
+// Zone separate dai muri: own = padrone di ogni casella (0, 1, 2 contesa, -1 vuota), done = nessuna zona contesa
+function uReg(s){
+  const own=Array(UU).fill(-2), sc=[0,0], big=[0,0]; let done=true;
+  for(let a=0;a<UU;a++){ if(own[a]!==-2) continue;
+    const q=[a]; own[a]=-1; let m=0;
+    for(const i of q){ m|=s.occ[i]; for(let d=0;d<4;d++){ const j=UV[i][d]; if(uOpen(s,i,d)&&own[j]===-2){own[j]=-1;q.push(j);} } }
+    const o=m===3?2:m-1; q.forEach(i=>own[i]=o);
+    if(o===2) done=false; else if(o>=0){ sc[o]+=q.length; big[o]=Math.max(big[o],q.length); } }
+  return {own,sc,big,done};
+}
+const uWin=r=>r.sc[0]!==r.sc[1]?(r.sc[0]>r.sc[1]?0:1):r.big[0]!==r.big[1]?(r.big[0]>r.big[1]?0:1):-1;
+const uFull=s=>s.pos[0].length===UP&&s.pos[1].length===UP;
+
+function uNew(mode){
+  oClose(); stopLocal();
+  const first=mode==='cpu'&&Math.random()<.5?1:0, occ=Array(UU).fill(0);
+  UFIX.forEach((a,p)=>a.forEach(i=>occ[i]=p+1));
+  WG={mode,names:pn(mode),pos:UFIX.map(a=>a.slice()),occ,w:Array(UU*2).fill(0),first,cur:first,hist:[],phase:'play',
+     sel:-1,to:-1,side:-1,deadline:null,thinking:false,sentN:-1};
+  markGame('mur'); renderU(); T.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function uIntro(){
+  T.innerHTML=`
+  <div style="display:flex;flex-direction:column;gap:12px">
+    <div class="eyebrow">${t('rulesOf',{g:gname('mur')})}</div>
+    <ul class="rules">${[1,2,3,4,5,6].map(i=>`<li>${t('mur_r'+i,{s:USECS})}</li>`).join('')}</ul>
+    <div class="row">${lvSeg(ulevel,'ulv')}</div>
+    <div class="row"><button class="btn" data-ugo="cpu">${t('playCpu')}</button><button class="btn ghost" data-ugo="2p">${t('play2p')}</button></div>
+  </div>`;
+  T.querySelectorAll('[data-ugo]').forEach(b=>b.onclick=()=>uNew(b.dataset.ugo));
+  T.querySelectorAll('[data-ulv]').forEach(b=>b.onclick=()=>{ulevel=b.dataset.ulv;try{localStorage.setItem('mur-level',ulevel)}catch(e){}uIntro();});
+}
+
+function uHeader(r){
+  const on=p=>WG.phase==='play'&&WG.cur===p?'on':'';
+  return `<div class="score">
+    <div class="pl a ${on(0)}"><div class="n">${esc(WG.names[0])}</div><div class="v" style="font-size:1rem">${t('u_nC',{n:r.sc[0]})}</div></div>
+    <div class="mid"><span>${gname('mur')}</span><strong>${WG.phase==='end'?t('end'):uFull(WG)?t('roundN',{n:Math.floor((WG.hist.length-4)/2)+1}):t('u_setup')}</strong></div>
+    <div class="pl b ${on(1)}"><div class="n">${esc(WG.names[1])}</div><div class="v" style="font-size:1rem">${t('u_nC',{n:r.sc[1]})}</div></div>
+  </div>`;
+}
+const uPiece=(p,k)=>`<i class="upiece p${p} ${k||''}"></i>`;
+const uLine=e=>{const i=e>>1, x=i%UN, y=Math.floor(i/UN); return e&1?`M${x+.08} ${y+1}h.84`:`M${x+1} ${y+.08}v.84`;};
+
+function uGrid(my,r){
+  const place=!uFull(WG), {sel,to,side}=WG, c0=sel>=0?WG.pos[WG.cur][sel]:-1, reach=my&&sel>=0&&to<0?uReach(WG,c0):[], last=WG.hist[WG.hist.length-1];
+  const cells=[...Array(UU).keys()].map(i=>{
+    const o=WG.occ[i], ghost=to>=0&&to!==c0&&i===c0, shown=to>=0&&i===to?WG.cur+1:ghost?0:o;
+    const can=my&&(place?!o:to>=0?false:sel>=0?reach.includes(i):o===WG.cur+1&&uReach(WG,i).length>0);
+    const near=my&&to>=0&&[0,1,2,3].some(d=>UV[to][d]===i&&uOpen(WG,to,d)), swap=my&&!place&&o===WG.cur+1&&!near;
+    const lab=[uPos(i),shown&&esc(WG.names[shown-1]),r.own[i]>=0&&r.own[i]<2&&uFull(WG)&&t('u_landOf',{n:esc(WG.names[r.own[i]])}),can&&(place?t('u_aPlace'):sel<0?t('u_aPick'):i===c0?t('u_aStay'):t('u_aGo'))].filter(Boolean).join(', ');
+    return `<button class="uc ${uFull(WG)&&r.own[i]>=0&&r.own[i]<2?'t'+r.own[i]:''} ${can?'can':''} ${last&&last.k==='m'&&last.a===i&&to<0?'was':''}" data-uc="${i}" aria-label="${lab}" ${can||near||swap?'':'disabled'}>${shown?uPiece(shown-1,(sel>=0&&(i===to||(to<0&&i===c0))?'sel ':'')+(last&&last.b===i&&to<0&&sel<0?'last':'')):ghost?uPiece(WG.cur,'ghost'):''}</button>`;
+  }).join('');
+  const walls=WG.w.map((v,e)=>v?`<path class="p${v-1} ${last&&last.e===e?'new':''}" d="${uLine(e)}"/>`:'').join('')+(side>=0?`<path class="p${WG.cur} new" d="${uLine(UE[to][side])}"/>`:'');
+  const hs=my&&to>=0?[0,1,2,3].filter(d=>uOpen(WG,to,d)).map(d=>{const x=to%UN+.5+[0,.5,0,-.5][d], y=Math.floor(to/UN)+.5+[-.5,0,.5,0][d];
+    return `<button class="uh ${d&1?'v':''} ${side===d?'on':''}" data-us="${d}" aria-pressed="${side===d}" aria-label="${t('u_side'+d)}" style="left:${x/UN*100}%;top:${y/UN*100}%"></button>`;}).join(''):'';
+  return `<div class="uwrap"><div class="ucols" aria-hidden="true">${[...'ABCDEFG'].map(x=>`<span>${x}</span>`).join('')}</div><div class="urows" aria-hidden="true">${[1,2,3,4,5,6,7].map(x=>`<span>${x}</span>`).join('')}</div><div class="ugrid">${cells}<svg class="uwalls" viewBox="0 0 ${UN} ${UN}" aria-hidden="true">${walls}</svg>${hs}</div></div>`;
+}
+// Ultima mossa dell'altro, in una frase
+function uNews(){
+  const h=WG.hist[WG.hist.length-1]; if(!h) return '';
+  const you=youP(WG.mode,h.p), n=esc(WG.names[h.p]);
+  if(h.late) return ty('u_late',{n},you);
+  return you?'':h.k==='p'?t('u_oPlace',{n,c:uPos(h.b)}):h.a===h.b?t('u_oStay',{n,c:uPos(h.b)}):t('u_oMove',{n,a:uPos(h.a),c:uPos(h.b)});
+}
+
+function renderU(){
+  if(!WG){uIntro();return;}
+  const ae=document.activeElement, ad=ae&&T.contains(ae)?ae.dataset:{}, fc=ad.uc, fs=ad.us;
+  const online=WG.mode==='on', two=WG.mode==='2p', stop=online&&(!MT||MT.gone||MT.quit!=null), r=uReg(WG);
+  const my=WG.phase==='play'&&!away(WG.mode,WG.cur)&&!stop&&WG.sentN!==WG.hist.length;
+  if(my&&(utimed||online)&&!WG.deadline) WG.deadline=Date.now()+USECS*1000;
+  if(!uFull(WG)) r.sc=[0,0];
+  let body;
+  if(WG.phase==='end'){
+    body=`<div class="cover" style="padding:10px"><div class="eyebrow">${t('gameOver')}</div><h2>${wmsg(WG.mode,WG.winner,WG.names)}</h2><p class="lede">${V(WG.why)}</p></div>
+    <div class="row" style="justify-content:center"><button class="btn" id="uagain">${t('rematch')}</button><button class="btn ghost" id="umenu">${t('rulesModes')}</button></div>
+    ${uGrid(false,r)}`;
+  } else {
+    const timer=WG.deadline&&my?`<span class="timer" id="utimer">${Math.max(0,Math.ceil((WG.deadline-Date.now())/1000))} s</span>`:'';
+    const news=uNews(), step=!uFull(WG)?'u_doPlace':WG.sel<0?'u_doPick':WG.to<0?'u_doGo':WG.side<0?'u_doWall':'u_doOk';
+    const who=my?`${two?`<b class="zwho p${WG.cur}">${esc(WG.names[WG.cur])}</b>: `:''}${two?t(step):t(step).replace(/^./,x=>x.toUpperCase())}`:WG.mode==='cpu'?t('cpuReasoning'):stop?'':t('z_oppTurn',{n:esc(WG.names[WG.cur])});
+    body=`<p class="ctr umsg">${news?`<b class="zev">${news}</b> `:''}${who}</p>
+    ${uGrid(my,r)}
+    <div class="row" style="justify-content:center;min-height:44px">${my?`${uFull(WG)?`<button class="btn" id="uok" ${WG.side<0?'disabled':''}>${t('u_ok')}</button><button class="btn ghost" id="uundo" ${WG.sel<0?'disabled':''}>${t('u_undo')}</button>`:''}${timer}`:''}</div>`;
+  }
+  body+=`<p class="label ctr2">${t('u_legend')}</p>`;
+  if(WG.phase==='play'&&!online) body+=`<div class="row">${WG.mode==='cpu'?lvSeg(ulevel,'ulv'):''}<span class="label">${t('time')}</span><div class="seg" role="group" aria-label="${t('time')}"><button data-ut="1" aria-pressed="${utimed}">${USECS} s</button><button data-ut="0" aria-pressed="${!utimed}">${t('off')}</button></div></div>`;
+  T.innerHTML=uHeader(r)+body;
+  bindU(my);
+  if(fc!==undefined||fs!==undefined){ const b=(fs!==undefined&&T.querySelector('#uok:not(:disabled)'))||T.querySelector('.uh')||T.querySelector(`[data-uc="${fc}"]:not(:disabled)`)||T.querySelector('.uc.can'); if(b) b.focus({preventScroll:true}); }
+  if(WG.phase==='play'&&WG.mode==='cpu'&&WG.cur===1&&!WG.thinking){ const z=WG; z.thinking=true; setTimeout(()=>{ if(WG===z) cpuU(); },uFull(WG)?900:600); }
+}
+
+function bindU(my){
+  const q=id=>document.getElementById(id), each=(a,f)=>T.querySelectorAll(`[data-${a}]`).forEach(b=>b.onclick=()=>f(b.dataset[a]));
+  const on=(id,f)=>{const b=q(id); if(b) b.onclick=f;};
+  if(my){
+    each('uc',v=>{ v=+v; const g=WG, mine=g.pos[g.cur].indexOf(v);
+      if(!uFull(g)) return g.occ[v]?0:uDo('p',v);
+      if(g.to>=0){ const d=UV[g.to].indexOf(v); if(d>=0&&uOpen(g,g.to,d)) g.side=d; else if(mine>=0){g.sel=mine;g.to=g.side=-1;} }
+      else if(g.sel>=0&&uReach(g,g.pos[g.cur][g.sel]).includes(v)) g.to=v;
+      else if(mine>=0) g.sel=mine;
+      renderU(); });
+    each('us',v=>{WG.side=+v;renderU();});
+    on('uok',()=>{ if(WG.side>=0) uDo('m',WG.sel,WG.to,WG.side); });
+    on('uundo',()=>{ if(WG.to>=0) WG.to=WG.side=-1; else WG.sel=-1; renderU(); });
+  }
+  each('ulv',v=>{if(WG.mode==='cpu'&&WG.phase!=='end')WG.lv=lvMin(WG.lv||ulevel,v);ulevel=v;try{localStorage.setItem('mur-level',ulevel)}catch(e){}renderU();});
+  each('ut',v=>{utimed=v==='1';try{localStorage.setItem('mur-time',v)}catch(e){}WG.deadline=null;renderU();});
+  on('uagain',()=>uNew(WG.mode));
+  on('umenu',()=>{WG=null;renderU();});
+}
+const uValid=(p,k,a,b,d)=>k==='p'?!uFull(WG)&&Number.isInteger(a)&&a>=0&&a<UU&&!WG.occ[a]
+  :k==='m'&&uFull(WG)&&[0,1,2,3].includes(a)&&uReach(WG,WG.pos[p][a]).includes(b)&&[0,1,2,3].includes(d)&&uOpen(WG,b,d);
+// Mossa del giocatore su questo dispositivo: 'p' mette una pedina (casella), 'm' muove (pedina, arrivo, lato del muro)
+function uDo(k,a,b,d,late){
+  const n=WG.hist.length; WG.deadline=null;
+  if(WG.mode==='on'){ WG.sentN=n; act('um',k,a,k==='m'?b:0,k==='m'?d:0,late?1:0,n); renderU(); return; }
+  uMove(WG.cur,k,a,b,d,late);
+}
+function uMove(p,k,a,b,d,late){
+  const h={p,k}; if(late) h.late=true;
+  if(k==='p'){ WG.pos[p].push(a); WG.occ[a]=p+1; h.b=a; }
+  else { h.a=WG.pos[p][a]; h.b=b; h.e=UE[b][d]; WG.occ[h.a]=0; WG.occ[b]=p+1; WG.pos[p][a]=b; WG.w[h.e]=p+1; }
+  WG.hist.push(h); WG.deadline=null; WG.thinking=false; WG.sel=WG.to=WG.side=-1;
+  // Le ultime pedine si mettono nell'ordine 1-2-2-1, poi comincia il primo
+  const n=WG.hist.length; WG.cur=n<4?(n===3?WG.first:1-WG.first):(n%2?1-WG.first:WG.first);
+  if(k==='m'){ const r=uReg(WG); if(r.done) return uEnd(r); }
+  renderU();
+}
+function uEnd(r){
+  const w=uWin(r); WG.phase='end'; WG.winner=w; WG.deadline=null;
+  WG.why=()=>`${t('u_final',{n:esc(WG.names[0]),m:esc(WG.names[1]),a:r.sc[0],b:r.sc[1]})}${r.sc[0]===r.sc[1]?' '+t(w<0?'u_same':'u_big',{a:Math.max(...r.big),b:Math.min(...r.big)}):''}`;
+  if(WG.mode==='cpu'&&!WG.rec){WG.rec=true;recordResult('mur',WG.lv||ulevel,w);}
+  renderU();
+}
+function uRandom(p){
+  if(!uFull(WG)) return ['p',pick([...Array(UU).keys()].filter(i=>!WG.occ[i]))];
+  const a=pick([0,1,2,3].filter(k=>uReach(WG,WG.pos[p][k]).length)), b=pick(uReach(WG,WG.pos[p][a]));
+  return ['m',a,b,pick([0,1,2,3].filter(d=>uOpen(WG,b,d)))];
+}
+
+// Computer: valuta una posizione contando le caselle a cui arriva prima lui e quelle a cui arrivi prima tu,
+// e guarda avanti qualche mossa tenendo solo le più promettenti.
+// Livelli misurati con partite simulate contro il livello medio: facile vince circa 26%, difficile 80%. Chi comincia vince circa la metà delle volte.
+const UCPU={facile:{err:.4,look:[]},medio:{err:.25,look:[]},difficile:{err:.15,look:[8]}};
+function uDist(s,p){ const D=Array(UU).fill(99), q=s.pos[p].slice(); q.forEach(i=>D[i]=0);
+  for(const i of q) for(let d=0;d<4;d++){ const j=UV[i][d]; if(uOpen(s,i,d)&&D[j]===99){D[j]=D[i]+1;q.push(j);} } return D; }
+function uEval(s,p){ // positivo = bene per p
+  const A=uDist(s,p), B=uDist(s,1-p); let v=0, mixed=false;
+  for(let i=0;i<UU;i++){ const a=A[i], b=B[i]; if(a===99&&b===99) continue;
+    if(b===99) v+=1; else if(a===99) v-=1; else { mixed=true; const x=b-a; v+=x>2?.75:x<-2?-.75:x*.3; } }
+  if(!mixed){ const r=uReg(s), w=uWin(r); v+=w<0?0:w===p?100:-100; }
+  return v;
+}
+function uGen(s,p){ const o=[]; s.pos[p].forEach((c,a)=>uReach(s,c).forEach(b=>{for(let d=0;d<4;d++) if(uOpen(s,b,d)) o.push([a,b,d]);})); return o; }
+function uTry(s,p,m,f){ const [a,b,d]=m, c=s.pos[p][a], e=UE[b][d]; s.occ[c]=0; s.occ[b]=p+1; s.pos[p][a]=b; s.w[e]=1; const v=f(); s.w[e]=0; s.pos[p][a]=c; s.occ[b]=0; s.occ[c]=p+1; return v; }
+function uSearch(s,p,look,al,be){
+  const L=shuffle(uGen(s,p)).map(m=>({m,v:uTry(s,p,m,()=>uEval(s,p))})).sort((x,y)=>y.v-x.v);
+  if(!look.length||L[0].v>50) return L[0];
+  let best=null;
+  for(const x of L.slice(0,look[0])){ const v=x.v<-50?x.v:-uTry(s,p,x.m,()=>uSearch(s,1-p,look.slice(1),-be,-al).v);
+    if(!best||v>best.v) best={m:x.m,v}; al=Math.max(al,v); if(al>=be) break; }
+  return best;
+}
+function cpuMoveU(p,lv){
+  if(Math.random()<lv.err) return uRandom(p);
+  const s={pos:WG.pos.map(a=>a.slice()),occ:WG.occ.slice(),w:WG.w.slice()};
+  if(!uFull(WG)){ let bv=-1e9, b=0; for(const i of shuffle([...Array(UU).keys()].filter(i=>!s.occ[i]))){ s.pos[p].push(i); const v=uEval(s,p); s.pos[p].pop(); if(v>bv){bv=v;b=i;} } return ['p',b]; }
+  return ['m',...uSearch(s,p,lv.look,-1e9,1e9).m];
+}
+function cpuU(){
+  if(!WG||WG.phase!=='play'||WG.mode!=='cpu'||WG.cur!==1) return;
+  uMove(1,...cpuMoveU(1,UCPU[ulevel]||UCPU.medio));
+}
+
+setInterval(()=>{
+  if(!WG||!WG.deadline||WG.phase!=='play') return;
+  const left=Math.max(0,Math.ceil((WG.deadline-Date.now())/1000));
+  const el=document.getElementById('utimer'); if(el){el.textContent=left+' s';el.classList.toggle('low',left<=10);}
+  if(left<=0){ if(WG.mode==='on'&&(!MT||WG.cur!==MT.me||WG.sentN===WG.hist.length)){WG.deadline=null;return;}
+    if(WG.side>=0) uDo('m',WG.sel,WG.to,WG.side); else { const [k,a,b,d]=uRandom(WG.cur); uDo(k,a,b,d,true); } }
+},250);
+
+$('#go-mur-cpu').onclick=()=>uNew('cpu');
+$('#go-mur-2p').onclick=()=>uNew('2p');
+$('#go-mur-rules').onclick=()=>{oClose();stopLocal();markGame('mur');uIntro();T.scrollIntoView({behavior:'smooth',block:'start'});};
+
 // ================= CLASSIFICA =================
-const GNAMES={rib:1,filo:1,co:1,mb:1,bil:1,pas:1};
+const GNAMES={rib:1,filo:1,co:1,mb:1,bil:1,pas:1,mur:1};
 const PTS={facile:1,medio:3,difficile:5};
 const LB={rows:[],loaded:false,slow:false,err:false,msg:'',tab:'all',pending:Promise.resolve()};
 function readStats(){try{return JSON.parse(localStorage.getItem('sdp-stats')||'{}')||{};}catch(e){return {};}}
@@ -3210,7 +3495,7 @@ function renderOBoard(){
 }
 // Pagina personale di un giocatore, sul tavolo
 const inMatch=()=>!!(MT&&MT.started&&onObj()&&onObj().phase!=='end'&&!MT.gone&&MT.quit==null);
-const reAct=()=>{ if(ACTIVE==='filo') renderF(); else if(ACTIVE==='co') renderC(); else if(ACTIVE==='mb') renderM(); else if(ACTIVE==='bil') renderB(); else if(ACTIVE==='pas') renderK(); else render(); };
+const reAct=()=>{ if(ACTIVE==='filo') renderF(); else if(ACTIVE==='co') renderC(); else if(ACTIVE==='mb') renderM(); else if(ACTIVE==='bil') renderB(); else if(ACTIVE==='pas') renderK(); else if(ACTIVE==='mur') renderU(); else render(); };
 // Riga sotto il pulsante Cerca: ricorda di accedere per far contare la partita
 function accHint(){
   return `<p class="label">${t('onFriendly')}</p>`;
@@ -3264,16 +3549,16 @@ $('#go-co-cpu').onclick=()=>cNew('cpu');
 $('#go-co-2p').onclick=()=>cNew('2p');
 $('#go-filo-cpu').onclick=()=>fNew('cpu');
 $('#go-filo-2p').onclick=()=>fNew('2p');
-$('#go-filo-rules').onclick=()=>{oClose();G=null;F=null;C=null;M=null;Z=null; PB=null;fIntro();T.scrollIntoView({behavior:'smooth',block:'start'});};
+$('#go-filo-rules').onclick=()=>{oClose();G=null;F=null;C=null;M=null;Z=null; PB=null; WG=null;fIntro();T.scrollIntoView({behavior:'smooth',block:'start'});};
 $('#go-cpu').onclick=()=>newGame('cpu');
 ONGAMES.forEach(g=>{$('#go-'+g+'-on').onclick=()=>onlineIntro(g);});
-render=withBar(render); renderC=withBar(renderC); renderM=withBar(renderM); renderF=withBar(renderF); renderB=withBar(renderB); renderK=withBar(renderK);
+render=withBar(render); renderC=withBar(renderC); renderM=withBar(renderM); renderF=withBar(renderF); renderB=withBar(renderB); renderK=withBar(renderK); renderU=withBar(renderU);
 window.addEventListener('pagehide',()=>{mmStop();netQuit(true);});
 $('#go-2p').onclick=()=>newGame('2p');
 function setLang(l){
   if(!LANGS.includes(l)||l===LANG) return;
   LANG=l; try{localStorage.setItem('sdp-lang',l)}catch(e){}
-  [G,F,C,M,Z,PB].forEach(o=>{if(o) o.names=pn(o.mode);});
+  [G,F,C,M,Z,PB,WG].forEach(o=>{if(o) o.names=pn(o.mode);});
   if(ACC.view&&T.querySelector('#aclose')){applyStatic();renderBoard();accRefresh();return;}
   renderAcct(); renderOBoard();
   renderAsk();
@@ -3281,7 +3566,7 @@ function setLang(l){
   if(MM){applyStatic();renderSearch();renderBoard();return;}
   if(OSCR&&!onObj()){applyStatic();onlineIntro(OSCR);renderBoard();return;}
   applyStatic();
-  if(ACTIVE==='filo') renderF(); else if(ACTIVE==='co') renderC(); else if(ACTIVE==='mb') renderM(); else if(ACTIVE==='bil') renderB(); else if(ACTIVE==='pas') renderK(); else render();
+  if(ACTIVE==='filo') renderF(); else if(ACTIVE==='co') renderC(); else if(ACTIVE==='mb') renderM(); else if(ACTIVE==='bil') renderB(); else if(ACTIVE==='pas') renderK(); else if(ACTIVE==='mur') renderU(); else render();
   renderBoard();
 }
 document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));

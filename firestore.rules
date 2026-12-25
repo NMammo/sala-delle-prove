@@ -12,10 +12,11 @@ service cloud.firestore {
         && isInt(g, 'w') && isInt(g, 'l') && isInt(g, 'd') && isInt(g, 'pts');
     }
     function okGames(gs) {
-      return gs is map && gs.keys().hasOnly(['rib', 'filo', 'co', 'mb', 'bil', 'pas'])
+      return gs is map && gs.keys().hasOnly(['rib', 'filo', 'co', 'mb', 'bil', 'pas', 'mur'])
         && (!('rib' in gs) || okG(gs.rib)) && (!('filo' in gs) || okG(gs.filo))
         && (!('co' in gs) || okG(gs.co)) && (!('mb' in gs) || okG(gs.mb))
-        && (!('bil' in gs) || okG(gs.bil)) && (!('pas' in gs) || okG(gs.pas));
+        && (!('bil' in gs) || okG(gs.bil)) && (!('pas' in gs) || okG(gs.pas))
+        && (!('mur' in gs) || okG(gs.mur));
     }
     function okDoc(d) {
       return d.keys().hasOnly(['name', 'pts', 'games', 'hist', 'cpu', 'updated', 'hidden'])
