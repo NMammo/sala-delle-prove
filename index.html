@@ -20,7 +20,7 @@
 @font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/jetbrains-mono-latin-700-normal.woff2) format("woff2")}
 </style>
 <style>
-/* Layout: una sala da gioco notturna. Insegna in alto, sette "tavoli" (i giochi) in fila, e sotto il tavolo verde dove si gioca.
+/* Layout: una sala da gioco notturna. Insegna in alto, i "tavoli" (i giochi) in fila, e sotto il tavolo verde dove si gioca.
    Look unico scuro e voluto: panno verde, ottone, carte color avorio. */
 :root{
   --bg:#0b1412; --felt:#10201c; --panel:#142722; --panel2:#1b332d; --line:#2a463e; --line2:#3a5d53;
@@ -304,6 +304,34 @@ button.kc:disabled{cursor:default}
 .uh.v{width:6.5%;height:11%}.uh::after{content:"";position:absolute;inset:-8px 0}.uh.v::after{inset:0 -8px}
 .uh.on{opacity:0}
 .umsg{min-height:3.1em}
+
+/* Quattro Tigri */
+.tgbs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+.tgb{min-width:0;display:flex;flex-direction:column;gap:8px;width:100%;max-width:440px;margin:0 auto;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.tgb.now{border-color:var(--brass);box-shadow:0 0 0 1px var(--brass) inset}
+.tgt{display:flex;justify-content:space-between;gap:8px;margin:0;font-size:.85rem;font-weight:700}
+.tgt span{display:flex;align-items:center;gap:6px;min-width:0}.tgt b{font:inherit;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tgt .c0{color:var(--p1)}.tgt .c1{color:var(--p2)}
+.tgt .tgp{width:24px;height:24px;flex:none}
+.tgi{margin:0;text-align:center}
+.tgg{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.tgl{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.tgl path{fill:none;stroke:var(--muted);stroke-width:.025;stroke-linejoin:round;opacity:.75}
+.tgc{position:relative;aspect-ratio:1;display:grid;place-items:center;min-width:0;margin:0;padding:0;border:0;border-radius:50%;background:none;color:var(--fg)}
+.tgc:disabled{cursor:default}
+.tgc.can::before{content:"";width:26%;height:26%;border-radius:50%;background:var(--brass);opacity:.8}
+.tgc.can:hover::before{opacity:1;transform:scale(1.25)}
+.tgc.can.bite::before{width:44%;height:44%;background:none;border:4px solid var(--flip)}
+.tgc.was:not(.can)::before{content:"";width:20%;height:20%;border-radius:50%;border:2px dashed var(--muted)}
+.tgc.was:has(.tgp)::before,.tgc.eaten:has(.tgp)::after{display:none}
+.tgc.eaten::after{content:"×";position:absolute;font-size:1.7rem;font-weight:700;line-height:1;color:var(--flip);opacity:.75;pointer-events:none}
+.tgp{display:block;overflow:visible;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
+.tgc .tgp.ti{width:80%;height:80%}.tgc .tgp.go{width:62%;height:62%}
+.tgp.p0 .f{fill:var(--p1)}.tgp.p1 .f{fill:var(--p2)}
+.tgp .s{fill:none;stroke:#0d1a17;stroke-width:2;stroke-linecap:round}.tgp .k{fill:#0d1a17}.tgp .w{fill:var(--paper)}.tgp .h{fill:none;stroke:var(--paper);stroke-width:3;stroke-linecap:round}
+.tgp.last{outline:2px dashed var(--fg);outline-offset:3px;border-radius:50%}.tgp.sel{outline:3px solid var(--brass);outline-offset:3px;border-radius:50%}
+.tgmsg{min-height:3.1em}.tgmsg .timer{display:inline-block;margin:2px 0}
+@media (max-width:640px){.tgbs{display:flex;flex-direction:column;gap:12px}.tgb{padding:10px}.tgb.now{order:-1}.tgbs:has(.now) .tgb:not(.now){max-width:62%}.tgb:not(.now) .tgt{font-size:.74rem}.tgb:not(.now) .tgt .tgp{width:18px;height:18px}}
+@media (min-width:961px){.games .game:last-child:nth-child(3n+2){grid-column:span 2}}
 </style>
 
 <div class="wrap">
@@ -316,7 +344,7 @@ button.kc:disabled{cursor:default}
     <div class="side">
       <div class="seg lang" role="group" aria-label="Lingua" data-i18n-aria="langAria"><button data-lang="it" aria-pressed="true" title="Italiano">IT</button><button data-lang="en" aria-pressed="false" title="English">EN</button><button data-lang="fr" aria-pressed="false" title="Français">FR</button><button data-lang="de" aria-pressed="false" title="Deutsch">DE</button></div>
       <div class="tally" aria-label="Riepilogo" data-i18n-aria="summary">
-        <div><b>7</b><span data-i18n="tGames">giochi</span></div>
+        <div><b>8</b><span data-i18n="tGames">giochi</span></div>
         <div><b>3</b><span data-i18n="tModes">modi di giocare</span></div>
       </div>
       <div class="acct" id="acct"></div>
@@ -391,6 +419,15 @@ button.kc:disabled{cursor:default}
       <p data-i18n="d_mur">Muovi una pedina e costruisci un muro, un turno alla volta. Quando i muri vi hanno separati, vince chi ha chiuso più caselle.</p>
       <div class="row"><button class="btn" id="go-mur-cpu" data-i18n="btnCpu">Contro il computer</button><button class="btn ghost" id="go-mur-2p" data-i18n="btn2p">In due</button><button class="btn ghost" id="go-mur-rules" data-i18n="btnRules">Regole</button><button class="btn ghost" id="go-mur-on" data-i18n="btnOnline">Online</button></div>
     </article>
+    <article class="game" data-game="tig">
+      <div class="emb" aria-hidden="true"><svg viewBox="0 0 200 84"><path d="M52 10h96v64H52zM52 42h96M100 10v64M52 10l96 64M148 10 52 74M100 10l48 32-48 32-48-32z" fill="none" stroke="#5f7d73" stroke-width="1.500"/>
+        <g transform="translate(82 24)"><g fill="#f28e7d"><circle cx="8" cy="8" r="5"/><circle cx="28" cy="8" r="5"/><circle cx="18" cy="18" r="14"/></g><path d="M18 5v6M13 6l1 5M23 6l-1 5M5 17l5 1M6 23l5-1M31 17l-5 1M30 23l-5-1" fill="none" stroke="#0d1a17" stroke-width="1.800" stroke-linecap="round"/><ellipse cx="18" cy="24" rx="6" ry="4.500" fill="#f3ecdc"/><path d="M15.500 21.500h5l-2.500 3z" fill="#0d1a17"/><circle cx="13" cy="16" r="1.900" fill="#0d1a17"/><circle cx="23" cy="16" r="1.900" fill="#0d1a17"/></g>
+        <g fill="#7cc3f0" stroke="#f3ecdc" stroke-width="1.500"><circle cx="52" cy="10" r="6"/><circle cx="148" cy="10" r="6"/><circle cx="52" cy="42" r="6"/><circle cx="148" cy="42" r="6"/><circle cx="100" cy="74" r="6"/><circle cx="148" cy="74" r="6"/></g></svg></div>
+      <div class="meta"><span class="tag hot" data-i18n="tagSiege">Caccia e assedio</span><span class="tag" data-i18n="tag2Boards">2 tavolieri</span></div>
+      <h2 data-i18n="g_tig">Quattro Tigri</h2>
+      <p data-i18n="d_tig">Su un tavoliere guidi le capre, sull'altro le tigri, nello stesso momento. Vince chi per primo mangia 5 capre o blocca tutte le tigri.</p>
+      <div class="row"><button class="btn" id="go-tig-cpu" data-i18n="btnCpu">Contro il computer</button><button class="btn ghost" id="go-tig-2p" data-i18n="btn2p">In due</button><button class="btn ghost" id="go-tig-rules" data-i18n="btnRules">Regole</button><button class="btn ghost" id="go-tig-on" data-i18n="btnOnline">Online</button></div>
+    </article>
   </section>
 
   <section class="table" id="table"></section>
@@ -398,7 +435,7 @@ button.kc:disabled{cursor:default}
 
   <section class="board" id="board" aria-label="Classifica" data-i18n-aria="lbAria"></section>
 
-  <p class="foot"><span data-i18n="foot">Versione 1.8.1. Con l'accesso i tuoi punti contro il computer sono legati al tuo account; senza accesso restano solo su questo dispositivo.</span> <a href="https://nmammo.github.io/sala-delle-prove/privacy.html" target="_blank" rel="noopener" data-i18n="privacy">Privacy</a></p>
+  <p class="foot"><span data-i18n="foot">Versione 1.9. Con l'accesso i tuoi punti contro il computer sono legati al tuo account; senza accesso restano solo su questo dispositivo.</span> <a href="https://nmammo.github.io/sala-delle-prove/privacy.html" target="_blank" rel="noopener" data-i18n="privacy">Privacy</a></p>
 </div>
 
 <script>
@@ -435,7 +472,7 @@ const TR={"eyebrowTop":["Logica · bluff · deduzione","Logic · bluff · deduct
 "btnRules":["Regole","Rules","Règles","Regeln"],
 "co_emb":["2 al posto · somma 9","2 in place · sum 9","2 bien placés · somme 9","2 richtig · Summe 9"],
 "lbAria":["Classifica","Leaderboard","Classement","Rangliste"],
-"foot":["Versione 1.8.1. Con l'accesso i tuoi punti contro il computer sono legati al tuo account; senza accesso restano solo su questo dispositivo.", "Version 1.8.1. When you're signed in, your points against the computer are tied to your account; without signing in they stay on this device only.", "Version 1.8.1. Une fois connecté, tes points contre l'ordinateur sont liés à ton compte ; sans connexion, ils restent seulement sur cet appareil.", "Version 1.8.1. Wenn du angemeldet bist, sind deine Punkte gegen den Computer an dein Konto gebunden; ohne Anmeldung bleiben sie nur auf diesem Gerät."],
+"foot":["Versione 1.9. Con l'accesso i tuoi punti contro il computer sono legati al tuo account; senza accesso restano solo su questo dispositivo.", "Version 1.9. When you're signed in, your points against the computer are tied to your account; without signing in they stay on this device only.", "Version 1.9. Une fois connecté, tes points contre l'ordinateur sont liés à ton compte ; sans connexion, ils restent seulement sur cet appareil.", "Version 1.9. Wenn du angemeldet bist, sind deine Punkte gegen den Computer an dein Konto gebunden; ohne Anmeldung bleiben sie nur auf diesem Gerät."],
 "btnOnline":["Online", "Online", "En ligne", "Online"],
 "frTitle":["Sfida un amico","Challenge a friend","Défie un ami","Fordere einen Freund heraus"],
 "frDesc":["Scrivi il suo nome di gioco: se ha l'app aperta gli arriva la tua richiesta. Altrimenti mandagli un link d'invito.","Type their player name: if they have the app open, they get your request. Otherwise send them an invite link.","Écris son nom de joueur : si l'application est ouverte chez lui, il reçoit ta demande. Sinon, envoie-lui un lien d'invitation.","Gib den Spielernamen ein: Ist die App dort geöffnet, kommt deine Anfrage an. Sonst schick einen Einladungslink."],
@@ -621,6 +658,43 @@ const TR={"eyebrowTop":["Logica · bluff · deduzione","Logic · bluff · deduct
 "u_side1":["muro a destra","wall on the right","mur à droite","Mauer rechts"],
 "u_side2":["muro sotto","wall below","mur en dessous","Mauer unten"],
 "u_side3":["muro a sinistra","wall on the left","mur à gauche","Mauer links"],
+"g_tig":["Quattro Tigri","Four Tigers","Quatre Tigres","Vier Tiger"],
+"d_tig":["Su un tavoliere guidi le capre, sull'altro le tigri, nello stesso momento. Vince chi per primo mangia 5 capre o blocca tutte le tigri.","You lead the goats on one board and the tigers on the other, at the same time. The first to eat 5 goats or trap all the tigers wins.","Tu mènes les chèvres sur un plateau et les tigres sur l'autre, en même temps. Le premier qui mange 5 chèvres ou bloque tous les tigres gagne.","Auf einem Brett führst du die Ziegen, auf dem anderen die Tiger, beides zugleich. Wer zuerst 5 Ziegen frisst oder alle Tiger einsperrt, gewinnt."],
+"tagSiege":["Caccia e assedio","Hunt and siege","Chasse et siège","Jagd und Belagerung"],
+"tag2Boards":["2 tavolieri","2 boards","2 plateaux","2 Bretter"],
+"onT_tig":["90 s per ogni mossa.","90 s per move.","90 s par coup.","90 s pro Zug."],
+"tig_r1":["Si gioca su <b>due tavolieri insieme</b>: su uno hai le <b>capre</b>, sull'altro le <b>tigri</b>. Chi vince per primo su uno dei due vince la partita.","You play on <b>two boards at once</b>: you have the <b>goats</b> on one and the <b>tigers</b> on the other. Whoever wins first on either board wins the game.","On joue sur <b>deux plateaux à la fois</b> : tu as les <b>chèvres</b> sur l'un et les <b>tigres</b> sur l'autre. Le premier qui gagne sur l'un des deux gagne la partie.","Gespielt wird auf <b>zwei Brettern zugleich</b>: Auf einem hast du die <b>Ziegen</b>, auf dem anderen die <b>Tiger</b>. Wer zuerst auf einem der beiden gewinnt, gewinnt die Partie."],
+"tig_r2":["Le quattro tigri partono dagli angoli. Le 20 capre partono fuori: a ogni turno <b>ne metti una</b> su un incrocio libero. Solo quando sono tutte in gioco una capra può <b>muoversi</b>, di un passo lungo le linee.","The four tigers start in the corners. The 20 goats start off the board: each turn you <b>place one</b> on a free point. Only once all are in play can a goat <b>move</b>, one step along the lines.","Les quatre tigres partent des coins. Les 20 chèvres commencent hors du plateau : à chaque tour, tu en <b>poses une</b> sur un point libre. Une chèvre ne peut <b>bouger</b>, d'un pas le long des lignes, que lorsqu'elles sont toutes en jeu.","Die vier Tiger starten in den Ecken. Die 20 Ziegen sind anfangs nicht auf dem Brett: In jedem Zug <b>setzt du eine</b> auf einen freien Punkt. Erst wenn alle im Spiel sind, darf eine Ziege <b>ziehen</b>, einen Schritt entlang der Linien."],
+"tig_r3":["Una tigre si muove di un passo lungo le linee, oppure <b>salta</b> una capra vicina e la mangia, se l'incrocio subito dopo, in linea retta, è libero. Una capra per turno.","A tiger moves one step along the lines, or <b>jumps</b> a neighbouring goat and eats it, if the very next point in a straight line is free. One goat per turn.","Un tigre avance d'un pas le long des lignes, ou <b>saute</b> par-dessus une chèvre voisine et la mange, si le point juste après, en ligne droite, est libre. Une chèvre par tour.","Ein Tiger zieht einen Schritt entlang der Linien oder <b>springt</b> über eine benachbarte Ziege und frisst sie, wenn der Punkt direkt dahinter in gerader Linie frei ist. Eine Ziege pro Zug."],
+"tig_r4":["Le tigri vincono mangiando <b>5 capre</b>. Le capre vincono quando <b>nessuna tigre può più muoversi</b>.","The tigers win by eating <b>5 goats</b>. The goats win when <b>no tiger can move any more</b>.","Les tigres gagnent en mangeant <b>5 chèvres</b>. Les chèvres gagnent quand <b>plus aucun tigre ne peut bouger</b>.","Die Tiger gewinnen, wenn sie <b>5 Ziegen</b> gefressen haben. Die Ziegen gewinnen, wenn <b>kein Tiger mehr ziehen kann</b>."],
+"tig_r5":["Chi comincia muove una sua capra. Poi ognuno fa <b>due mosse di fila</b>: prima risponde con le tigri, poi passa all'altro tavoliere e muove le capre.","The first player starts with one goat move. From then on each player makes <b>two moves in a row</b>: first the tigers reply, then it's over to the other board for a goat move.","Celui qui commence joue une chèvre. Ensuite, chacun joue <b>deux coups de suite</b> : d'abord les tigres répondent, puis on passe à l'autre plateau pour jouer une chèvre.","Wer anfängt, macht einen Ziegenzug. Danach macht jeder <b>zwei Züge hintereinander</b>: Erst antworten die Tiger, dann geht es auf dem anderen Brett mit den Ziegen weiter."],
+"tig_r6":["Se dopo <b>{n} giri</b> nessuno ha vinto, vince chi ha mangiato più capre; se sono pari, chi ha bloccato più tigri.","If nobody has won after <b>{n} rounds</b>, whoever has eaten more goats wins; if equal, whoever has trapped more tigers.","Si personne n'a gagné après <b>{n} tours</b>, celui qui a mangé le plus de chèvres gagne ; en cas d'égalité, celui qui a bloqué le plus de tigres.","Hat nach <b>{n} Runden</b> niemand gewonnen, gewinnt, wer mehr Ziegen gefressen hat; bei Gleichstand, wer mehr Tiger eingesperrt hat."],
+"tig_r7":["Hai {s} s per ogni mossa: se scadono, si gioca una mossa a caso. Se le tue capre non possono muoversi, quel turno salta.","You have {s} s per move: if they run out, a random move is played. If your goats can't move, that turn is skipped.","Tu as {s} s par coup : s'ils s'écoulent, un coup est joué au hasard. Si tes chèvres ne peuvent pas bouger, ce tour est sauté.","Du hast {s} s pro Zug: Sind sie um, wird zufällig gezogen. Können deine Ziegen nicht ziehen, entfällt dieser Zug."],
+"tg_round":["Giro {n}/{m}","Round {n}/{m}","Tour {n}/{m}","Runde {n}/{m}"],
+"tg_ate":["mangiate: {n}/{m}","eaten: {n}/{m}","mangées : {n}/{m}","gefressen: {n}/{m}"],
+"tg_boardN":["Tavoliere {n}","Board {n}","Plateau {n}","Brett {n}"],
+"tg_info":["Capre da mettere: {h} · mangiate: {e}/{m} · tigri bloccate: {s}/4","Goats to place: {h} · eaten: {e}/{m} · tigers trapped: {s}/4","Chèvres à poser : {h} · mangées : {e}/{m} · tigres bloqués : {s}/4","Ziegen übrig: {h} · gefressen: {e}/{m} · Tiger eingesperrt: {s}/4"],
+"tg_doPut":["metti una capra su un incrocio libero.","place a goat on a free point.","pose une chèvre sur un point libre.","setz eine Ziege auf einen freien Punkt."],
+"tg_doGoat":["scegli la capra da muovere.","choose the goat to move.","choisis la chèvre à déplacer.","wähl die Ziege, die du ziehen willst."],
+"tg_doGoatGo":["tocca dove mandare la capra.","tap where the goat should go.","touche le point où envoyer la chèvre.","tippe auf das Ziel der Ziege."],
+"tg_doTiger":["scegli la tigre da muovere.","choose the tiger to move.","choisis le tigre à déplacer.","wähl den Tiger, den du ziehen willst."],
+"tg_doTigerGo":["tocca dove mandare la tigre. Un cerchio grande vuol dire che mangia.","tap where the tiger should go. A large ring means it eats.","touche le point où envoyer le tigre. Un grand cercle veut dire qu'il mange.","tippe auf das Ziel des Tigers. Ein großer Ring heißt, dass er frisst."],
+"tg_bit":["{n} ha mangiato la capra in {c}.","{n} ate the goat on {c}.","{n} a mangé la chèvre en {c}.","{n} hat die Ziege auf {c} gefressen."],
+"tg_bit_you":["Hai mangiato la capra in {c}.","You ate the goat on {c}.","Tu as mangé la chèvre en {c}.","Du hast die Ziege auf {c} gefressen."],
+"tg_pass":["{n}: le capre non possono muoversi, turno saltato.","{n}: the goats can't move, turn skipped.","{n} : les chèvres ne peuvent pas bouger, tour sauté.","{n}: Die Ziegen können nicht ziehen, Zug entfällt."],
+"tg_pass_you":["Le tue capre non possono muoversi: turno saltato.","Your goats can't move: turn skipped.","Tes chèvres ne peuvent pas bouger : tour sauté.","Deine Ziegen können nicht ziehen: Zug entfällt."],
+"tg_wTiger":["{n}: le tigri hanno mangiato {m} capre.","{n}: the tigers have eaten {m} goats.","{n} : les tigres ont mangé {m} chèvres.","{n}: Die Tiger haben {m} Ziegen gefressen."],
+"tg_wTiger_you":["Le tue tigri hanno mangiato {m} capre.","Your tigers have eaten {m} goats.","Tes tigres ont mangé {m} chèvres.","Deine Tiger haben {m} Ziegen gefressen."],
+"tg_wGoat":["{n}: le capre hanno bloccato tutte e quattro le tigri.","{n}: the goats have trapped all four tigers.","{n} : les chèvres ont bloqué les quatre tigres.","{n}: Die Ziegen haben alle vier Tiger eingesperrt."],
+"tg_wGoat_you":["Le tue capre hanno bloccato tutte e quattro le tigri.","Your goats have trapped all four tigers.","Tes chèvres ont bloqué les quatre tigres.","Deine Ziegen haben alle vier Tiger eingesperrt."],
+"tg_wCount":["Dopo {r} giri si contano le capre mangiate: {n} {a}, {m} {b}.","After {r} rounds, eaten goats are counted: {n} {a}, {m} {b}.","Après {r} tours, on compte les chèvres mangées : {n} {a}, {m} {b}.","Nach {r} Runden zählen die gefressenen Ziegen: {n} {a}, {m} {b}."],
+"tg_wShut":["Tigri bloccate: {n} {a}, {m} {b}.","Tigers trapped: {n} {a}, {m} {b}.","Tigres bloqués : {n} {a}, {m} {b}.","Eingesperrte Tiger: {n} {a}, {m} {b}."],
+"tg_aGoat":["capra di {n}","{n}'s goat","chèvre de {n}","Ziege von {n}"],
+"tg_aTiger":["tigre di {n}","{n}'s tiger","tigre de {n}","Tiger von {n}"],
+"tg_aPut":["puoi mettere qui una capra","you can place a goat here","tu peux poser une chèvre ici","hier kannst du eine Ziege setzen"],
+"tg_aPick":["scegli questo pezzo","choose this piece","choisir cette pièce","diese Figur wählen"],
+"tg_aGo":["puoi andarci","you can move here","tu peux y aller","hierhin kannst du ziehen"],
+"tg_aEat":["puoi saltare qui e mangiare","you can jump here and eat","tu peux sauter ici et manger","hierhin kannst du springen und fressen"],
 "onDesc":["Gioca contro una persona su un altro dispositivo. Premi Cerca: appena un altro giocatore cerca una sfida allo stesso gioco, la partita parte da sola, con le stesse regole e gli stessi tempi.", "Play against a person on another device. Press Find: as soon as another player is looking for a match in the same game, it starts on its own, with the same rules and timers.", "Joue contre une personne sur un autre appareil. Appuie sur Chercher : dès qu'un autre joueur cherche une partie au même jeu, elle démarre toute seule, avec les mêmes règles et les mêmes temps.", "Spiele gegen eine Person auf einem anderen Gerät. Drück auf Suchen: Sobald jemand anderes eine Partie im selben Spiel sucht, startet sie von selbst, mit denselben Regeln und Zeiten."],
 "privacy":["Privacy","Privacy","Confidentialité","Datenschutz"],
 "delAcc":["Elimina account","Delete account","Supprimer le compte","Konto löschen"],
@@ -1135,7 +1209,7 @@ setInterval(()=>{
 },250);
 
 function newGame(mode){
-  oClose(); F=null; C=null; M=null; Z=null; PB=null; WG=null;
+  oClose(); F=null; C=null; M=null; Z=null; PB=null; WG=null; TG=null;
   G={mode, names: pn(mode),
      hands:[ALL.slice(),ALL.slice()], prizes:shuffle(ALL), round:0, pot:0, score:[0,0], wins:[0,0],
      choice:[null,null], phase:mode==='on'?'pick':'pick0', hist:[], sel:null, lateOn:[false,false], ready:[false,false]};
@@ -1338,7 +1412,7 @@ function fSolveA(walls,discs,budget){
 }
 
 function fNew(mode){
-  oClose(); G=null; C=null; M=null; Z=null; PB=null; WG=null;
+  oClose(); G=null; C=null; M=null; Z=null; PB=null; WG=null; TG=null;
   FN=fsize; SYM=ALLSYM.slice(0,FN); buildNB();
   const nw=Math.round(FN*FN*0.13)+Math.floor(Math.random()*3)-1;
   let walls;
@@ -1614,7 +1688,7 @@ function cfb(sec,g){let ex=0,sum=0;for(let i=0;i<CL;i++){if(g[i]===sec[i])ex++;e
 const fbKey=f=>f.ex+'|'+f.sum;
 
 function cNew(mode){
-  oClose(); G=null; F=null; M=null; Z=null; PB=null; WG=null;
+  oClose(); G=null; F=null; M=null; Z=null; PB=null; WG=null; TG=null;
   C={mode,names:pn(mode),codes:[null,null],hist:[[],[]],cur:0,
      phase:mode==='on'?'setup':'setup0',input:[],notes:[Array(10).fill(0),Array(10).fill(0)],deadline:null,solved:[false,false],thinking:false};
   if(mode==='cpu') C.codes[1]=pick(CODES).slice();
@@ -1921,14 +1995,14 @@ function mqttDriver(name){
 }
 
 // ---- Ricerca dello sfidante ----
-const ONGAMES=['rib','filo','co','mb','bil','pas','mur'];
+const ONGAMES=['rib','filo','co','mb','bil','pas','mur','tig'];
 let MM=null, MT=null, OSCR=null;
 const ON_FS=9; // tabellone di Filo Teso nelle sfide online
 let NICK=''; try{NICK=safeNick(localStorage.getItem('sdp-nick')||'');}catch(e){}
 ON.init.then(async()=>{ if(!NICK&&ON.user){ try{const m=await ON.user.me(); NICK=safeNick((m&&m.name||'').split(' ')[0]);}catch(e){} const i=document.getElementById('onick'); if(i&&!i.value) i.value=NICK; } inboxSync(); });
 const myPeer=rm=>{const p=rm.peers().find(x=>x.me);return p&&p.peer;};
 
-function stopLocal(){ G=null; F=null; C=null; M=null; Z=null; PB=null; WG=null; }
+function stopLocal(){ G=null; F=null; C=null; M=null; Z=null; PB=null; WG=null; TG=null; }
 function oClose(){ if(MT&&MT.starting) return; OSCR=null; fsStop(); mmStop(); netQuit(true); }
 function onlineIntro(g){
   oClose(); stopLocal(); OSCR=g; markGame(g);
@@ -2247,6 +2321,7 @@ function startLocal(){
       else if(MT.game==='bil') bNew('on');
       else if(MT.game==='pas') kNew('on');
       else if(MT.game==='mur') uNew('on');
+      else if(MT.game==='tig') tgNew('on');
       else { const k=fsize; fsize=ON_FS; try{ fNew('on'); } finally{ fsize=k; } }
     });
   } finally { MT.starting=false; }
@@ -2271,7 +2346,7 @@ function netQuit(resign){
   const m=MT; if(!m) return;
   if(resign&&m.started&&!m.gone&&m.quit==null&&onObj()&&onObj().phase!=='end'){ m.recMn=m.mn; act('q'); }
   MT=null; clearInterval(m.iv); if(m.unsub) m.unsub();
-  [G,C,M,F,Z,PB,WG].forEach(o=>{ if(o&&o.mode==='on'){ if(o===WG)WG=null; if(o===PB)PB=null; if(o===Z)Z=null; if(o===G)G=null; if(o===C)C=null; if(o===M)M=null; if(o===F)F=null; } });
+  [G,C,M,F,Z,PB,WG,TG].forEach(o=>{ if(o&&o.mode==='on'){ if(o===TG)TG=null; if(o===WG)WG=null; if(o===PB)PB=null; if(o===Z)Z=null; if(o===G)G=null; if(o===C)C=null; if(o===M)M=null; if(o===F)F=null; } });
   if(m.room) setTimeout(()=>m.room.leave(),350);
 }
 function mtTick(){
@@ -2286,8 +2361,8 @@ function mtTick(){
   if(G&&G.mode==='on'&&G.phase==='reveal'&&!G.ready[m.me]&&now-G.revealAt>30000&&G.autoR!==G.round){ G.autoR=G.round; act('rn',G.round); }
   if(M&&M.mode==='on'&&M.phase==='result'&&!M.ready[m.me]&&now-M.resAt>30000&&M.autoK!==M.k){ M.autoK=M.k; act('mn',M.k); }
 }
-const onObj=()=>[G,C,M,F,Z,PB,WG].find(o=>o&&o.mode==='on');
-function rerender(){ if(G) render(); else if(C) renderC(); else if(M) renderM(); else if(F) renderF(); else if(Z) renderB(); else if(PB) renderK(); else if(WG) renderU(); }
+const onObj=()=>[G,C,M,F,Z,PB,WG,TG].find(o=>o&&o.mode==='on');
+function rerender(){ if(G) render(); else if(C) renderC(); else if(M) renderM(); else if(F) renderF(); else if(Z) renderB(); else if(PB) renderK(); else if(WG) renderU(); else if(TG) renderTg(); }
 const youP=(mode,p)=>(mode==='cpu'&&p===0)||(mode==='on'&&!!MT&&p===MT.me);
 const away=(mode,p)=>(mode==='cpu'&&p===1)||(mode==='on'&&!!MT&&p!==MT.me);
 const wmsg=(mode,w,names)=>w<0?t('tie'):mode==='cpu'?(w===0?t('youWon'):t('cpuWon')):(mode==='on'&&MT&&w===MT.me)?t('youWon'):t('wins',{n:names[w]});
@@ -2305,11 +2380,11 @@ function decorate(){
   T.insertAdjacentHTML('afterbegin',`<div class="onbar"><span class="live ${MT.gone||MT.lag?'off':''}" aria-hidden="true"></span><span>${t('onVs',{n:on})}</span>${st?`<b class="onst">${st}</b>`:''}<button class="btn ghost" id="oquit">${ended?t('newOpp'):t('onResign')}</button><button class="btn ghost" id="oblock">${t('blockBtn')}</button></div>`);
   $('#oquit').onclick=()=>{const g=MT.game; if(ended){netQuit(false);mmStart(g);} else {netQuit(true);onlineIntro(g);} };
   $('#oblock').onclick=()=>{const g=MT.game, raw=MT.opp.raw||MT.opp.nick; blockNick(raw); accReport('',raw,'online'); netQuit(!ended); onlineIntro(g); const mm=$('#onickmsg'); if(mm) mm.textContent=t('blockDone',{n:esc(safeNick(raw)||t('opponent'))}); };
-  const again=T.querySelector('#again,#cagain,#magain,#fagain,#zagain,#kagain,#uagain');
+  const again=T.querySelector('#again,#cagain,#magain,#fagain,#zagain,#kagain,#uagain,#tgagain');
   if(again){ const blocked=MT.gone||MT.quit!=null;
     again.textContent=MT.rm[MT.me]?t('rmWait',{n:on}):MT.rm[op]?t('rmAccept'):t('rematch');
     again.disabled=blocked||MT.rm[MT.me]; again.onclick=()=>act('rm'); }
-  const menu=T.querySelector('#menu,#cmenu,#mmenu,#fmenu,#zmenu,#kmenu,#umenu');
+  const menu=T.querySelector('#menu,#cmenu,#mmenu,#fmenu,#zmenu,#kmenu,#umenu,#tgmenu');
   if(menu) menu.remove();
 }
 function withBar(fn){ return function(...a){ const r=fn.apply(this,a); if(MT&&MT.started&&onObj()){ decorate(); onMaybeRecord(); } return r; }; }
@@ -2349,6 +2424,8 @@ const ACTS={
   ks(seat,k,c,late,n){ if(!PB||PB.mode!=='on'||PB.phase!=='play'||PB.cur!==seat||PB.hist.length!==n||!kValid(seat,k,c)) return; kMove(seat,k,c,!!late); },
   // Terra Murata
   um(seat,k,a,b,d,late,n){ if(!WG||WG.mode!=='on'||WG.phase!=='play'||WG.cur!==seat||WG.hist.length!==n||!uValid(seat,k,a,b,d)) return; uMove(seat,k,a,b,d,!!late); },
+  // Quattro Tigri
+  tg(seat,a,b,late,n){ if(!TG||TG.mode!=='on'||TG.phase!=='play'||TG.n!==n||tgNow().cur!==seat||!tgFind(a,b)) return; tgMove(seat,a,b,!!late); },
   // Filo Teso
   fp(seat,turn,mv){
     if(!F||F.mode!=='on'||F.phase!=='place'||F.cur!==seat||F.turn!==turn||!Array.isArray(mv)) return;
@@ -2456,7 +2533,7 @@ function useful(st,v){const s=new Set(st);if(s.has(v))return 0;
   return (s.has(v-1)||s.has(v+1)||s.has(v-2)||s.has(v+2))?1:0;}
 
 function mNew(mode){
-  oClose(); G=null; F=null; C=null; Z=null; PB=null; WG=null;
+  oClose(); G=null; F=null; C=null; Z=null; PB=null; WG=null; TG=null;
   const deck=shuffle(ALL.flatMap(v=>[v,v,v]));
   const h0=deck.splice(0,MHAND), h1=deck.splice(0,MHAND);
   M={mode,names:pn(mode),deck,hands:[h0,h1],coins:[MSTART,MSTART],
@@ -2650,9 +2727,9 @@ setInterval(()=>{
 
 $('#go-mb-cpu').onclick=()=>mNew('cpu');
 $('#go-mb-2p').onclick=()=>mNew('2p');
-$('#go-mb-rules').onclick=()=>{oClose();G=null;F=null;C=null;M=null;Z=null; PB=null; WG=null;markGame('mb');mIntro();T.scrollIntoView({behavior:'smooth',block:'start'});};
-$('#go-rules').onclick=()=>{oClose();F=null;C=null;M=null;G=null;Z=null; PB=null; WG=null;markGame('rib');render();T.scrollIntoView({behavior:'smooth',block:'start'});};
-$('#go-co-rules').onclick=()=>{oClose();G=null;F=null;M=null;C=null;Z=null; PB=null; WG=null;markGame('co');cIntro();T.scrollIntoView({behavior:'smooth',block:'start'});};
+$('#go-mb-rules').onclick=()=>{oClose();G=null;F=null;C=null;M=null;Z=null; PB=null; WG=null; TG=null;markGame('mb');mIntro();T.scrollIntoView({behavior:'smooth',block:'start'});};
+$('#go-rules').onclick=()=>{oClose();F=null;C=null;M=null;G=null;Z=null; PB=null; WG=null; TG=null;markGame('rib');render();T.scrollIntoView({behavior:'smooth',block:'start'});};
+$('#go-co-rules').onclick=()=>{oClose();G=null;F=null;M=null;C=null;Z=null; PB=null; WG=null; TG=null;markGame('co');cIntro();T.scrollIntoView({behavior:'smooth',block:'start'});};
 
 // ================= BILANCIA SEGRETA =================
 // Cinque simboli con pesi nascosti, tutti diversi, da 1 a 9. A turno si pesa (il risultato lo vedono entrambi)
@@ -2808,7 +2885,7 @@ function bindB(me){
     pk.onpointerdown=show;pk.onpointerup=pk.onpointerleave=pk.onpointercancel=hide;
     pk.onkeydown=e=>{if(e.key===' '||e.key==='Enter')show();};pk.onkeyup=pk.onblur=hide;pk.oncontextmenu=e=>e.preventDefault();}
   const a=q('zagain'); if(a) a.onclick=()=>bNew(Z.mode);
-  const m=q('zmenu'); if(m) m.onclick=()=>{Z=null; PB=null; WG=null;renderB();};
+  const m=q('zmenu'); if(m) m.onclick=()=>{Z=null; PB=null; WG=null; TG=null;renderB();};
 }
 // Il tentativo parte dagli appunti: ✓ o unico numero non escluso
 function zFill(me){
@@ -3286,8 +3363,207 @@ $('#go-mur-cpu').onclick=()=>uNew('cpu');
 $('#go-mur-2p').onclick=()=>uNew('2p');
 $('#go-mur-rules').onclick=()=>{oClose();stopLocal();markGame('mur');uIntro();T.scrollIntoView({behavior:'smooth',block:'start'});};
 
+// ================= QUATTRO TIGRI =================
+// Il Bagh Chal come nella finale della seconda stagione: due tavolieri insieme, su ognuno uno ha le capre e l'altro le tigri.
+// Tavoliere b = quello dove le capre sono del giocatore b. Vince chi vince per primo su uno dei due.
+let TG=null, tglevel='medio', tgtimed=true;
+try{tglevel=localStorage.getItem('tig-level')||'medio';}catch(e){}
+try{const t=localStorage.getItem('tig-time'); if(t!==null) tgtimed=t==='1';}catch(e){}
+const TGS=90, TGGOATS=20, TGEAT=5, TGROUNDS=40; // secondi a mossa, capre, catture per vincere, giri prima del conteggio
+const tgPos=i=>'ABCDE'[i%5]+(Math.floor(i/5)+1);
+// TGN = incroci vicini lungo le linee; TGJ = salti possibili [capra saltata, arrivo]. Le diagonali partono solo dagli incroci pari.
+const TGN=[], TGJ=[];
+for(let i=0;i<25;i++){ const x=i%5, y=Math.floor(i/5); TGN.push([]); TGJ.push([]);
+  for(let dy=-1;dy<=1;dy++) for(let dx=-1;dx<=1;dx++){ if((!dx&&!dy)||(dx&&dy&&i%2)) continue;
+    const ok=k=>x+dx*k>=0&&x+dx*k<5&&y+dy*k>=0&&y+dy*k<5;
+    if(ok(1)) TGN[i].push(i+dy*5+dx); if(ok(2)) TGJ[i].push([i+dy*5+dx,i+2*(dy*5+dx)]); } }
+// Un tavoliere: c = 25 incroci (0 vuoto, 1 capra, 2 tigre), hand = capre da mettere, eat = capre mangiate
+const tgNewB=()=>{const c=Array(25).fill(0); [0,4,20,24].forEach(i=>c[i]=2); return {c,hand:TGGOATS,eat:0,last:null};};
+// Mosse [da, a, incrocio della capra mangiata]; da = -1 quando si mette una capra
+function tgMoves(s,tiger){
+  const o=[], c=s.c;
+  if(!tiger&&s.hand){ for(let i=0;i<25;i++) if(!c[i]) o.push([-1,i,-1]); return o; }
+  for(let i=0;i<25;i++){ if(c[i]!==(tiger?2:1)) continue;
+    if(tiger) for(const [m,j] of TGJ[i]) if(c[m]===1&&!c[j]) o.push([i,j,m]);
+    for(const j of TGN[i]) if(!c[j]) o.push([i,j,-1]); }
+  return o;
+}
+const tgFree=(s,i)=>TGN[i].some(j=>!s.c[j])||TGJ[i].some(([m,j])=>s.c[m]===1&&!s.c[j]);
+const tgShut=s=>{let n=0; for(let i=0;i<25;i++) if(s.c[i]===2&&!tgFree(s,i)) n++; return n;};
+function tgPlay(s,tiger,[a,b,m]){ if(a<0) s.hand--; else s.c[a]=0; s.c[b]=tiger?2:1; if(m>=0){s.c[m]=0;s.eat++;} }
+function tgBack(s,tiger,[a,b,m]){ s.c[b]=0; if(a<0) s.hand++; else s.c[a]=tiger?2:1; if(m>=0){s.c[m]=1;s.eat--;} }
+// Turni: chi comincia muove le sue capre, l'altro risponde con le tigri e poi muove le sue capre sull'altro tavoliere, e così via.
+// Dalla seconda mossa in poi ognuno fa quindi due mosse di fila, una per tavoliere.
+const tgTurn=(n,f)=>{const k=n%4; return {cur:k===0||k===3?f:1-f, b:k<2?f:1-f, tiger:k===1||k===3};};
+const tgNow=()=>tgTurn(TG.n,TG.first);
+
+// Computer: guarda avanti sul tavoliere dove tocca muovere. Punteggio positivo = bene per le capre.
+// err = quante volte gioca una mossa a caso, look = quante mosse guarda avanti.
+// Livelli misurati con partite simulate contro il livello medio: facile vince circa 18%, difficile circa 90%. Chi comincia vince circa la metà delle volte.
+const TGCPU={facile:{err:.25,look:2},medio:{err:.1,look:2},difficile:{err:.04,look:4}};
+function tgEval(s){
+  let v=-s.eat*100, shut=0, mob=0, bite=0; const c=s.c;
+  for(let i=0;i<25;i++){ if(c[i]!==2) continue; let f=0;
+    for(const j of TGN[i]) if(!c[j]) f++;
+    for(const [m,j] of TGJ[i]) if(c[m]===1&&!c[j]){ f++; bite++; }
+    if(!f) shut++; mob+=f; }
+  // incroci vuoti dove le tigri non possono arrivare: per le capre sono al sicuro
+  const seen=c.map(x=>x===2), q=[]; c.forEach((x,i)=>{if(x===2)q.push(i);}); let reach=0;
+  for(const i of q) for(const j of TGN[i]) if(!c[j]&&!seen[j]){seen[j]=true;reach++;q.push(j);}
+  let empty=0; for(let i=0;i<25;i++) if(!c[i]) empty++;
+  v+=shut*22-mob*1.5-bite*12+(empty-reach)*14;
+  if(s.hand) for(const i of [1,2,3,5,9,10,14,15,19,21,22,23]) if(c[i]===1) v+=2;
+  return v;
+}
+function tgSearch(s,tiger,d,al,be,end){
+  if(s.eat>=TGEAT) return -10000-d;
+  const L=tgMoves(s,tiger);
+  if(!L.length) return tiger?10000+d:tgEval(s);
+  if(d<=0){ if(!tiger||!L.some(m=>m[2]>=0)||d<-2) return tgEval(s); }
+  if(performance.now()>end) return tgEval(s);
+  if(tiger){ L.sort((x,y)=>y[2]-x[2]); let v=d<=0?tgEval(s):1e9;
+    for(const m of L){ if(d<=0&&m[2]<0) break; tgPlay(s,true,m); const x=tgSearch(s,false,d-1,al,be,end); tgBack(s,true,m); if(x<v)v=x; if(v<be)be=v; if(al>=be)break; } return v; }
+  let v=-1e9; for(const m of L){ tgPlay(s,false,m); const x=tgSearch(s,true,d-1,al,be,end); tgBack(s,false,m); if(x>v)v=x; if(v>al)al=v; if(al>=be)break; } return v;
+}
+function tgBest(s0,tiger,look,seen){
+  const s={c:s0.c.slice(),hand:s0.hand,eat:s0.eat}, sg=tiger?-1:1, end=performance.now()+700; let L=shuffle(tgMoves(s,tiger)).map(m=>({m,v:0}));
+  // un po' alla volta più a fondo: se il tempo finisce vale l'ultimo giro completo
+  for(let d=1;d<=look;d++){ let al=-1e9; const R=[];
+    for(const x of L){ tgPlay(s,tiger,x.m); const rep=seen&&seen[s.c.join('')]||0;
+      const v=sg*tgSearch(s,!tiger,d-1,sg>0?al:-1e9,sg>0?1e9:-al,end)-rep*6; tgBack(s,tiger,x.m); R.push({m:x.m,v}); if(v>al) al=v; }
+    if(performance.now()>end&&d>1) break;
+    L=R.sort((a,b)=>b.v-a.v); if(Math.abs(L[0].v)>9000) break; }
+  return L[0].m;
+}
+function cpuMoveTg(b,tiger,lv){
+  const s=TG.bd[b];
+  return Math.random()<lv.err?pick(tgMoves(s,tiger)):tgBest(s,tiger,lv.look,TG.seen[b]);
+}
+
+// ---- Pagina ----
+function tgNew(mode){
+  oClose(); stopLocal();
+  TG={mode,names:pn(mode),bd:[tgNewB(),tgNewB()],seen:[{},{}],first:mode==='cpu'&&Math.random()<.5?1:0,n:0,log:[],phase:'play',sel:-1,deadline:null,thinking:false,sentN:-1};
+  markGame('tig'); renderTg(); T.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function tgIntro(){
+  T.innerHTML=`
+  <div style="display:flex;flex-direction:column;gap:12px">
+    <div class="eyebrow">${t('rulesOf',{g:gname('tig')})}</div>
+    <ul class="rules">${[1,2,3,4,5,6,7].map(i=>`<li>${t('tig_r'+i,{s:TGS,n:TGROUNDS})}</li>`).join('')}</ul>
+    <div class="row">${lvSeg(tglevel,'tglv')}</div>
+    <div class="row"><button class="btn" data-tggo="cpu">${t('playCpu')}</button><button class="btn ghost" data-tggo="2p">${t('play2p')}</button></div>
+  </div>`;
+  T.querySelectorAll('[data-tggo]').forEach(b=>b.onclick=()=>tgNew(b.dataset.tggo));
+  T.querySelectorAll('[data-tglv]').forEach(b=>b.onclick=()=>{tglevel=b.dataset.tglv;try{localStorage.setItem('tig-level',tglevel)}catch(e){}tgIntro();});
+}
+function tgHeader(){
+  const on=p=>TG.phase==='play'&&tgNow().cur===p?'on':'', v=p=>t('tg_ate',{n:TG.bd[1-p].eat,m:TGEAT});
+  return `<div class="score">
+    <div class="pl a ${on(0)}"><div class="n">${esc(TG.names[0])}</div><div class="v" style="font-size:1rem">${v(0)}</div></div>
+    <div class="mid"><span>${gname('tig')}</span><strong>${TG.phase==='end'?t('end'):t('tg_round',{n:Math.floor(TG.n/4)+1,m:TGROUNDS})}</strong></div>
+    <div class="pl b ${on(1)}"><div class="n">${esc(TG.names[1])}</div><div class="v" style="font-size:1rem">${v(1)}</div></div>
+  </div>`;
+}
+const tgPic=(tiger,p,k)=>`<svg class="tgp p${p} ${tiger?'ti':'go'} ${k||''}" viewBox="0 0 40 40" aria-hidden="true">${tiger
+  ?'<circle class="f" cx="9" cy="10" r="6"/><circle class="f" cx="31" cy="10" r="6"/><circle class="f" cx="20" cy="21" r="16"/><path class="s" d="M20 6v7M14 7.500l1.500 5M26 7.500l-1.500 5M4.500 19l6 1M5.500 26l5.500-1.500M35.500 19l-6 1M34.500 26l-5.500-1.500"/><ellipse class="w" cx="20" cy="28" rx="7" ry="5.500"/><path class="k" d="M17 25h6l-3 3.500z"/><circle class="k" cx="14" cy="19" r="2.200"/><circle class="k" cx="26" cy="19" r="2.200"/>'
+  :'<path class="h" d="M15 12C14 5 9 2 4 4M25 12C26 5 31 2 36 4"/><path class="f" d="M10 15l-8 3 8 4zM30 15l8 3-8 4z"/><path class="f" d="M20 9c7 0 11 4 11 10 0 7-4 14-11 14S9 26 9 19c0-6 4-10 11-10z"/><path class="w" d="M16 32h8l-4 8z"/><circle class="k" cx="15.500" cy="18" r="2.200"/><circle class="k" cx="24.500" cy="18" r="2.200"/><path class="s" d="M17 27l3 2 3-2"/>'}</svg>`;
+const TGLINES='M.5 .5h4v4h-4zM.5 1.500h4M.5 2.500h4M.5 3.500h4M1.500 .5v4M2.500 .5v4M3.500 .5v4M.5 .5l4 4M4.500 .5l-4 4M2.500 .5l2 2-2 2-2-2z';
+function tgBoard(b,my){
+  const s=TG.bd[b], w=tgNow(), live=TG.phase==='play'&&w.b===b, act=my&&live, L=act?tgMoves(s,w.tiger):[], put=act&&!w.tiger&&s.hand>0, l=s.last, nm=[esc(TG.names[b]),esc(TG.names[1-b])];
+  const cells=s.c.map((v,i)=>{
+    const from=L.some(m=>m[0]===i), hit=(put||TG.sel>=0)&&L.find(m=>m[0]===(put?-1:TG.sel)&&m[1]===i), can=act&&(hit||from);
+    const lab=[tgPos(i),v===1?t('tg_aGoat',{n:nm[0]}):v===2?t('tg_aTiger',{n:nm[1]}):'',hit?t(put?'tg_aPut':hit[2]>=0?'tg_aEat':'tg_aGo'):from?t('tg_aPick'):''].filter(Boolean).join(', ');
+    return `<button class="tgc ${hit?'can '+(hit[2]>=0?'bite':''):''} ${l&&l.m===i?'eaten':''} ${l&&l.a===i?'was':''}" data-tgc="${b}-${i}" aria-label="${lab}" ${can?'':'disabled'}>${v?tgPic(v===2,v===2?1-b:b,(act&&i===TG.sel?'sel ':'')+(from&&TG.sel<0?'from ':'')+(l&&l.b===i?'last':'')):''}</button>`;
+  }).join('');
+  return `<section class="tgb ${live?'now':''}" aria-label="${t('tg_boardN',{n:b+1})}">
+    <p class="tgt"><span class="c${b}">${tgPic(false,b)} <b>${nm[0]}</b></span><span class="c${1-b}"><b>${nm[1]}</b> ${tgPic(true,1-b)}</span></p>
+    <div class="tgg"><svg class="tgl" viewBox="0 0 5 5" aria-hidden="true"><path d="${TGLINES}"/></svg>${cells}</div>
+    <p class="label tgi">${t('tg_info',{h:s.hand,e:s.eat,m:TGEAT,s:tgShut(s)})}</p></section>`;
+}
+// Cose da sapere successe nelle ultime mosse: catture, tempo scaduto, capre ferme
+function tgNews(){
+  return TG.log.filter(h=>h.n>=TG.n-3&&(h.pass||h.late||h.m>=0)).map(h=>{ const you=youP(TG.mode,h.p), n=esc(TG.names[h.p]);
+    if(you&&!h.late&&!h.pass) return '';
+    return h.pass?ty('tg_pass',{n},you):(h.late?ty('u_late',{n},you)+' ':'')+(h.m>=0?ty('tg_bit',{n,c:tgPos(h.m)},you):''); }).filter(Boolean).join(' ');
+}
+function renderTg(){
+  if(!TG){tgIntro();return;}
+  const ae=document.activeElement, fc=ae&&T.contains(ae)?ae.dataset.tgc:undefined;
+  const online=TG.mode==='on', two=TG.mode==='2p', stop=online&&(!MT||MT.gone||MT.quit!=null), w=tgNow(), s=TG.bd[w.b];
+  const my=TG.phase==='play'&&!away(TG.mode,w.cur)&&!stop&&TG.sentN!==TG.n;
+  if(my&&(tgtimed||online)&&!TG.deadline) TG.deadline=Date.now()+TGS*1000;
+  let body;
+  if(TG.phase==='end'){
+    body=`<div class="cover" style="padding:10px"><div class="eyebrow">${t('gameOver')}</div><h2>${wmsg(TG.mode,TG.winner,TG.names)}</h2><p class="lede">${V(TG.why)}</p></div>
+    <div class="row" style="justify-content:center"><button class="btn" id="tgagain">${t('rematch')}</button><button class="btn ghost" id="tgmenu">${t('rulesModes')}</button></div>`;
+  } else {
+    const timer=TG.deadline&&my?` <span class="timer" id="tgtimer">${Math.max(0,Math.ceil((TG.deadline-Date.now())/1000))} s</span>`:'';
+    const news=tgNews(), step=t(w.tiger?(TG.sel<0?'tg_doTiger':'tg_doTigerGo'):s.hand?'tg_doPut':TG.sel<0?'tg_doGoat':'tg_doGoatGo');
+    const who=my?`${two?`<b class="zwho p${w.cur}">${esc(TG.names[w.cur])}</b>: `:''}${two?step:step.replace(/^./,x=>x.toUpperCase())}`:TG.mode==='cpu'?t('cpuReasoning'):stop?'':t('z_oppTurn',{n:esc(TG.names[w.cur])});
+    body=`<p class="ctr tgmsg" role="status">${news?`<b class="zev">${news}</b> `:''}${who}${timer}</p>`;
+  }
+  body+=`<div class="tgbs">${tgBoard(0,my)}${tgBoard(1,my)}</div>`;
+  if(TG.phase==='play'&&!online) body+=`<div class="row">${TG.mode==='cpu'?lvSeg(tglevel,'tglv'):''}<span class="label">${t('time')}</span><div class="seg" role="group" aria-label="${t('time')}"><button data-tgt="1" aria-pressed="${tgtimed}">${TGS} s</button><button data-tgt="0" aria-pressed="${!tgtimed}">${t('off')}</button></div></div>`;
+  T.innerHTML=tgHeader()+body;
+  bindTg(my);
+  if(fc!==undefined){ const b=T.querySelector(`[data-tgc="${fc}"]:not(:disabled)`)||T.querySelector('.tgc.can')||T.querySelector('.tgc:not(:disabled)'); if(b) b.focus({preventScroll:true}); }
+  if(TG.phase==='play'&&TG.mode==='cpu'&&w.cur===1&&!TG.thinking){ const z=TG; z.thinking=true; setTimeout(()=>{ if(TG===z&&z.phase==='play') { const [a,b]=cpuMoveTg(w.b,w.tiger,TGCPU[tglevel]||TGCPU.medio); tgMove(1,a,b); } },TG.n?1000:600); }
+}
+function bindTg(my){
+  const each=(a,f)=>T.querySelectorAll(`[data-${a}]`).forEach(b=>b.onclick=()=>f(b.dataset[a])), on=(id,f)=>{const b=document.getElementById(id); if(b) b.onclick=f;};
+  if(my) each('tgc',v=>{ const i=+v.split('-')[1], w=tgNow(), L=tgMoves(TG.bd[w.b],w.tiger);
+    if(L[0][0]<0) return tgDo(-1,i);
+    if(TG.sel>=0&&L.some(m=>m[0]===TG.sel&&m[1]===i)) return tgDo(TG.sel,i);
+    TG.sel=TG.sel===i?-1:i; renderTg(); });
+  each('tglv',v=>{if(TG.mode==='cpu'&&TG.phase!=='end')TG.lv=lvMin(TG.lv||tglevel,v);tglevel=v;try{localStorage.setItem('tig-level',tglevel)}catch(e){}renderTg();});
+  each('tgt',v=>{tgtimed=v==='1';try{localStorage.setItem('tig-time',v)}catch(e){}TG.deadline=null;renderTg();});
+  on('tgagain',()=>tgNew(TG.mode));
+  on('tgmenu',()=>{TG=null;renderTg();});
+}
+const tgFind=(a,b)=>{const w=tgNow(); return tgMoves(TG.bd[w.b],w.tiger).find(m=>m[0]===a&&m[1]===b);};
+// Mossa del giocatore su questo dispositivo: da a (-1 = capra nuova) a b
+function tgDo(a,b,late){
+  TG.deadline=null;
+  if(TG.mode==='on'){ TG.sentN=TG.n; TG.sel=-1; act('tg',a,b,late?1:0,TG.n); renderTg(); return; }
+  tgMove(tgNow().cur,a,b,late);
+}
+function tgMove(p,a,b,late){
+  const w=tgNow(), s=TG.bd[w.b], m=tgFind(a,b); if(!m) return;
+  tgPlay(s,w.tiger,m); s.last={a,b,m:m[2]}; const k=s.c.join(''); TG.seen[w.b][k]=(TG.seen[w.b][k]||0)+1;
+  TG.log.push({n:TG.n,p,m:m[2],late:!!late}); TG.sel=-1; TG.deadline=null; TG.thinking=false;
+  if(s.eat>=TGEAT) return tgEnd(1-w.b,()=>ty('tg_wTiger',{n:esc(TG.names[1-w.b]),m:TGEAT},youP(TG.mode,1-w.b)));
+  if(!tgMoves(s,true).length) return tgEnd(w.b,()=>ty('tg_wGoat',{n:esc(TG.names[w.b])},youP(TG.mode,w.b)));
+  TG.n++;
+  // capre tutte in gioco e senza un incrocio libero vicino: quel turno salta
+  for(let x=tgNow();!x.tiger&&!tgMoves(TG.bd[x.b],false).length;x=tgNow()){ TG.log.push({n:TG.n,p:x.cur,m:-1,pass:true}); TG.n++; }
+  if(TG.n>=TGROUNDS*4) return tgCount();
+  renderTg();
+}
+// Nessuno ha vinto in tempo: conta chi ha mangiato più capre, poi chi ha più tigri avversarie bloccate
+function tgCount(){
+  const e=[TG.bd[1].eat,TG.bd[0].eat], h=[tgShut(TG.bd[0]),tgShut(TG.bd[1])], w=e[0]!==e[1]?(e[0]>e[1]?0:1):h[0]!==h[1]?(h[0]>h[1]?0:1):-1;
+  tgEnd(w,()=>`${t('tg_wCount',{r:TGROUNDS,n:esc(TG.names[0]),m:esc(TG.names[1]),a:e[0],b:e[1]})}${e[0]===e[1]?' '+t('tg_wShut',{n:esc(TG.names[0]),m:esc(TG.names[1]),a:h[0],b:h[1]}):''}`);
+}
+function tgEnd(w,why){
+  TG.phase='end'; TG.winner=w; TG.why=why; TG.deadline=null;
+  if(TG.mode==='cpu'&&!TG.rec){TG.rec=true;recordResult('tig',TG.lv||tglevel,w);}
+  renderTg();
+}
+setInterval(()=>{
+  if(!TG||!TG.deadline||TG.phase!=='play') return;
+  const left=Math.max(0,Math.ceil((TG.deadline-Date.now())/1000)), w=tgNow();
+  const el=document.getElementById('tgtimer'); if(el){el.textContent=left+' s';el.classList.toggle('low',left<=10);}
+  if(left<=0){ if(TG.mode==='on'&&(!MT||w.cur!==MT.me||TG.sentN===TG.n)){TG.deadline=null;return;}
+    const m=pick(tgMoves(TG.bd[w.b],w.tiger)); tgDo(m[0],m[1],true); }
+},250);
+
+$('#go-tig-cpu').onclick=()=>tgNew('cpu');
+$('#go-tig-2p').onclick=()=>tgNew('2p');
+$('#go-tig-rules').onclick=()=>{oClose();stopLocal();markGame('tig');tgIntro();T.scrollIntoView({behavior:'smooth',block:'start'});};
+
 // ================= CLASSIFICA =================
-const GNAMES={rib:1,filo:1,co:1,mb:1,bil:1,pas:1,mur:1};
+const GNAMES={rib:1,filo:1,co:1,mb:1,bil:1,pas:1,mur:1,tig:1};
 const PTS={facile:1,medio:3,difficile:5};
 const LB={rows:[],loaded:false,slow:false,err:false,msg:'',tab:'all',pending:Promise.resolve()};
 function readStats(){try{return JSON.parse(localStorage.getItem('sdp-stats')||'{}')||{};}catch(e){return {};}}
@@ -3519,7 +3795,7 @@ function renderOBoard(){
 }
 // Pagina personale di un giocatore, sul tavolo
 const inMatch=()=>!!(MT&&MT.started&&onObj()&&onObj().phase!=='end'&&!MT.gone&&MT.quit==null);
-const reAct=()=>{ if(ACTIVE==='filo') renderF(); else if(ACTIVE==='co') renderC(); else if(ACTIVE==='mb') renderM(); else if(ACTIVE==='bil') renderB(); else if(ACTIVE==='pas') renderK(); else if(ACTIVE==='mur') renderU(); else render(); };
+const reAct=()=>{ if(ACTIVE==='filo') renderF(); else if(ACTIVE==='co') renderC(); else if(ACTIVE==='mb') renderM(); else if(ACTIVE==='bil') renderB(); else if(ACTIVE==='pas') renderK(); else if(ACTIVE==='mur') renderU(); else if(ACTIVE==='tig') renderTg(); else render(); };
 // Riga sotto il pulsante Cerca: ricorda di accedere per far contare la partita
 function accHint(){
   return `<p class="label">${t('onFriendly')}</p>`;
@@ -3573,16 +3849,16 @@ $('#go-co-cpu').onclick=()=>cNew('cpu');
 $('#go-co-2p').onclick=()=>cNew('2p');
 $('#go-filo-cpu').onclick=()=>fNew('cpu');
 $('#go-filo-2p').onclick=()=>fNew('2p');
-$('#go-filo-rules').onclick=()=>{oClose();G=null;F=null;C=null;M=null;Z=null; PB=null; WG=null;fIntro();T.scrollIntoView({behavior:'smooth',block:'start'});};
+$('#go-filo-rules').onclick=()=>{oClose();G=null;F=null;C=null;M=null;Z=null; PB=null; WG=null; TG=null;fIntro();T.scrollIntoView({behavior:'smooth',block:'start'});};
 $('#go-cpu').onclick=()=>newGame('cpu');
 ONGAMES.forEach(g=>{$('#go-'+g+'-on').onclick=()=>onlineIntro(g);});
-render=withBar(render); renderC=withBar(renderC); renderM=withBar(renderM); renderF=withBar(renderF); renderB=withBar(renderB); renderK=withBar(renderK); renderU=withBar(renderU);
+render=withBar(render); renderC=withBar(renderC); renderM=withBar(renderM); renderF=withBar(renderF); renderB=withBar(renderB); renderK=withBar(renderK); renderU=withBar(renderU); renderTg=withBar(renderTg);
 window.addEventListener('pagehide',()=>{mmStop();netQuit(true);});
 $('#go-2p').onclick=()=>newGame('2p');
 function setLang(l){
   if(!LANGS.includes(l)||l===LANG) return;
   LANG=l; try{localStorage.setItem('sdp-lang',l)}catch(e){}
-  [G,F,C,M,Z,PB,WG].forEach(o=>{if(o) o.names=pn(o.mode);});
+  [G,F,C,M,Z,PB,WG,TG].forEach(o=>{if(o) o.names=pn(o.mode);});
   if(ACC.view&&T.querySelector('#aclose')){applyStatic();renderBoard();accRefresh();return;}
   renderAcct(); renderOBoard();
   renderAsk();
@@ -3590,7 +3866,7 @@ function setLang(l){
   if(MM){applyStatic();renderSearch();renderBoard();return;}
   if(OSCR&&!onObj()){applyStatic();onlineIntro(OSCR);renderBoard();return;}
   applyStatic();
-  if(ACTIVE==='filo') renderF(); else if(ACTIVE==='co') renderC(); else if(ACTIVE==='mb') renderM(); else if(ACTIVE==='bil') renderB(); else if(ACTIVE==='pas') renderK(); else if(ACTIVE==='mur') renderU(); else render();
+  if(ACTIVE==='filo') renderF(); else if(ACTIVE==='co') renderC(); else if(ACTIVE==='mb') renderM(); else if(ACTIVE==='bil') renderB(); else if(ACTIVE==='pas') renderK(); else if(ACTIVE==='mur') renderU(); else if(ACTIVE==='tig') renderTg(); else render();
   renderBoard();
 }
 document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
