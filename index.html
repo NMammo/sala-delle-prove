@@ -268,6 +268,15 @@ button.kc:disabled{cursor:default}
 .znotes>div{display:grid;grid-template-columns:28px repeat(9,minmax(0,1fr));gap:4px;align-items:center}
 .znotes button{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:8px 0;font-family:var(--f-mono);font-weight:700}
 .znotes .n1{opacity:.32;text-decoration:line-through}.znotes .n2{background:var(--p1);color:var(--ink);border-color:var(--p1)}
+.rvlist{display:flex;flex-direction:column;gap:8px}
+.rv{border:1px solid var(--line2);border-radius:12px;padding:0 14px}
+.rv summary{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;padding:12px 0;cursor:pointer;list-style:none;overflow-wrap:anywhere}
+.rv summary::-webkit-details-marker{display:none}
+.rv summary::before{content:"+";color:var(--brass);font-family:var(--f-mono);font-weight:700}.rv[open] summary::before{content:"\2212"}
+.rv summary:focus-visible{outline:2px solid var(--brass);outline-offset:4px;border-radius:6px}
+.rv .row{padding:12px 0}
+@media (max-width:520px){.rv .lb th,.rv .lb td{padding:7px 3px}.rv .lb th{letter-spacing:0;font-size:.62rem}.rv .lb td:first-child{white-space:normal;font-family:inherit;font-size:.82rem}.rv{padding:0 10px}.rv .lb th{padding:7px 2px}}
+#rivals{scroll-margin-top:12px}
 .frbox{display:flex;flex-direction:column;gap:10px;padding:16px;border:1px solid var(--line2);border-radius:14px;background:var(--panel)}
 .frbox input[type=checkbox]{width:18px;height:18px;accent-color:var(--brass);flex:none}
 .frbox label.row{flex-wrap:nowrap;align-items:flex-start;cursor:pointer}
@@ -475,9 +484,11 @@ button.kc:disabled{cursor:default}
   <section class="table" id="table"></section>
   <div id="sr" class="sr" aria-live="polite" aria-atomic="true"></div>
 
+  <section class="board" id="rivals" aria-label="I tuoi avversari" data-i18n-aria="rvTitle"></section>
+
   <section class="board" id="board" aria-label="Classifica" data-i18n-aria="lbAria"></section>
 
-  <p class="foot"><span data-i18n="foot">Versione 1.10. Con l'accesso i tuoi punti contro il computer sono legati al tuo account; senza accesso restano solo su questo dispositivo.</span> <a href="https://nmammo.github.io/sala-delle-prove/privacy.html" target="_blank" rel="noopener" data-i18n="privacy">Privacy</a></p>
+  <p class="foot"><span data-i18n="foot">Versione 1.11. Con l'accesso i tuoi punti contro il computer sono legati al tuo account; senza accesso restano solo su questo dispositivo.</span> <a href="https://nmammo.github.io/sala-delle-prove/privacy.html" target="_blank" rel="noopener" data-i18n="privacy">Privacy</a></p>
 </div>
 
 <script>
@@ -514,8 +525,26 @@ const TR={"eyebrowTop":["Logica · bluff · deduzione","Logic · bluff · deduct
 "btnRules":["Regole","Rules","Règles","Regeln"],
 "co_emb":["2 al posto · somma 9","2 in place · sum 9","2 bien placés · somme 9","2 richtig · Summe 9"],
 "lbAria":["Classifica","Leaderboard","Classement","Rangliste"],
-"foot":["Versione 1.10. Con l'accesso i tuoi punti contro il computer sono legati al tuo account; senza accesso restano solo su questo dispositivo.", "Version 1.10. When you're signed in, your points against the computer are tied to your account; without signing in they stay on this device only.", "Version 1.10. Une fois connecté, tes points contre l'ordinateur sont liés à ton compte ; sans connexion, ils restent seulement sur cet appareil.", "Version 1.10. Wenn du angemeldet bist, sind deine Punkte gegen den Computer an dein Konto gebunden; ohne Anmeldung bleiben sie nur auf diesem Gerät."],
+"foot":["Versione 1.11. Con l'accesso i tuoi punti contro il computer sono legati al tuo account; senza accesso restano solo su questo dispositivo.", "Version 1.11. When you're signed in, your points against the computer are tied to your account; without signing in they stay on this device only.", "Version 1.11. Une fois connecté, tes points contre l'ordinateur sont liés à ton compte ; sans connexion, ils restent seulement sur cet appareil.", "Version 1.11. Wenn du angemeldet bist, sind deine Punkte gegen den Computer an dein Konto gebunden; ohne Anmeldung bleiben sie nur auf diesem Gerät."],
 "btnOnline":["Online", "Online", "En ligne", "Online"],
+"rvEyebrow":["Sfide online","Online matches","Défis en ligne","Online-Duelle"],
+"rvTitle":["I tuoi avversari","Your opponents","Tes adversaires","Deine Gegner"],
+"rvEmpty":["Gioca una sfida online: qui troverai quante partite hai fatto contro ogni avversario e com'è andata, gioco per gioco.","Play an online match: here you'll see how many games you've played against each opponent and how they went, game by game.","Joue un défi en ligne : tu verras ici combien de parties tu as jouées contre chaque adversaire et leurs résultats, jeu par jeu.","Spiel ein Online-Duell: Hier siehst du, wie oft du gegen jeden Gegner gespielt hast und wie es ausging, Spiel für Spiel."],
+"rvN":["{n} partite","{n} games","{n} parties","{n} Partien"],
+"rvN1":["1 partita","1 game","1 partie","1 Partie"],
+"rvWLD":["vinte {w}, perse {l}, pari {d}","{w} won, {l} lost, {d} drawn","victoires {w}, défaites {l}, nulles {d}","{w} gewonnen, {l} verloren, {d} unentschieden"],
+"rvVs":["Contro {n}:","Against {n}:","Contre {n} :","Gegen {n}:"],
+"rvPlayed":["Partite","Played","Parties","Partien"],
+"rvWon":["Vinte","Won","Gagnées","Gew."],
+"rvLost":["Perse","Lost","Perdues","Verl."],
+"rvDrawn":["Pari","Drawn","Nulles","Remis"],
+"rvLast":["Ultima sfida: {d}","Last match: {d}","Dernier défi : {d}","Letztes Duell: {d}"],
+"rvDel":["Togli dallo storico","Remove from history","Retirer de l'historique","Aus dem Verlauf entfernen"],
+"rvDelAsk":["Cancellare le partite contro questo avversario?","Erase the games against this opponent?","Effacer les parties contre cet adversaire ?","Partien gegen diesen Gegner löschen?"],
+"rvDelYes":["Sì, cancella","Yes, erase","Oui, effacer","Ja, löschen"],
+"rvAll":["Mostra tutti ({n})","Show all ({n})","Tout afficher ({n})","Alle anzeigen ({n})"],
+"rvOpen":["Storico contro i tuoi avversari","History against your opponents","Historique contre tes adversaires","Verlauf gegen deine Gegner"],
+"rvNote":["Contano solo le sfide online, anche quelle abbandonate. Lo storico è salvato solo su questo dispositivo e lo vedi solo tu.","Only online matches count, including resigned ones. The history is saved on this device only, and only you can see it.","Seuls les défis en ligne comptent, même abandonnés. L'historique est enregistré uniquement sur cet appareil et toi seul peux le voir.","Es zählen nur Online-Duelle, auch aufgegebene. Der Verlauf wird nur auf diesem Gerät gespeichert und ist nur für dich sichtbar."],
 "frTitle":["Sfida un amico","Challenge a friend","Défie un ami","Fordere einen Freund heraus"],
 "frDesc":["Scrivi il suo nome di gioco: se ha l'app aperta gli arriva la tua richiesta. Altrimenti mandagli un link d'invito.","Type their player name: if they have the app open, they get your request. Otherwise send them an invite link.","Écris son nom de joueur : si l'application est ouverte chez lui, il reçoit ta demande. Sinon, envoie-lui un lien d'invitation.","Gib den Spielernamen ein: Ist die App dort geöffnet, kommt deine Anfrage an. Sonst schick einen Einladungslink."],
 "frName":["Nome di gioco dell'amico","Friend's player name","Nom de joueur de l'ami","Spielername des Freundes"],
@@ -1251,7 +1280,7 @@ const MBMSG={
       callWrong:`Falsche Anschuldigung: ${sub(b)} ${pay(b,n)} und die ${card} kommt ${stall(s)}.`,
       leave:`${sub(b)} ${y(b)?'lehnst':'lehnt'} ab${n?' und '+pay(b,n):''}: Die ${card} kommt auf die Ablage.`}[c.k];}
 };
-function applyStatic(){
+function applyStatic(){ renderRivals();
   document.documentElement.lang=LANG;
   document.querySelectorAll('[data-i18n]').forEach(el=>{el.innerHTML=t(el.dataset.i18n);});
   document.querySelectorAll('[data-i18n-aria]').forEach(el=>el.setAttribute('aria-label',t(el.dataset.i18nAria)));
@@ -2153,7 +2182,9 @@ function onlineIntro(g){
     <div class="row"><button class="btn" id="osearch">${t('findOpp')}</button><span class="label">${t('onT_'+g,{m:Math.round(180/60)})}</span></div>
     <p class="label">${t(window.claude?'onWhere':'onWhereFb')}</p>
     <div id="acchint">${accHint()}</div>
+    <div class="row"><button class="btn ghost" id="rvopen">${t('rvOpen')}</button></div>
   </div>`;
+  $('#rvopen').onclick=()=>document.getElementById('rivals').scrollIntoView({behavior:'smooth',block:'start'});
   const go=()=>{ if(takeNick()){ goReach(); mmStart(g); } };
   $('#osearch').onclick=go; bindFriendBox(g);
   T.scrollIntoView({behavior:'smooth',block:'start'});
@@ -2280,6 +2311,57 @@ function friendMatch(g,opp,me,code){
   matchStart({game:g,nick:NICK,friend:true,host:me<opp.peer,opp:{peer:opp.peer,nick:safeNick(opp.raw)||t('opponent'),raw:opp.raw},name:matchName(code,me,opp.peer)});
   T.scrollIntoView({behavior:'smooth',block:'start'});
 }
+
+// ================= STORICO CONTRO OGNI AVVERSARIO =================
+// Sta solo su questo dispositivo (localStorage 'sdp-rivals'): [{id,n,at,g:{rib:[vinte,perse,pari],…}}], dal più recente.
+// I nomi di gioco non sono unici: ogni dispositivo si dà un codice casuale (sdp-pid) e lo manda all'avversario con il nome.
+// Chi ha ancora una versione vecchia non manda il codice: lo si riconosce solo dal nome.
+const RV={all:false,open:new Set(),ask:''}, RV_MAX=200, RV_SHOW=10;
+const pidOk=x=>typeof x==='string'&&/^[a-z0-9]{12,24}$/.test(x);
+let PID=lsGet('sdp-pid'); if(!pidOk(PID)){ PID=rid(16); lsSet('sdp-pid',PID); }
+const rvKey=x=>x.id||'n:'+friendKey(x.n);
+function rvRead(){
+  let a; try{ a=JSON.parse(lsGet('sdp-rivals')||'[]'); }catch(e){}
+  return (Array.isArray(a)?a:[]).filter(x=>x&&typeof x==='object').map(x=>{
+    const g={}; Object.keys(GNAMES).forEach(k=>{ const v=x.g&&x.g[k]; if(Array.isArray(v)) g[k]=[0,1,2].map(i=>Math.max(0,num(v[i]))); });
+    return {id:pidOk(x.id)?x.id:'',n:cleanNick(x.n),at:num(x.at),g}; });
+}
+const rvSum=x=>Object.values(x.g).reduce((s,v)=>s.map((n,i)=>n+v[i]),[0,0,0]);
+const rvSay=([w,l,d])=>`${t(w+l+d===1?'rvN1':'rvN',{n:w+l+d})} · ${t('rvWLD',{w,l,d})}`;
+// r: w/l/d dal mio punto di vista
+function rvAdd(m,r){
+  const id=pidOk(m.opp.id)?m.opp.id:'', n=cleanNick(m.opp.raw||m.opp.nick), i={w:0,l:1,d:2}[r];
+  if(id===PID||i===undefined) return; // due schede dello stesso dispositivo
+  const key=rvKey({id,n}), a=rvRead(), x=a.find(y=>rvKey(y)===key)||{id,n,g:{}};
+  x.n=n; x.at=Date.now(); (x.g[m.game]=x.g[m.game]||[0,0,0])[i]++;
+  lsSet('sdp-rivals',JSON.stringify([x,...a.filter(y=>rvKey(y)!==key)].slice(0,RV_MAX)));
+  m.rv={mn:m.mn,s:rvSum(x)}; renderRivals();
+}
+// Riga sotto la barra online a fine partita: il bilancio con questo avversario
+function rvLine(){
+  const b=MT&&MT.rv&&MT.rv.mn===MT.mn&&T.querySelector('.onbar'); if(!b) return;
+  b.insertAdjacentHTML('afterend',`<p class="label ctr" id="rvline">${t('rvVs',{n:esc(MT.opp.nick)})} ${rvSay(MT.rv.s)}</p>`);
+}
+function renderRivals(){
+  const el=document.getElementById('rivals'); if(!el) return;
+  const a=rvRead(), names={}; a.forEach(x=>{const k=friendKey(x.n);names[k]=(names[k]||0)+1;});
+  const list=(RV.all?a:a.slice(0,RV_SHOW)).map(x=>{
+    const k=rvKey(x), s=rvSum(x), nm=esc(safeNick(x.n)||t('opponent'))+(x.id&&names[friendKey(x.n)]>1?` <span class="label">${x.id.slice(0,4)}</span>`:'');
+    return `<details class="rv" data-rv="${esc(k)}" ${RV.open.has(k)?'open':''}><summary><b>${nm}</b><span class="label">${rvSay(s)}</span></summary>
+      <div class="lbwrap"><table class="lb"><thead><tr><th style="text-align:left">${t('game')}</th><th>${t('rvPlayed')}</th><th>${t('rvWon')}</th><th>${t('rvLost')}</th><th>${t('rvDrawn')}</th></tr></thead><tbody>${Object.keys(GNAMES).filter(g=>x.g[g]).map(g=>{const [w,l,d]=x.g[g];return `<tr><td style="text-align:left">${gname(g)}</td><td>${w+l+d}</td><td>${w}</td><td>${l}</td><td>${d}</td></tr>`;}).join('')}</tbody></table></div>
+      <div class="row"><span class="label">${t('rvLast',{d:new Date(x.at).toLocaleDateString(LANG,{day:'numeric',month:'long',year:'numeric'})})}</span>${RV.ask===k?`<span class="label">${t('rvDelAsk')}</span><button class="btn" data-rvyes>${t('rvDelYes')}</button><button class="btn ghost" data-rvno>${t('cancel')}</button>`:`<button class="btn ghost" data-rvdel>${t('rvDel')}</button>`}</div></details>`; }).join('');
+  el.innerHTML=`<div class="bhead"><div><div class="eyebrow">${t('rvEyebrow')}</div><h2>${t('rvTitle')}</h2></div></div>
+    ${list?`<div class="rvlist">${list}</div>`:`<p class="lede">${t('rvEmpty')}</p>`}
+    ${!RV.all&&a.length>RV_SHOW?`<div class="row"><button class="btn ghost" id="rvall">${t('rvAll',{n:a.length})}</button></div>`:''}
+    <p class="label">${t('rvNote')}</p>`;
+  const all=document.getElementById('rvall'); if(all) all.onclick=()=>{RV.all=true;renderRivals();};
+  el.querySelectorAll('details.rv').forEach(d=>{ const k=d.dataset.rv, on=(q,f)=>{const b=d.querySelector(q);if(b)b.onclick=f;};
+    const ask=v=>{ RV.ask=v; renderRivals(); const e=[...el.querySelectorAll('details.rv')].find(y=>y.dataset.rv===k), b=e&&e.querySelector(v?'[data-rvno]':'[data-rvdel]'); if(b) b.focus({preventScroll:true}); };
+    d.ontoggle=()=>{ if(d.open) RV.open.add(k); else RV.open.delete(k); };
+    on('[data-rvdel]',()=>ask(k)); on('[data-rvno]',()=>ask(''));
+    on('[data-rvyes]',()=>{ RV.ask=''; RV.open.delete(k); lsSet('sdp-rivals',JSON.stringify(rvRead().filter(x=>rvKey(x)!==k))); renderRivals(); }); });
+}
+addEventListener('storage',e=>{ if(e.key==='sdp-rivals') renderRivals(); });
 
 // ---- Schermate dello sfidante ----
 // lento=true: la partita è partita, resto ancora un attimo nella stanza così l'altro vede la risposta
@@ -2417,14 +2499,14 @@ async function matchStart(o){
   let rm; try{ rm=await netJoin(o.name); }catch(e){ if(MT===mt){MT=null;noShow(o);} return; }
   if(MT!==mt){ rm.leave(); return; }
   mt.room=rm;
-  rm.presence({v:1,n:o.nick,role:o.host?'h':'g',mn:0,r:[]});
+  rm.presence({v:1,n:o.nick,id:PID,role:o.host?'h':'g',mn:0,r:[]});
   mt.unsub=rm.onPeers(mtSync); mt.iv=setInterval(mtTick,1000); mtSync();
 }
 function oppOf(){ return MT&&MT.room&&MT.room.peers().find(p=>!p.me&&p.peer===MT.opp.peer); }
 function mtSync(){
   if(!MT||!MT.room) return;
   const op=oppOf();
-  if(op){ MT.seen=Date.now(); MT.oppHere=true; if(MT.lag){MT.lag=false;rerender();} }
+  if(op){ MT.seen=Date.now(); MT.oppHere=true; if(pidOk(op.pr.id)) MT.opp.id=op.pr.id; if(MT.lag){MT.lag=false;rerender();} }
   if(MT.host){
     if(!MT.started&&op) hostNewGame();
     if(op&&op.pr.mn===MT.mn&&Array.isArray(op.pr.r)&&op.pr.r.length>MT.taken){
@@ -2482,7 +2564,7 @@ function act(name,...args){
 }
 function netQuit(resign){
   const m=MT; if(!m) return;
-  if(resign&&m.started&&!m.gone&&m.quit==null&&onObj()&&onObj().phase!=='end'){ m.recMn=m.mn; act('q'); }
+  if(resign&&m.started&&!m.gone&&m.quit==null&&onObj()&&onObj().phase!=='end'){ m.recMn=m.mn; act('q'); rvAdd(m,'l'); }
   MT=null; clearInterval(m.iv); if(m.unsub) m.unsub();
   [G,C,M,F,Z,PB,WG,TG,SN].forEach(o=>{ if(o&&o.mode==='on'){ if(o===TG)TG=null; if(o===WG)WG=null; if(o===SN)SN=null; if(o===PB)PB=null; if(o===Z)Z=null; if(o===G)G=null; if(o===C)C=null; if(o===M)M=null; if(o===F)F=null; } });
   if(m.room) setTimeout(()=>m.room.leave(),350);
@@ -2525,7 +2607,7 @@ function decorate(){
   const menu=T.querySelector('#menu,#cmenu,#mmenu,#fmenu,#zmenu,#kmenu,#umenu,#tgmenu,#snmenu');
   if(menu) menu.remove();
 }
-function withBar(fn){ return function(...a){ const r=fn.apply(this,a); if(MT&&MT.started&&onObj()){ decorate(); onMaybeRecord(); } return r; }; }
+function withBar(fn){ return function(...a){ const r=fn.apply(this,a); if(MT&&MT.started&&onObj()){ decorate(); onMaybeRecord(); rvLine(); } return r; }; }
 
 // ---- Mosse online di ogni gioco (applicate allo stesso modo su entrambi i dispositivi) ----
 const ACTS={
@@ -4179,7 +4261,7 @@ async function accDelete(){
     try{ await auth.reauthenticateWithPopup(u,new auth.GoogleAuthProvider()); }catch(e){ if(e&&e.code==='auth/popup-closed-by-user'){ showProfile(u.uid,true); return; } }
     await fs.deleteDoc(fs.doc(db,'players',u.uid));
     await auth.deleteUser(u);
-    try{ localStorage.removeItem('sdp-nick'); }catch(e){} NICK=''; PALS=[]; lsSet('sdp-pals',null); lsSet('sdp-reach',null); inboxSync();
+    try{ localStorage.removeItem('sdp-nick'); }catch(e){} NICK=''; PALS=[]; lsSet('sdp-pals',null); lsSet('sdp-rivals',null); PID=rid(16); lsSet('sdp-pid',PID); renderRivals(); lsSet('sdp-reach',null); inboxSync();
     ACC.view=null; T.innerHTML=`<div class="cover"><h2>${t('delAcc')}</h2><p class="lede">${t('delDone')}</p></div>`;
   }catch(e){ console.error(e); if(box) box.innerHTML=`<p class="msg">${t('delFail')}</p>`; }
 }
@@ -4220,7 +4302,10 @@ function onResult(){
 function onMaybeRecord(){
   if(!MT||!MT.started||MT.recMn===MT.mn) return;
   const r=onResult(); if(!r) return;
-  MT.recMn=MT.mn; // le sfide online sono amichevoli: nessun punto
+  MT.recMn=MT.mn; // le sfide online sono amichevoli: nessun punto, solo lo storico su questo dispositivo
+  // Vittoria a tavolino: conta solo se la mia linea funziona, altrimenti a essere sparito potrei essere io
+  if(MT.gone&&(navigator.onLine===false||(MT.room.ok&&!MT.room.ok()))) return;
+  rvAdd(MT,r);
 }
 const anon=id=>t('player')+' '+String(id||'').slice(0,4).toUpperCase();
 const accName=r=>r.id===ACC.uid&&ACC.kind==='claude'?ACC.name:(r.hidden?anon(r.id):(safeNick(r.name||'')||(ACC.names&&ACC.names[r.id])||anon(r.id)));
