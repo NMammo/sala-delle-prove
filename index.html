@@ -186,6 +186,9 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--brass);outline-
 .slots{display:flex;gap:8px;justify-content:center}
 .slot{width:min(58px,17vw);height:70px;border-radius:10px;border:1px solid var(--line2);background:var(--bg);font-family:var(--f-display);font-size:2.6rem;font-weight:900;display:grid;place-items:center}
 .slot.f{border-color:var(--brass);color:var(--brass)}
+button.slot{padding:0;cursor:pointer}
+button.slot:hover{border-color:var(--brass)}
+.slot.cur{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--brass)}
 .keys{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;width:100%;max-width:400px;margin:0 auto}
 .keys button{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:10px 0;font-family:var(--f-mono);font-size:1.2rem;font-weight:700}
 .keys button:disabled{opacity:.25;cursor:default}
@@ -395,7 +398,7 @@ button.kc:disabled{cursor:default}
 
   <section class="board" id="board" aria-label="Classifica" data-i18n-aria="lbAria"></section>
 
-  <p class="foot"><span data-i18n="foot">Versione 1.8. Con l'accesso i tuoi punti contro il computer sono legati al tuo account; senza accesso restano solo su questo dispositivo.</span> <a href="https://nmammo.github.io/sala-delle-prove/privacy.html" target="_blank" rel="noopener" data-i18n="privacy">Privacy</a></p>
+  <p class="foot"><span data-i18n="foot">Versione 1.8.1. Con l'accesso i tuoi punti contro il computer sono legati al tuo account; senza accesso restano solo su questo dispositivo.</span> <a href="https://nmammo.github.io/sala-delle-prove/privacy.html" target="_blank" rel="noopener" data-i18n="privacy">Privacy</a></p>
 </div>
 
 <script>
@@ -432,7 +435,7 @@ const TR={"eyebrowTop":["Logica · bluff · deduzione","Logic · bluff · deduct
 "btnRules":["Regole","Rules","Règles","Regeln"],
 "co_emb":["2 al posto · somma 9","2 in place · sum 9","2 bien placés · somme 9","2 richtig · Summe 9"],
 "lbAria":["Classifica","Leaderboard","Classement","Rangliste"],
-"foot":["Versione 1.8. Con l'accesso i tuoi punti contro il computer sono legati al tuo account; senza accesso restano solo su questo dispositivo.", "Version 1.8. When you're signed in, your points against the computer are tied to your account; without signing in they stay on this device only.", "Version 1.8. Une fois connecté, tes points contre l'ordinateur sont liés à ton compte ; sans connexion, ils restent seulement sur cet appareil.", "Version 1.8. Wenn du angemeldet bist, sind deine Punkte gegen den Computer an dein Konto gebunden; ohne Anmeldung bleiben sie nur auf diesem Gerät."],
+"foot":["Versione 1.8.1. Con l'accesso i tuoi punti contro il computer sono legati al tuo account; senza accesso restano solo su questo dispositivo.", "Version 1.8.1. When you're signed in, your points against the computer are tied to your account; without signing in they stay on this device only.", "Version 1.8.1. Une fois connecté, tes points contre l'ordinateur sont liés à ton compte ; sans connexion, ils restent seulement sur cet appareil.", "Version 1.8.1. Wenn du angemeldet bist, sind deine Punkte gegen den Computer an dein Konto gebunden; ohne Anmeldung bleiben sie nur auf diesem Gerät."],
 "btnOnline":["Online", "Online", "En ligne", "Online"],
 "frTitle":["Sfida un amico","Challenge a friend","Défie un ami","Fordere einen Freund heraus"],
 "frDesc":["Scrivi il suo nome di gioco: se ha l'app aperta gli arriva la tua richiesta. Altrimenti mandagli un link d'invito.","Type their player name: if they have the app open, they get your request. Otherwise send them an invite link.","Écris son nom de joueur : si l'application est ouverte chez lui, il reçoit ta demande. Sinon, envoie-lui un lien d'invitation.","Gib den Spielernamen ein: Ist die App dort geöffnet, kommt deine Anfrage an. Sonst schick einen Einladungslink."],
@@ -835,6 +838,9 @@ const TR={"eyebrowTop":["Logica · bluff · deduzione","Logic · bluff · deduct
 "co_r4":["Chi inizia ha un piccolo vantaggio, quindi se indovina lui l'altro ha <b>un ultimo tentativo</b> per pareggiare. Dopo {m} tentativi a testa è pareggio.","The first player has a small edge, so if they crack it the other gets <b>one last guess</b> to tie. After {m} guesses each, it's a tie.","Le premier joueur a un léger avantage : s'il trouve, l'autre a <b>un dernier essai</b> pour égaliser. Après {m} essais chacun, c'est l'égalité.","Wer beginnt, hat einen kleinen Vorteil: Errät er den Code, hat der andere <b>einen letzten Versuch</b> zum Ausgleich. Nach {m} Versuchen pro Person ist es unentschieden."],
 "co_r5":["Usa il blocco appunti per segnare le cifre escluse (✕) e quelle sicure (✓).","Use the notepad to mark excluded digits (✕) and certain ones (✓).","Utilise le bloc-notes pour marquer les chiffres exclus (✕) et ceux qui sont sûrs (✓).","Markiere im Notizblock ausgeschlossene (✕) und sichere Ziffern (✓)."],
 "digitN":["Cifra {n}","Digit {n}","Chiffre {n}","Ziffer {n}"],
+"slotN":["Casella {n}: {v}","Box {n}: {v}","Case {n} : {v}","Feld {n}: {v}"],
+"slotEmpty":["vuota","empty","vide","leer"],
+"slotHint":["Tocca una casella per scrivere o cambiare la cifra.","Tap a box to enter or change its digit.","Touche une case pour écrire ou changer son chiffre.","Tippe auf ein Feld, um die Ziffer einzugeben oder zu ändern."],
 "delete":["Cancella","Delete","Effacer","Löschen"],
 "clear":["Svuota","Clear","Vider","Leeren"],
 "noGuesses":["Nessun tentativo.","No guesses.","Aucun essai.","Keine Versuche."],
@@ -1633,9 +1639,31 @@ function cIntro(){
   T.querySelectorAll('[data-clv]').forEach(b=>b.onclick=()=>{clevel=b.dataset.clv;try{localStorage.setItem('co-level',clevel)}catch(e){}cIntro();});
 }
 
-function keypad(inp=C.input,attr='k'){
-  return `<div class="slots">${[...Array(CL).keys()].map(i=>`<div class="slot ${inp[i]!==undefined?'f':''}">${inp[i]!==undefined?inp[i]:'·'}</div>`).join('')}</div>
-  <div class="keys">${[1,2,3,4,5,6,7,8,9,0].map(d=>`<button data-${attr}="${d}" ${inp.includes(d)||inp.length>=CL?'disabled':''} aria-label="${t('digitN',{n:d})}">${d}</button>`).join('')}<button data-${attr}="del" ${inp.length?'':'disabled'} aria-label="${t('delete')}">⌫</button><button data-${attr}="clr" ${inp.length?'':'disabled'} aria-label="${t('clear')}">C</button></div>`;
+// Caselle del codice: C.input ha una cifra (o undefined) per casella, C.sel è la casella toccata dal giocatore.
+// Senza una scelta si scrive nella prima casella vuota; -1 quando sono tutte piene.
+const cHas=i=>C.input[i]!==undefined;
+const cFull=()=>[...Array(CL).keys()].every(cHas);
+const cCur=()=>C.sel!=null?C.sel:[...Array(CL).keys()].findIndex(i=>!cHas(i));
+const cSetInput=a=>{C.input=a;C.sel=null;};
+// Casella che ⌫ svuota: quella scelta se è piena, altrimenti la piena più vicina a sinistra.
+function cDelAt(){let i=cCur(); if(i<0) i=CL-1; while(i>=0&&!cHas(i)) i--; return i;}
+function cKey(k){
+  if(k==='clr') cSetInput([]);
+  else if(k==='del'){const i=cDelAt(); if(i>=0){C.input[i]=undefined;C.sel=i;}}
+  else {const i=cCur(), d=+k; if(i<0||C.input.includes(d)) return;
+    C.input[i]=d; C.sel=null;
+    for(let n=1;n<CL;n++){const j=(i+n)%CL; if(!cHas(j)){C.sel=j;break;}}}
+  renderC();
+}
+function bindKeypad(){
+  T.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>cKey(b.dataset.k));
+  T.querySelectorAll('[data-slot]').forEach(b=>b.onclick=()=>{const i=+b.dataset.slot;C.sel=i;renderC();const n=T.querySelector(`[data-slot="${i}"]`);if(n)n.focus({preventScroll:true});});
+}
+function keypad(){
+  const cur=cCur(), any=C.input.some(d=>d!==undefined);
+  return `<div class="slots">${[...Array(CL).keys()].map(i=>`<button type="button" class="slot ${cHas(i)?'f':''} ${i===cur?'cur':''}" data-slot="${i}" aria-pressed="${i===cur}" aria-label="${t('slotN',{n:i+1,v:cHas(i)?C.input[i]:t('slotEmpty')})}">${cHas(i)?C.input[i]:'·'}</button>`).join('')}</div>
+  <p class="label" style="text-align:center">${t('slotHint')}</p>
+  <div class="keys">${[1,2,3,4,5,6,7,8,9,0].map(d=>`<button data-k="${d}" ${C.input.includes(d)||cur<0?'disabled':''} aria-label="${t('digitN',{n:d})}">${d}</button>`).join('')}<button data-k="del" ${cDelAt()<0?'disabled':''} aria-label="${t('delete')}">⌫</button><button data-k="clr" ${any?'':'disabled'} aria-label="${t('clear')}">C</button></div>`;
 }
 function glist(h){
   if(!h.length) return `<p class="label">${t('noGuesses')}</p>`;
@@ -1661,7 +1689,7 @@ function renderC(){
     const p=ph==='setup0'?0:1;
     body=`<p class="ctr">${ty('chooseCode',{n:C.names[p],cl:CL},C.mode==='cpu')}${C.mode==='2p'?t('dontShow'):''}</p>
     ${keypad()}
-    <div class="row" style="justify-content:center"><button class="btn" id="cset" ${C.input.length===CL?'':'disabled'}>${t('confirmCode')}</button><button class="btn ghost" id="crand">${t('randomCode')}</button></div>
+    <div class="row" style="justify-content:center"><button class="btn" id="cset" ${cFull()?'':'disabled'}>${t('confirmCode')}</button><button class="btn ghost" id="crand">${t('randomCode')}</button></div>
     ${C.mode==='cpu'?`<div class="row" style="justify-content:center">${lvSeg(clevel,'clv')}</div>`:''}`;
   } else if(ph==='cover1'||ph==='cover2'){
     const p=ph==='cover1'?1:0;
@@ -1677,7 +1705,7 @@ function renderC(){
     ${cpu?`<p class="ctr">${t('cpuReasoning')}</p>`:`
       <p class="ctr">${ty('guessTurn',{p:C.names[p],o:C.names[opp]},C.mode==='cpu')}${last&&C.mode==='2p'&&!last.timeout?` <span class="label">${t('lastGuessOf',{o:C.names[opp],g:last.g.join(''),ex:last.ex,s:last.sum})}</span>`:''}</p>
       ${keypad()}
-      <div class="row" style="justify-content:center"><button class="btn" id="cgo" ${C.input.length===CL?'':'disabled'}>${t('tryCode')}</button>${C.deadline?`<span class="timer" id="ctimer">${Math.max(0,Math.ceil((C.deadline-Date.now())/1000))} s</span>`:''}</div>
+      <div class="row" style="justify-content:center"><button class="btn" id="cgo" ${cFull()?'':'disabled'}>${t('tryCode')}</button>${C.deadline?`<span class="timer" id="ctimer">${Math.max(0,Math.ceil((C.deadline-Date.now())/1000))} s</span>`:''}</div>
       <div style="display:flex;flex-direction:column;gap:6px"><span class="label">${ty('notesOf',{n:C.names[p]},C.mode==='cpu')}</span>
         <div class="notes">${[0,1,2,3,4,5,6,7,8,9].map(d=>`<button data-n="${d}" class="n${C.notes[p][d]}">${d}<small>${['','✕','✓'][C.notes[p][d]]}</small></button>`).join('')}</div></div>`}
     <div class="cols">
@@ -1701,15 +1729,13 @@ function renderC(){
 }
 
 function bindC(){
-  T.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;
-    if(k==='del')C.input.pop(); else if(k==='clr')C.input=[]; else if(C.input.length<CL&&!C.input.includes(+k))C.input.push(+k);
-    renderC();});
+  bindKeypad();
   T.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{const d=+b.dataset.n,n=C.notes[C.cur];n[d]=(n[d]+1)%3;renderC();});
   T.querySelectorAll('[data-clv]').forEach(b=>b.onclick=()=>{if(C&&C.mode==='cpu'&&C.phase!=='end')C.lv=lvMin(C.lv||clevel,b.dataset.clv);clevel=b.dataset.clv;try{localStorage.setItem('co-level',clevel)}catch(e){}renderC();});
   T.querySelectorAll('[data-ct]').forEach(b=>b.onclick=()=>{ctimed=b.dataset.ct==='1';try{localStorage.setItem('co-time',ctimed?'1':'0')}catch(e){}C.deadline=null;renderC();});
   const s=$('#cset'); if(s) s.onclick=()=>cSetCode(C.input.slice());
-  const r=$('#crand'); if(r) r.onclick=()=>{C.input=pick(CODES).slice();renderC();};
-  const rd=$('#cready'); if(rd) rd.onclick=()=>{C.phase=C.phase==='cover1'?'setup1':'play';C.input=[];renderC();};
+  const r=$('#crand'); if(r) r.onclick=()=>{cSetInput(pick(CODES).slice());renderC();};
+  const rd=$('#cready'); if(rd) rd.onclick=()=>{C.phase=C.phase==='cover1'?'setup1':'play';cSetInput([]);renderC();};
   const g=$('#cgo'); if(g) g.onclick=()=>cGuess(C.cur,C.input.slice());
   const pk=$('#cpeek'); if(pk){const show=()=>{pk.textContent=C.codes[C.cur].join('');pk.classList.add('mycode');},hide=()=>{pk.textContent=t('holdToSee');pk.classList.remove('mycode');};
     pk.onpointerdown=show;pk.onpointerup=pk.onpointerleave=pk.onpointercancel=hide;}
@@ -1718,13 +1744,13 @@ function bindC(){
 }
 
 function cSetCode(code){
-  if(C.phase==='setup0'){C.codes[0]=code;C.input=[];C.phase=C.mode==='cpu'?'play':'cover1';}
-  else {C.codes[1]=code;C.input=[];C.phase='cover2';}
+  if(C.phase==='setup0'){C.codes[0]=code;cSetInput([]);C.phase=C.mode==='cpu'?'play':'cover1';}
+  else {C.codes[1]=code;cSetInput([]);C.phase='cover2';}
   renderC();
 }
 
 function cGuess(p,g){
-  C.deadline=null; C.input=[];
+  C.deadline=null; cSetInput([]);
   if(g){const f=cfb(C.codes[1-p],g);C.hist[p].push({g,ex:f.ex,sum:f.sum});if(f.ex===CL)C.solved[p]=true;}
   else C.hist[p].push({timeout:true});
   if(p===1){
@@ -1760,7 +1786,7 @@ setInterval(()=>{
   if(!C||!C.deadline||C.phase!=='play') return;
   const left=Math.max(0,Math.ceil((C.deadline-Date.now())/1000));
   const el=document.getElementById('ctimer'); if(el){el.textContent=left+' s';el.classList.toggle('low',left<=10);}
-  if(left<=0){ const g=C.input.length===CL?C.input.slice():null;
+  if(left<=0){ const g=cFull()?C.input.slice():null;
     if(C.mode==='on'){ C.deadline=null; if(MT&&C.cur===MT.me){const n=C.hist[MT.me].length; if(C.sentN!==n){C.sentN=n; act('cg',g,n); renderC();}} return; }
     cGuess(C.cur,g); }
 },250);
@@ -2309,7 +2335,7 @@ const ACTS={
     if(G.ready[0]&&G.ready[1]){ G.phase=G.round>=9?'end':'pick'; G.sel=null; G.deadline=null; } render(); },
   // Codice Ombra
   cs(seat,code){ if(!C||C.mode!=='on'||C.phase!=='setup'||C.codes[seat]||!validCode(code)) return; C.codes[seat]=code.slice();
-    if(C.codes[0]&&C.codes[1]){ C.phase='play'; C.cur=0; C.input=[]; C.deadline=null; } renderC(); },
+    if(C.codes[0]&&C.codes[1]){ C.phase='play'; C.cur=0; cSetInput([]); C.deadline=null; } renderC(); },
   cg(seat,g,n){ if(!C||C.mode!=='on'||C.phase!=='play'||C.cur!==seat||C.hist[seat].length!==n) return; cGuess(seat,validCode(g)?g.slice():null); },
   // Mercato dei Bugiardi
   mo(seat,i,decl,k){ if(!M||M.mode!=='on'||M.phase!=='sell'||M.seller!==seat||M.k!==k||!Number.isInteger(i)||i<0||i>=M.hands[seat].length||!ALL.includes(decl)) return; mOffer(i,decl); },
@@ -2394,7 +2420,7 @@ function renderCOn(){
   if(ph==='setup'){
     const mine=C.codes[me]||C.sentCode;
     body=!mine?`<p class="ctr">${t('chooseCodeOnline',{cl:CL})}</p>${keypad()}
-      <div class="row" style="justify-content:center"><button class="btn" id="cset" ${C.input.length===CL?'':'disabled'}>${t('confirmCode')}</button><button class="btn ghost" id="crand">${t('randomCode')}</button></div>`
+      <div class="row" style="justify-content:center"><button class="btn" id="cset" ${cFull()?'':'disabled'}>${t('confirmCode')}</button><button class="btn ghost" id="crand">${t('randomCode')}</button></div>`
      :`<div class="cover"><div class="eyebrow">${t('codeSaved')}</div><h2>${t('waitFor',{n:C.names[op]})}</h2><p class="lede">${t('codeOf_you')} <span class="mycode">${mine.join('')}</span></p></div>`;
   } else {
     const my=C.cur===me&&C.sentN!==C.hist[me].length, last=C.hist[op][C.hist[op].length-1];
@@ -2402,7 +2428,7 @@ function renderCOn(){
     body=`<div class="row" style="justify-content:space-between"><span class="label">${t('codeOf_you')} <span class="mycode">${C.codes[me].join('')}</span></span>${C.solved[0]&&C.cur===1?`<span class="label" style="color:var(--flip)">${t('lastChanceFor',{n:C.names[1]})}</span>`:''}</div>
     ${my?`<p class="ctr">${t('guessTurnOn',{o:C.names[op]})}${last&&!last.timeout?` <span class="label">${t('lastGuessOf',{o:C.names[op],g:last.g.join(''),ex:last.ex,s:last.sum})}</span>`:''}</p>
       ${keypad()}
-      <div class="row" style="justify-content:center"><button class="btn" id="cgo" ${C.input.length===CL?'':'disabled'}>${t('tryCode')}</button><span class="timer" id="ctimer">${Math.max(0,Math.ceil((C.deadline-Date.now())/1000))} s</span></div>`
+      <div class="row" style="justify-content:center"><button class="btn" id="cgo" ${cFull()?'':'disabled'}>${t('tryCode')}</button><span class="timer" id="ctimer">${Math.max(0,Math.ceil((C.deadline-Date.now())/1000))} s</span></div>`
      :`<p class="ctr">${t('oppTurnCo',{n:C.names[op]})}</p>`}
     <div style="display:flex;flex-direction:column;gap:6px"><span class="label">${t('notesOf_you')}</span>
       <div class="notes">${[0,1,2,3,4,5,6,7,8,9].map(d=>`<button data-n="${d}" class="n${C.notes[me][d]}">${d}<small>${['','✕','✓'][C.notes[me][d]]}</small></button>`).join('')}</div></div>
@@ -2412,13 +2438,11 @@ function renderCOn(){
     </div>`;
   }
   T.innerHTML=cHeader()+body;
-  T.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;
-    if(k==='del')C.input.pop(); else if(k==='clr')C.input=[]; else if(C.input.length<CL&&!C.input.includes(+k))C.input.push(+k);
-    renderC();});
+  bindKeypad();
   T.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{const d=+b.dataset.n,n=C.notes[me];n[d]=(n[d]+1)%3;renderC();});
-  const s=$('#cset'); if(s) s.onclick=()=>{ if(C.input.length!==CL) return; C.sentCode=C.input.slice(); act('cs',C.sentCode); C.input=[]; renderC(); };
-  const r=$('#crand'); if(r) r.onclick=()=>{C.input=pick(CODES).slice();renderC();};
-  const g=$('#cgo'); if(g) g.onclick=()=>{ if(C.input.length!==CL) return; const n=C.hist[me].length; C.sentN=n; C.deadline=null; act('cg',C.input.slice(),n); renderC(); };
+  const s=$('#cset'); if(s) s.onclick=()=>{ if(!cFull()) return; C.sentCode=C.input.slice(); act('cs',C.sentCode); cSetInput([]); renderC(); };
+  const r=$('#crand'); if(r) r.onclick=()=>{cSetInput(pick(CODES).slice());renderC();};
+  const g=$('#cgo'); if(g) g.onclick=()=>{ if(!cFull()) return; const n=C.hist[me].length; C.sentN=n; C.deadline=null; act('cg',C.input.slice(),n); renderC(); };
 }
 
 // ================= MERCATO DEI BUGIARDI =================
