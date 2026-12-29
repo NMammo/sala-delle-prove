@@ -379,6 +379,7 @@ button.kc:disabled{cursor:default}
 .cover.tares{padding:18px 6px}.cover.tares h2{font-size:2rem}
 .tahold{width:min(230px,62vw);aspect-ratio:1;border-radius:50%;border:6px solid var(--brass);background:var(--panel2);color:var(--fg);font-family:var(--f-mono);font-weight:700;font-size:1.25rem;box-shadow:0 10px 0 #0009;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;cursor:pointer}
 .tahold.cd{font-size:3.6rem}
+.tahold.run{font-size:1.7rem;font-variant-numeric:tabular-nums}
 .tahold span{pointer-events:none}
 .tahold.down{background:var(--brass);color:var(--brass-ink);transform:translateY(8px);box-shadow:0 2px 0 #0009}
 .tahold.off{border-color:var(--line2);color:var(--muted);box-shadow:none;cursor:default}
@@ -520,7 +521,7 @@ button.kc:disabled{cursor:default}
 
   <section class="board" id="board" aria-label="Classifica" data-i18n-aria="lbAria"></section>
 
-  <p class="foot"><span data-i18n="foot">Versione 1.12. Con l'accesso i tuoi punti contro il computer sono legati al tuo account; senza accesso restano solo su questo dispositivo.</span> <a href="https://nmammo.github.io/sala-delle-prove/privacy.html" target="_blank" rel="noopener" data-i18n="privacy">Privacy</a></p>
+  <p class="foot"><span data-i18n="foot">Versione 1.12.1. Con l'accesso i tuoi punti contro il computer sono legati al tuo account; senza accesso restano solo su questo dispositivo.</span> <a href="https://nmammo.github.io/sala-delle-prove/privacy.html" target="_blank" rel="noopener" data-i18n="privacy">Privacy</a></p>
 </div>
 
 <script>
@@ -557,7 +558,7 @@ const TR={"eyebrowTop":["Logica · bluff · deduzione","Logic · bluff · deduct
 "btnRules":["Regole","Rules","Règles","Regeln"],
 "co_emb":["2 al posto · somma 9","2 in place · sum 9","2 bien placés · somme 9","2 richtig · Summe 9"],
 "lbAria":["Classifica","Leaderboard","Classement","Rangliste"],
-"foot":["Versione 1.12. Con l'accesso i tuoi punti contro il computer sono legati al tuo account; senza accesso restano solo su questo dispositivo.", "Version 1.12. When you're signed in, your points against the computer are tied to your account; without signing in they stay on this device only.", "Version 1.12. Une fois connecté, tes points contre l'ordinateur sont liés à ton compte ; sans connexion, ils restent seulement sur cet appareil.", "Version 1.12. Wenn du angemeldet bist, sind deine Punkte gegen den Computer an dein Konto gebunden; ohne Anmeldung bleiben sie nur auf diesem Gerät."],
+"foot":["Versione 1.12.1. Con l'accesso i tuoi punti contro il computer sono legati al tuo account; senza accesso restano solo su questo dispositivo.", "Version 1.12.1. When you're signed in, your points against the computer are tied to your account; without signing in they stay on this device only.", "Version 1.12.1. Une fois connecté, tes points contre l'ordinateur sont liés à ton compte ; sans connexion, ils restent seulement sur cet appareil.", "Version 1.12.1. Wenn du angemeldet bist, sind deine Punkte gegen den Computer an dein Konto gebunden; ohne Anmeldung bleiben sie nur auf diesem Gerät."],
 "btnOnline":["Online", "Online", "En ligne", "Online"],
 "rvEyebrow":["Sfide online","Online matches","Défis en ligne","Online-Duelle"],
 "rvTitle":["I tuoi avversari","Your opponents","Tes adversaires","Deine Gegner"],
@@ -901,10 +902,10 @@ const TR={"eyebrowTop":["Logica · bluff · deduzione","Logic · bluff · deduct
 "tagParty":["4-8 giocatori","4-8 players","4-8 joueurs","4-8 Spieler"],
 "ast_r1":["Si gioca in 4-8. Tutti partono con la stessa riserva di tempo: 10 minuti per 19 aste, oppure 2 minuti per 9 aste nella partita breve.","For 4 to 8 players. Everyone starts with the same reserve of time: 10 minutes for 19 auctions, or 2 minutes for 9 auctions in the short game.","De 4 à 8 joueurs. Tout le monde commence avec la même réserve de temps : 10 minutes pour 19 enchères, ou 2 minutes pour 9 enchères en partie courte.","Für 4 bis 8 Spieler. Alle beginnen mit demselben Zeitvorrat: 10 Minuten für 19 Auktionen oder 2 Minuten für 9 Auktionen in der kurzen Partie."],
 "ast_r2":["Ogni asta comincia con 5 secondi di conto alla rovescia. Chi allo zero tiene premuto il pulsante partecipa; chi non lo tiene salta l'asta e non spende niente.","Each auction starts with a 5-second countdown. If you are holding the button at zero, you are in; if not, you skip the auction and spend nothing.","Chaque enchère commence par un compte à rebours de 5 secondes. Si tu tiens le bouton à zéro, tu participes ; sinon tu passes l'enchère sans rien dépenser.","Jede Auktion beginnt mit einem Countdown von 5 Sekunden. Wer bei null den Knopf hält, ist dabei; wer nicht, setzt aus und gibt nichts aus."],
-"ast_r3":["Da lì il tuo tempo scorre finché tieni premuto. Quando lasci, sei fuori da quell'asta.","From then on your time runs for as long as you hold. When you let go, you are out of that auction.","À partir de là, ton temps s'écoule tant que tu appuies. Dès que tu lâches, tu sors de cette enchère.","Ab dann läuft deine Zeit, solange du drückst. Wenn du loslässt, bist du aus dieser Auktion raus."],
-"ast_r4":["L'ultimo che resta vince il gettone. Il tempo speso lo perdono tutti, anche chi non vince.","The last one holding wins the token. Everyone loses the time they spent, including those who don't win.","Le dernier à tenir gagne le jeton. Tout le monde perd le temps dépensé, même sans gagner.","Wer als Letztes hält, gewinnt die Marke. Die eingesetzte Zeit verlieren alle, auch wer nicht gewinnt."],
+"ast_r3":["Da lì il tuo tempo scorre finché tieni premuto, anche se sei rimasto da solo: si ferma solo quando lasci. Poi sei fuori da quell'asta.","From then on your time runs for as long as you hold, even if you are the only one left: it stops only when you let go. Then you are out of that auction.","À partir de là, ton temps s'écoule tant que tu appuies, même si tu es seul à tenir : il ne s'arrête que quand tu lâches. Ensuite, tu sors de cette enchère.","Ab dann läuft deine Zeit, solange du drückst, auch wenn sonst niemand mehr hält: Sie stoppt erst, wenn du loslässt. Dann bist du aus dieser Auktion raus."],
+"ast_r4":["L'asta finisce quando hanno lasciato tutti. Vince il gettone chi ha tenuto più a lungo. Tutti perdono per intero il tempo che hanno tenuto, anche chi vince.","The auction ends when everyone has let go. Whoever held longest wins the token. Everyone loses all the time they held, including the winner.","L'enchère se termine quand tout le monde a lâché. Celui qui a tenu le plus longtemps gagne le jeton. Tout le monde perd tout le temps tenu, même le gagnant.","Die Auktion endet, wenn alle losgelassen haben. Wer am längsten gehalten hat, gewinnt die Marke. Alle verlieren die ganze gehaltene Zeit, auch der Sieger."],
 "ast_r5":["Se gli ultimi lasciano nello stesso decimo di secondo, il gettone non va a nessuno.","If the last players let go within the same tenth of a second, nobody gets the token.","Si les derniers lâchent dans le même dixième de seconde, personne n'a le jeton.","Lassen die Letzten in derselben Zehntelsekunde los, bekommt niemand die Marke."],
-"ast_r6":["Mentre tieni premuto non vedi l'orologio né chi è ancora in gara. Alla fine di ogni asta si scoprono solo il vincitore e il suo tempo.","While holding you see neither the clock nor who is still in. After each auction only the winner and their time are revealed.","Pendant que tu appuies, tu ne vois ni l'horloge ni qui est encore en lice. À la fin de chaque enchère, seuls le gagnant et son temps sont révélés.","Während du drückst, siehst du weder die Uhr noch, wer noch dabei ist. Nach jeder Auktion werden nur Sieger und Zeit gezeigt."],
+"ast_r6":["Mentre tieni premuto vedi il tuo tempo che scorre, ma non chi è ancora in gara. Alla fine di ogni asta si scoprono solo il vincitore e il suo tempo.","While holding you see your own time running, but not who is still in. After each auction only the winner and their time are revealed.","Pendant que tu appuies, tu vois ton temps défiler, mais pas qui est encore en lice. À la fin de chaque enchère, seuls le gagnant et son temps sont révélés.","Während du drückst, siehst du deine Zeit laufen, aber nicht, wer noch dabei ist. Nach jeder Auktion werden nur Sieger und Zeit gezeigt."],
 "ast_r7":["Vince chi ha più gettoni. A parità di gettoni, vince chi ha più tempo rimasto.","Most tokens wins. If tokens are level, whoever has more time left wins.","Le plus de jetons l'emporte. À égalité de jetons, c'est celui à qui il reste le plus de temps.","Wer die meisten Marken hat, gewinnt. Bei Gleichstand gewinnt, wer mehr Zeit übrig hat."],
 "ta_bot":["Computer {n}","Computer {n}","Ordinateur {n}","Computer {n}"],
 "ta_botsN":["Al computer: {n}","Computer players: {n}","Joués par l'ordinateur : {n}","Vom Computer gespielt: {n}"],
@@ -941,12 +942,10 @@ const TR={"eyebrowTop":["Logica · bluff · deduzione","Logic · bluff · deduct
 "ta_mPress":["Tieni premuto se vuoi partecipare","Hold the button to take part","Garde le bouton appuyé pour participer","Halte gedrückt, um mitzumachen"],
 "ta_mReady":["Ci sei: non lasciare","You're in: don't let go","Tu y es : ne lâche pas","Du bist dabei: nicht loslassen"],
 "ta_mHold":["Il tuo tempo sta scorrendo","Your time is running","Ton temps s'écoule","Deine Zeit läuft"],
-"ta_mReleased":["Hai lasciato","You let go","Tu as lâché","Du hast losgelassen"],
+"ta_mReleased":["Hai lasciato a {t}","You let go at {t}","Tu as lâché à {t}","Losgelassen bei {t}"],
 "ta_mPass":["Salti questa asta","You're skipping this auction","Tu passes cette enchère","Du setzt diese Auktion aus"],
 "ta_mEmpty":["Hai finito il tempo","You're out of time","Tu n'as plus de temps","Deine Zeit ist aufgebraucht"],
-"ta_bHold":["TIENI","HOLD","TIENS","HALTEN"],
 "ta_bOut":["FUORI","OUT","SORTI","RAUS"],
-"ta_noClock":["Niente orologio: conta tu.","No clock: count for yourself.","Pas d'horloge : compte toi-même.","Keine Uhr: Zähl selbst mit."],
 "ta_wait":["Aspetta che finisca l'asta.","Wait for the auction to end.","Attends la fin de l'enchère.","Warte, bis die Auktion endet."],
 "ta_won":["Gettone tuo!","The token is yours!","Le jeton est à toi !","Die Marke gehört dir!"],
 "ta_wonBy":["Gettone a {n}","Token to {n}","Jeton pour {n}","Marke an {n}"],
@@ -4241,12 +4240,12 @@ const taBusy=()=>!!TA&&TA.mode==='on';
 function taStop(){ const a=TA; if(!a) return; TA=null; clearInterval(a.iv); if(a.room) a.room.leave(); if(a.role==='host') lsSet('sdp-party',null); }
 
 // ---- Regole dell'asta, senza schermo né rete ----
-// rel: tempo tenuto da ognuno (-1 = non ha partecipato). Chi vince paga un decimo più del secondo, perché lì l'orologio si ferma.
+// rel: tempo tenuto da ognuno (-1 = non ha partecipato). Tutti pagano tutto il tempo tenuto, anche chi vince: chi resta solo continua a spendere finché non lascia.
 function taResolve(rel,banks){
   const m=Math.max(...rel), top=rel.map((x,i)=>x===m?i:-1).filter(i=>i>=0), pay=rel.map((x,i)=>Math.min(banks[i],Math.max(0,x)));
   if(m<1) return {w:-1,t:0,pay};
   if(top.length>1) return {w:-2,t:m,pay};
-  const w=top[0], sec=Math.max(0,...rel.filter((_,i)=>i!==w)); pay[w]=Math.min(m,sec+1); return {w,t:pay[w],pay};
+  return {w:top[0],t:pay[top[0]],pay};
 }
 // Quanto è disposto a tenere il computer. Conosce solo la propria riserva e i tempi con cui gli altri hanno vinto.
 function taBot(lv,n,bank,left,cap){
@@ -4264,7 +4263,7 @@ function taBegin(pl){
   TA.S={g:(TA.S&&TA.S.g||0)+1,ph:'cd',r:1,R:L.R,B:L.B,pl,h:[]}; TA.banks=pl.map(()=>L.B); TA.rec=false; TA.mine={}; TA.lastSeen={}; taRound();
 }
 function taRound(){
-  const S=TA.S, n=S.pl.length; S.ph='cd'; delete S.c; delete S.lim; TA.at=Date.now(); TA.rel=S.pl.map(()=>null); TA.conf=S.pl.map(()=>false);
+  const S=TA.S, n=S.pl.length; S.ph='cd'; TA.at=Date.now(); TA.rel=S.pl.map(()=>null); TA.conf=S.pl.map(()=>false);
   const won=S.pl.map((_,i)=>S.h.reduce((a,x)=>a+(x[0]===i?x[1]:0),0));
   TA.plan=S.pl.map((p,i)=>p.b?taBot(TA.level,n,TA.banks[i],S.R-S.r+1,Math.max(...won.map((x,j)=>j===i?0:S.B-x))):0);
   taPub(); taView();
@@ -4292,15 +4291,7 @@ function taHostTick(){
   // Se restano solo computer non c'è niente da aspettare: si va subito al risultato
   const people=S.pl.some((p,i)=>!p.b&&TA.rel[i]===null);
   S.pl.forEach((p,i)=>{ if(p.b&&TA.rel[i]===null&&(el>=TA.plan[i]||(!people&&S.ph==='run'))) TA.rel[i]=TA.plan[i]; });
-  const open=S.pl.map((_,i)=>i).filter(i=>TA.rel[i]===null);
-  if(!open.length) return taClose();
-  if(open.length===1){
-    const i=open[0], lim=Math.max(0,...TA.rel.filter(x=>x!==null));
-    if(S.pl[i].b){ TA.rel[i]=TA.plan[i]; return taClose(); }
-    if(!TA.conf[i]) return;
-    if(S.ph!=='stop'){ S.ph='stop'; S.c=i; S.lim=lim; TA.stopAt=now; taPub(); taLocal(); }
-    else if(now-TA.stopAt>4000){ TA.rel[i]=Math.min(TA.banks[i],S.lim+1); return taClose(); }
-  }
+  if(TA.rel.every(x=>x!==null)) taClose();
 }
 function taClose(){
   const S=TA.S, x=taResolve(TA.rel,TA.banks); TA.banks=TA.banks.map((b,i)=>b-x.pay[i]);
@@ -4320,11 +4311,10 @@ function taLocal(){
   const S=TA.S, key=S.g+'.'+S.r, now=Date.now();
   if((S.ph==='cd'||S.ph==='run')&&TA.key!==key){ TA.key=key; TA.t0=(TA.role==='guest'?now:TA.at)+TACD; TA.st='cd'; TA.press=false; if(TA.role==='guest'&&S.ph==='run') TA.t0=now+TACD/5; }
   if(TA.key!==key) return;
-  if(TA.st==='cd'&&(now>=TA.t0||S.ph==='stop')){ if(TA.press&&taBank()>=1){ TA.st='hold'; taSay({h:1}); } else { TA.st='out'; taSay({t:-1}); } }
+  if(TA.st==='cd'&&now>=TA.t0){ if(TA.press&&taBank()>=1){ TA.st='hold'; taSay({h:1}); } else { TA.st='out'; taSay({t:-1}); } }
   if(TA.st==='hold'){
     const el=Math.max(1,Math.floor((now-TA.t0)/100)), b=taBank();
-    if(S.ph==='stop'&&S.c===taMe()) taRelease(Math.min(b,S.lim+1));
-    else if(el>=b) taRelease(b);
+    if(el>=b) taRelease(b);
     else if(S.ph==='res'||S.ph==='end'){ TA.st='out'; TA.press=false; }
   }
   taPaint();
@@ -4370,13 +4360,12 @@ function taClean(s){
   if(!s||typeof s!=='object') return null;
   const int=(x,a,b)=>Number.isInteger(x)&&x>=a&&x<=b;
   if(s.ph==='lob') return Array.isArray(s.lob)&&s.lob.length<=TAMAX&&s.lob.every(p=>p&&typeof p.id==='string')&&TALEN[s.len]&&int(s.n,TAMIN,TAMAX)&&LVLS.includes(s.lv)?{g:num(s.g),ph:'lob',lob:s.lob.map(p=>({id:p.id,n:cleanNick(p.n)})),len:s.len,n:s.n,lv:s.lv}:null;
-  if(!['cd','run','stop','res','end'].includes(s.ph)||!int(s.g,1,1e6)||!int(s.R,1,30)||!int(s.r,1,s.R)||!int(s.B,1,1e5)) return null;
+  if(!['cd','run','res','end'].includes(s.ph)||!int(s.g,1,1e6)||!int(s.R,1,30)||!int(s.r,1,s.R)||!int(s.B,1,1e5)) return null;
   if(!Array.isArray(s.pl)||s.pl.length<2||s.pl.length>TAMAX||!s.pl.every(p=>p&&int(p.k,0,30)&&int(p.b,0,8))) return null;
   if(!Array.isArray(s.h)||s.h.length>s.R||!s.h.every(x=>Array.isArray(x)&&int(x[0],-2,s.pl.length-1)&&int(x[1],0,1e5))) return null;
   if(s.ph==='res'&&!s.h.length) return null;
-  if(s.ph==='stop'&&!(int(s.c,0,s.pl.length-1)&&int(s.lim,0,1e5))) return null;
   if(s.ph==='end'&&!(Array.isArray(s.bk)&&s.bk.length===s.pl.length&&s.bk.every(x=>int(x,0,1e5)))) return null;
-  return {g:s.g,ph:s.ph,r:s.r,R:s.R,B:s.B,c:s.c,lim:s.lim,bk:s.bk,h:s.h.map(x=>[x[0],x[1]]),pl:s.pl.map(p=>({id:String(p.id||''),n:cleanNick(p.n),b:p.b,k:p.k}))};
+  return {g:s.g,ph:s.ph,r:s.r,R:s.R,B:s.B,bk:s.bk,h:s.h.map(x=>[x[0],x[1]]),pl:s.pl.map(p=>({id:String(p.id||''),n:cleanNick(p.n),b:p.b,k:p.k}))};
 }
 function taGuestTick(){
   if(!TA.room) return; const now=Date.now(); if(!TA.id) TA.id=myPeer(TA.room);
@@ -4455,12 +4444,12 @@ const taHead=S=>`<div class="tahead"><span class="eyebrow">${gname('ast')}</span
 // Durante l'asta cambia solo ciò che serve, senza toccare il pulsante sotto il dito
 function taPaint(){
   const b=$('#tahold'); if(!b||!TA||!TA.st) return;
-  const cd=TA.st==='cd', s=Math.max(1,Math.ceil((TA.t0-Date.now())/1000)), can=taBank()>=1, k=[TA.st,cd?s:0,TA.press,can].join();
+  const cd=TA.st==='cd', hold=TA.st==='hold', el=hold?Math.min(taBank(),Math.max(0,Math.floor((Date.now()-TA.t0)/100))):0, s=Math.max(1,Math.ceil((TA.t0-Date.now())/1000)), can=taBank()>=1, k=[TA.st,cd?s:el,TA.press,can].join();
   if(k===TA.pk) return; TA.pk=k;
-  b.className='tahold '+(cd?'cd ':'')+(TA.press?'down ':'')+(TA.st==='out'?'off':''); b.setAttribute('aria-pressed',String(!!TA.press));
-  $('#tabig').textContent=cd?String(s):t(TA.st==='hold'?'ta_bHold':'ta_bOut');
-  $('#tamsg').textContent=t(!can?'ta_mEmpty':cd?(TA.press?'ta_mReady':'ta_mPress'):TA.st==='hold'?'ta_mHold':(TA.mine[TA.key]||0)>0?'ta_mReleased':'ta_mPass');
-  $('#tahint').textContent=cd?t('ta_left',{t:taSec(Math.max(0,taBank()))}):TA.st==='hold'?t('ta_noClock'):t('ta_wait');
+  b.className='tahold '+(cd?'cd ':hold?'run ':'')+(TA.press?'down ':'')+(TA.st==='out'?'off':''); b.setAttribute('aria-pressed',String(!!TA.press));
+  $('#tabig').textContent=cd?String(s):hold?taSec(el):t('ta_bOut');
+  $('#tamsg').textContent=t(!can?'ta_mEmpty':cd?(TA.press?'ta_mReady':'ta_mPress'):TA.st==='hold'?'ta_mHold':(TA.mine[TA.key]||0)>0?'ta_mReleased':'ta_mPass',{t:taSec(Math.max(0,TA.mine[TA.key]||0))});
+  $('#tahint').textContent=cd?t('ta_left',{t:taSec(Math.max(0,taBank()))}):hold?t('ta_left',{t:taSec(Math.max(0,taBank()-el))}):t('ta_wait');
 }
 function taLobbyView(cover,pulse){
   const S=TA.S, host=TA.role==='host', bots=S.n-S.lob.length, inn=S.lob.some(p=>p.id===TA.id), link=window.claude?'':SITE+'?stanza='+TA.code;
