@@ -373,6 +373,31 @@ button.kc:disabled{cursor:default}
 .snqs button[aria-pressed="true"]{background:var(--brass);color:var(--brass-ink);border-color:var(--brass);font-weight:700}
 .snask{font-weight:600;min-height:1.6em}.snnews b{color:var(--flip)}.snqa{display:inline-block}
 .snlog{max-height:300px;overflow-y:auto}.snlog div{justify-content:space-between;font-family:var(--f-body)}.snlog b{font-family:var(--f-mono);text-align:right;color:var(--flip)}
+/* Asta del Tempo */
+.tahead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.taplay{padding:6px 0}
+.cover.tares{padding:18px 6px}.cover.tares h2{font-size:2rem}
+.tahold{width:min(230px,62vw);aspect-ratio:1;border-radius:50%;border:6px solid var(--brass);background:var(--panel2);color:var(--fg);font-family:var(--f-mono);font-weight:700;font-size:1.25rem;box-shadow:0 10px 0 #0009;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;cursor:pointer}
+.tahold.cd{font-size:3.6rem}
+.tahold span{pointer-events:none}
+.tahold.down{background:var(--brass);color:var(--brass-ink);transform:translateY(8px);box-shadow:0 2px 0 #0009}
+.tahold.off{border-color:var(--line2);color:var(--muted);box-shadow:none;cursor:default}
+.taplist{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;width:100%}
+.tapl{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:8px 12px;border:1px solid var(--line2);border-radius:12px;background:var(--panel);font-size:.9rem;min-width:0}
+.tapl span{overflow-wrap:anywhere}.tapl b{color:var(--brass);font-size:1.15rem}
+.tapl.me{border-color:var(--p1)}.tapl.win{border-color:var(--brass);background:var(--panel2)}.tapl.bot{border-style:dashed;color:var(--muted)}
+.tahist summary{cursor:pointer;color:var(--muted);font-size:.88rem;padding:6px 0}
+.taopts{display:flex;flex-direction:column;gap:10px;align-items:center}.taopts .row{justify-content:center}
+/* Il tavolo per più persone ha un colore suo */
+.game[data-game=ast]{background:#2b1d42;border-color:#6d4fa0}
+.game[data-game=ast].active{border-color:#c6a4ff;box-shadow:0 0 0 1px #c6a4ff}
+.game[data-game=ast] .emb{background:#1d1230;border-color:#53397f}
+.game[data-game=ast] p{color:#cfc2e4}
+.game[data-game=ast] .tag{color:#d9c6ff;border-color:#8b6cc4}
+.game[data-game=ast] .tag.party{background:#c6a4ff;border-color:#c6a4ff;color:#1d1230;font-weight:700}
+.game[data-game=ast] .btn:not(.ghost){background:#c6a4ff;color:#1d1230}
+.game[data-game=ast] .btn.ghost{border-color:#8b6cc4}
+.game[data-game=ast] .btn.ghost:hover:not(:disabled){border-color:#c6a4ff}
 </style>
 
 <div class="wrap">
@@ -380,12 +405,12 @@ button.kc:disabled{cursor:default}
     <div>
       <div class="eyebrow" data-i18n="eyebrowTop">Logica · bluff · deduzione</div>
       <h1 data-i18n="h1">Sala delle<br><em>Prove</em></h1>
-      <p class="lede" data-i18n="lede">Giochi brevi in cui vince chi legge meglio l'avversario. Da soli contro il computer, in due sullo stesso dispositivo oppure online contro uno sfidante.</p>
+      <p class="lede" data-i18n="lede">Giochi brevi in cui vince chi legge meglio l'avversario. Da soli contro il computer, in due sullo stesso dispositivo oppure online, da 2 a 8 giocatori.</p>
     </div>
     <div class="side">
       <div class="seg lang" role="group" aria-label="Lingua" data-i18n-aria="langAria"><button data-lang="it" aria-pressed="true" title="Italiano">IT</button><button data-lang="en" aria-pressed="false" title="English">EN</button><button data-lang="fr" aria-pressed="false" title="Français">FR</button><button data-lang="de" aria-pressed="false" title="Deutsch">DE</button></div>
       <div class="tally" aria-label="Riepilogo" data-i18n-aria="summary">
-        <div><b>9</b><span data-i18n="tGames">giochi</span></div>
+        <div><b>10</b><span data-i18n="tGames">giochi</span></div>
         <div><b>3</b><span data-i18n="tModes">modi di giocare</span></div>
       </div>
       <div class="acct" id="acct"></div>
@@ -479,6 +504,13 @@ button.kc:disabled{cursor:default}
       <p data-i18n="d_ser">Otto carte coperte in fila. Punta gettoni in segreto per fare le domande giuste e scopri tutta la serie dell'altro prima che scopra la tua.</p>
       <div class="row"><button class="btn" id="go-ser-cpu" data-i18n="btnCpu">Contro il computer</button><button class="btn ghost" id="go-ser-2p" data-i18n="btn2p">In due</button><button class="btn ghost" id="go-ser-rules" data-i18n="btnRules">Regole</button><button class="btn ghost" id="go-ser-on" data-i18n="btnOnline">Online</button></div>
     </article>
+    <article class="game" data-game="ast">
+      <div class="emb" aria-hidden="true"><svg viewBox="0 0 200 84"><circle cx="100" cy="42" r="27" fill="#3a2760" stroke="#c6a4ff" stroke-width="3"/><path d="M100 42V22A20 20 0 1 1 82.7 52Z" fill="#c6a4ff"/><circle cx="100" cy="42" r="4" fill="#1d1230"/><g fill="#3a2760" stroke="#8b6cc4" stroke-width="1.5"><circle cx="24" cy="24" r="9"/><circle cx="24" cy="60" r="9"/><circle cx="52" cy="42" r="9"/><circle cx="176" cy="24" r="9"/><circle cx="176" cy="60" r="9"/></g><circle cx="148" cy="42" r="9" fill="#7cc3f0"/></svg></div>
+      <div class="meta"><span class="tag party" data-i18n="tagParty">4-8 giocatori</span><span class="tag" data-i18n="tagTime">Nervi saldi</span></div>
+      <h2 data-i18n="g_ast">Asta del Tempo</h2>
+      <p data-i18n="d_ast">Tutti hanno la stessa riserva di tempo. Tieni premuto più a lungo degli altri per vincere il gettone, ma ogni secondo è speso per sempre.</p>
+      <div class="row"><button class="btn" id="go-ast-on" data-i18n="ta_withFriends">Stanza online</button><button class="btn ghost" id="go-ast-cpu" data-i18n="btnCpu">Contro il computer</button><button class="btn ghost" id="go-ast-rules" data-i18n="btnRules">Regole</button></div>
+    </article>
   </section>
 
   <section class="table" id="table"></section>
@@ -488,7 +520,7 @@ button.kc:disabled{cursor:default}
 
   <section class="board" id="board" aria-label="Classifica" data-i18n-aria="lbAria"></section>
 
-  <p class="foot"><span data-i18n="foot">Versione 1.11.1. Con l'accesso i tuoi punti contro il computer sono legati al tuo account; senza accesso restano solo su questo dispositivo.</span> <a href="https://nmammo.github.io/sala-delle-prove/privacy.html" target="_blank" rel="noopener" data-i18n="privacy">Privacy</a></p>
+  <p class="foot"><span data-i18n="foot">Versione 1.12. Con l'accesso i tuoi punti contro il computer sono legati al tuo account; senza accesso restano solo su questo dispositivo.</span> <a href="https://nmammo.github.io/sala-delle-prove/privacy.html" target="_blank" rel="noopener" data-i18n="privacy">Privacy</a></p>
 </div>
 
 <script>
@@ -500,7 +532,7 @@ const T=$('#table');
 // Testi in [italiano, inglese, francese, tedesco]. L'italiano resta la lingua predefinita.
 const TR={"eyebrowTop":["Logica · bluff · deduzione","Logic · bluff · deduction","Logique · bluff · déduction","Logik · Bluff · Deduktion"],
 "h1":["Sala delle<br><em>Prove</em>","Hall of<br><em>Trials</em>","Salle des<br><em>Épreuves</em>","Halle der<br><em>Prüfungen</em>"],
-"lede":["Giochi brevi in cui vince chi legge meglio l'avversario. Da soli contro il computer, in due sullo stesso dispositivo oppure online contro uno sfidante.", "Short games won by whoever reads their opponent best. Play alone against the computer, with two players on the same device, or online against a challenger.", "Des jeux courts où gagne celui qui lit le mieux son adversaire. Seul contre l'ordinateur, à deux sur le même appareil ou en ligne contre un adversaire.", "Kurze Spiele, in denen gewinnt, wer den Gegner am besten durchschaut. Allein gegen den Computer, zu zweit am selben Gerät oder online gegen einen Herausforderer."],
+"lede":["Giochi brevi in cui vince chi legge meglio l'avversario. Da soli contro il computer, in due sullo stesso dispositivo oppure online, da 2 a 8 giocatori.", "Short games won by whoever reads their opponent best. Play alone against the computer, with two players on the same device, or online with 2 to 8 players.", "Des jeux courts où gagne celui qui lit le mieux son adversaire. Seul contre l'ordinateur, à deux sur le même appareil ou en ligne, de 2 à 8 joueurs.", "Kurze Spiele, in denen gewinnt, wer den Gegner am besten durchschaut. Allein gegen den Computer, zu zweit am selben Gerät oder online mit 2 bis 8 Spielern."],
 "summary":["Riepilogo","Summary","Résumé","Übersicht"],
 "tGames":["giochi","games","jeux","Spiele"],
 "tModes":["modi di giocare","ways to play","façons de jouer","Spielweisen"],
@@ -525,7 +557,7 @@ const TR={"eyebrowTop":["Logica · bluff · deduzione","Logic · bluff · deduct
 "btnRules":["Regole","Rules","Règles","Regeln"],
 "co_emb":["2 al posto · somma 9","2 in place · sum 9","2 bien placés · somme 9","2 richtig · Summe 9"],
 "lbAria":["Classifica","Leaderboard","Classement","Rangliste"],
-"foot":["Versione 1.11.1. Con l'accesso i tuoi punti contro il computer sono legati al tuo account; senza accesso restano solo su questo dispositivo.", "Version 1.11.1. When you're signed in, your points against the computer are tied to your account; without signing in they stay on this device only.", "Version 1.11.1. Une fois connecté, tes points contre l'ordinateur sont liés à ton compte ; sans connexion, ils restent seulement sur cet appareil.", "Version 1.11.1. Wenn du angemeldet bist, sind deine Punkte gegen den Computer an dein Konto gebunden; ohne Anmeldung bleiben sie nur auf diesem Gerät."],
+"foot":["Versione 1.12. Con l'accesso i tuoi punti contro il computer sono legati al tuo account; senza accesso restano solo su questo dispositivo.", "Version 1.12. When you're signed in, your points against the computer are tied to your account; without signing in they stay on this device only.", "Version 1.12. Une fois connecté, tes points contre l'ordinateur sont liés à ton compte ; sans connexion, ils restent seulement sur cet appareil.", "Version 1.12. Wenn du angemeldet bist, sind deine Punkte gegen den Computer an dein Konto gebunden; ohne Anmeldung bleiben sie nur auf diesem Gerät."],
 "btnOnline":["Online", "Online", "En ligne", "Online"],
 "rvEyebrow":["Sfide online","Online matches","Défis en ligne","Online-Duelle"],
 "rvTitle":["I tuoi avversari","Your opponents","Tes adversaires","Deine Gegner"],
@@ -863,6 +895,79 @@ const TR={"eyebrowTop":["Logica · bluff · deduzione","Logic · bluff · deduct
 "sn_solved":["{n} ha scoperto tutta la serie con {q} domande.","{n} worked out the whole row with {q} questions.","{n} a trouvé toute la série en {q} questions.","{n} hat die ganze Reihe mit {q} Fragen herausgefunden."],
 "sn_solved_you":["Hai scoperto tutta la serie con {q} domande.","You worked out the whole row with {q} questions.","Tu as trouvé toute la série en {q} questions.","Du hast die ganze Reihe mit {q} Fragen herausgefunden."],
 "sn_nobody":["Nessuno ha scoperto la serie in {m} round.","Nobody worked out the row in {m} rounds.","Personne n'a trouvé la série en {m} manches.","Niemand hat die Reihe in {m} Runden herausgefunden."],
+"g_ast":["Asta del Tempo","Time Auction","Enchère du Temps","Zeitauktion"],
+"d_ast":["Tutti hanno la stessa riserva di tempo. Tieni premuto più a lungo degli altri per vincere il gettone, ma ogni secondo è speso per sempre.","Everyone has the same reserve of time. Hold longer than the others to win the token, but every second is spent for good.","Tout le monde a la même réserve de temps. Appuie plus longtemps que les autres pour gagner le jeton, mais chaque seconde est dépensée pour de bon.","Alle haben denselben Zeitvorrat. Halte länger gedrückt als die anderen, um die Marke zu gewinnen, aber jede Sekunde ist für immer weg."],
+"tagTime":["Nervi saldi","Steady nerves","Sang-froid","Starke Nerven"],
+"tagParty":["4-8 giocatori","4-8 players","4-8 joueurs","4-8 Spieler"],
+"ast_r1":["Si gioca in 4-8. Tutti partono con la stessa riserva di tempo: 10 minuti per 19 aste, oppure 2 minuti per 9 aste nella partita breve.","For 4 to 8 players. Everyone starts with the same reserve of time: 10 minutes for 19 auctions, or 2 minutes for 9 auctions in the short game.","De 4 à 8 joueurs. Tout le monde commence avec la même réserve de temps : 10 minutes pour 19 enchères, ou 2 minutes pour 9 enchères en partie courte.","Für 4 bis 8 Spieler. Alle beginnen mit demselben Zeitvorrat: 10 Minuten für 19 Auktionen oder 2 Minuten für 9 Auktionen in der kurzen Partie."],
+"ast_r2":["Ogni asta comincia con 5 secondi di conto alla rovescia. Chi allo zero tiene premuto il pulsante partecipa; chi non lo tiene salta l'asta e non spende niente.","Each auction starts with a 5-second countdown. If you are holding the button at zero, you are in; if not, you skip the auction and spend nothing.","Chaque enchère commence par un compte à rebours de 5 secondes. Si tu tiens le bouton à zéro, tu participes ; sinon tu passes l'enchère sans rien dépenser.","Jede Auktion beginnt mit einem Countdown von 5 Sekunden. Wer bei null den Knopf hält, ist dabei; wer nicht, setzt aus und gibt nichts aus."],
+"ast_r3":["Da lì il tuo tempo scorre finché tieni premuto. Quando lasci, sei fuori da quell'asta.","From then on your time runs for as long as you hold. When you let go, you are out of that auction.","À partir de là, ton temps s'écoule tant que tu appuies. Dès que tu lâches, tu sors de cette enchère.","Ab dann läuft deine Zeit, solange du drückst. Wenn du loslässt, bist du aus dieser Auktion raus."],
+"ast_r4":["L'ultimo che resta vince il gettone. Il tempo speso lo perdono tutti, anche chi non vince.","The last one holding wins the token. Everyone loses the time they spent, including those who don't win.","Le dernier à tenir gagne le jeton. Tout le monde perd le temps dépensé, même sans gagner.","Wer als Letztes hält, gewinnt die Marke. Die eingesetzte Zeit verlieren alle, auch wer nicht gewinnt."],
+"ast_r5":["Se gli ultimi lasciano nello stesso decimo di secondo, il gettone non va a nessuno.","If the last players let go within the same tenth of a second, nobody gets the token.","Si les derniers lâchent dans le même dixième de seconde, personne n'a le jeton.","Lassen die Letzten in derselben Zehntelsekunde los, bekommt niemand die Marke."],
+"ast_r6":["Mentre tieni premuto non vedi l'orologio né chi è ancora in gara. Alla fine di ogni asta si scoprono solo il vincitore e il suo tempo.","While holding you see neither the clock nor who is still in. After each auction only the winner and their time are revealed.","Pendant que tu appuies, tu ne vois ni l'horloge ni qui est encore en lice. À la fin de chaque enchère, seuls le gagnant et son temps sont révélés.","Während du drückst, siehst du weder die Uhr noch, wer noch dabei ist. Nach jeder Auktion werden nur Sieger und Zeit gezeigt."],
+"ast_r7":["Vince chi ha più gettoni. A parità di gettoni, vince chi ha più tempo rimasto.","Most tokens wins. If tokens are level, whoever has more time left wins.","Le plus de jetons l'emporte. À égalité de jetons, c'est celui à qui il reste le plus de temps.","Wer die meisten Marken hat, gewinnt. Bei Gleichstand gewinnt, wer mehr Zeit übrig hat."],
+"ta_bot":["Computer {n}","Computer {n}","Ordinateur {n}","Computer {n}"],
+"ta_botsN":["Al computer: {n}","Computer players: {n}","Joués par l'ordinateur : {n}","Vom Computer gespielt: {n}"],
+"ta_len":["Partita","Game","Partie","Partie"],
+"ta_lenC":["19 aste, 10 min","19 auctions, 10 min","19 enchères, 10 min","19 Auktionen, 10 Min."],
+"ta_lenB":["Breve: 9 aste, 2 min","Short: 9 auctions, 2 min","Courte : 9 enchères, 2 min","Kurz: 9 Auktionen, 2 Min."],
+"ta_players":["Giocatori in tutto","Players in total","Joueurs au total","Spieler insgesamt"],
+"ta_seats":["Posti (quelli vuoti al computer)","Seats (computer fills empty ones)","Places (l'ordinateur prend les vides)","Plätze (leere spielt der Computer)"],
+"ta_withFriends":["Stanza online","Online room","Salon en ligne","Online-Raum"],
+"ta_onDesc":["Ognuno gioca dal suo telefono. Uno crea la stanza e manda il codice agli altri: da 2 a 8 persone, i posti vuoti fino a 4 li gioca il computer.","Everyone plays on their own phone. One person makes the room and sends the others the code: 2 to 8 people, and the computer fills empty seats up to 4.","Chacun joue sur son téléphone. Une personne crée le salon et envoie le code aux autres : de 2 à 8 personnes, l'ordinateur complète jusqu'à 4.","Alle spielen am eigenen Handy. Eine Person erstellt den Raum und schickt den anderen den Code: 2 bis 8 Personen, der Computer füllt auf 4 auf."],
+"ta_join":["Entra in una stanza","Join a room","Rejoindre un salon","Einem Raum beitreten"],
+"ta_make":["Crea una stanza","Make a room","Créer un salon","Raum erstellen"],
+"ta_makeDesc":["Ricevi un codice da mandare a tutti. Quando ci siete, fai partire tu la partita.","You get a code to send to everyone. When you're all in, you start the game.","Tu reçois un code à envoyer à tout le monde. Quand vous êtes tous là, c'est toi qui lances la partie.","Du bekommst einen Code für alle. Wenn alle da sind, startest du die Partie."],
+"ta_code":["Codice stanza","Room code","Code du salon","Raumcode"],
+"ta_invited":["Hai un invito a una stanza: scrivi il tuo nome e premi Entra.","You're invited to a room: type your name and press Join.","Tu es invité dans un salon : écris ton nom et appuie sur Rejoindre.","Du bist in einen Raum eingeladen: Gib deinen Namen ein und drück auf Beitreten."],
+"ta_room":["La tua stanza è pronta","Your room is ready","Ton salon est prêt","Dein Raum ist bereit"],
+"ta_roomD":["Manda il link o il codice a tutti e tieni aperta questa pagina: la partita passa dal tuo telefono.","Send everyone the link or the code and keep this page open: the game runs through your phone.","Envoie le lien ou le code à tout le monde et garde cette page ouverte : la partie passe par ton téléphone.","Schick allen den Link oder den Code und lass diese Seite offen: Die Partie läuft über dein Handy."],
+"ta_roomDC":["Manda il codice a tutti: aprono questa stessa pagina, premono Stanza online in Asta del Tempo e lo scrivono. Tieni aperta questa pagina: la partita passa dal tuo telefono.","Send everyone the code: they open this same page, press Online room in Time Auction and type it in. Keep this page open: the game runs through your phone.","Envoie le code à tout le monde : ils ouvrent cette même page, appuient sur Salon en ligne dans Enchère du Temps et l'écrivent. Garde cette page ouverte : la partie passe par ton téléphone.","Schick allen den Code: Sie öffnen dieselbe Seite, drücken bei Zeitauktion auf Online-Raum und geben ihn ein. Lass diese Seite offen: Die Partie läuft über dein Handy."],
+"ta_invText":["Vieni a giocare a {g} nella Sala delle Prove!","Come and play {g} in Sala delle Prove!","Viens jouer à {g} dans Sala delle Prove !","Komm und spiel {g} in Sala delle Prove!"],
+"ta_start":["Inizia la partita","Start the game","Lancer la partie","Partie starten"],
+"ta_need":["Serve almeno un'altra persona nella stanza.","At least one more person has to join.","Il faut au moins une autre personne dans le salon.","Mindestens eine weitere Person muss beitreten."],
+"ta_in":["Sei nella stanza","You're in the room","Tu es dans le salon","Du bist im Raum"],
+"ta_inD":["La partita comincia quando chi ha creato la stanza preme Inizia.","The game begins when the person who made the room presses Start.","La partie commence quand la personne qui a créé le salon la lance.","Die Partie beginnt, wenn die Person, die den Raum erstellt hat, sie startet."],
+"ta_full":["La stanza è piena","The room is full","Le salon est plein","Der Raum ist voll"],
+"ta_fullD":["Ci sono già 8 persone. Se qualcuno esce, entri tu.","There are already 8 people. If someone leaves, you get in.","Il y a déjà 8 personnes. Si quelqu'un part, tu entres.","Es sind schon 8 Personen da. Wenn jemand geht, rückst du nach."],
+"ta_noRoom":["Stanza non trovata","Room not found","Salon introuvable","Raum nicht gefunden"],
+"ta_noRoomD":["Controlla il codice e che chi ti ha invitato abbia la pagina aperta. Appena la riapre, entri da solo.","Check the code, and that whoever invited you has the page open. You'll join as soon as they reopen it.","Vérifie le code, et que la personne qui t'a invité a la page ouverte. Tu entreras dès qu'elle la rouvre.","Prüf den Code und ob die Person, die dich eingeladen hat, die Seite offen hat. Sobald sie wieder da ist, kommst du rein."],
+"ta_hostGone":["Chi ha creato la stanza non risponde","The room's creator isn't responding","Le créateur du salon ne répond plus","Der Raum antwortet nicht mehr"],
+"ta_hostGoneD":["La partita passa dal suo telefono. Se torna, si riprende da qui.","The game runs through their phone. If they come back, it picks up from here.","La partie passe par son téléphone. Si la personne revient, on reprend ici.","Die Partie läuft über das Handy dieser Person. Kommt sie zurück, geht es hier weiter."],
+"ta_already":["Partita già cominciata","Game already under way","Partie déjà commencée","Partie läuft schon"],
+"ta_alreadyD":["Resta qui: quando finisce e si torna nella stanza, giochi anche tu.","Stay here: when it ends and everyone is back in the room, you can play too.","Reste ici : quand elle se termine et que tout le monde revient au salon, tu joues aussi.","Bleib hier: Wenn sie endet und alle wieder im Raum sind, spielst du mit."],
+"ta_leave":["Esci dalla stanza","Leave the room","Quitter le salon","Raum verlassen"],
+"ta_round":["Asta {n} di {m}","Auction {n} of {m}","Enchère {n} sur {m}","Auktion {n} von {m}"],
+"ta_mPress":["Tieni premuto se vuoi partecipare","Hold the button to take part","Garde le bouton appuyé pour participer","Halte gedrückt, um mitzumachen"],
+"ta_mReady":["Ci sei: non lasciare","You're in: don't let go","Tu y es : ne lâche pas","Du bist dabei: nicht loslassen"],
+"ta_mHold":["Il tuo tempo sta scorrendo","Your time is running","Ton temps s'écoule","Deine Zeit läuft"],
+"ta_mReleased":["Hai lasciato","You let go","Tu as lâché","Du hast losgelassen"],
+"ta_mPass":["Salti questa asta","You're skipping this auction","Tu passes cette enchère","Du setzt diese Auktion aus"],
+"ta_mEmpty":["Hai finito il tempo","You're out of time","Tu n'as plus de temps","Deine Zeit ist aufgebraucht"],
+"ta_bHold":["TIENI","HOLD","TIENS","HALTEN"],
+"ta_bOut":["FUORI","OUT","SORTI","RAUS"],
+"ta_noClock":["Niente orologio: conta tu.","No clock: count for yourself.","Pas d'horloge : compte toi-même.","Keine Uhr: Zähl selbst mit."],
+"ta_wait":["Aspetta che finisca l'asta.","Wait for the auction to end.","Attends la fin de l'enchère.","Warte, bis die Auktion endet."],
+"ta_won":["Gettone tuo!","The token is yours!","Le jeton est à toi !","Die Marke gehört dir!"],
+"ta_wonBy":["Gettone a {n}","Token to {n}","Jeton pour {n}","Marke an {n}"],
+"ta_tie":["Pari: gettone a nessuno","Tie: nobody gets the token","Égalité : personne n'a le jeton","Gleichstand: keine Marke"],
+"ta_none":["Nessuno ha partecipato","Nobody took part","Personne n'a participé","Niemand hat mitgemacht"],
+"ta_noneD":["Il gettone va perso.","The token is lost.","Le jeton est perdu.","Die Marke verfällt."],
+"ta_wonT":["Tempo del vincitore: {t}","Winner's time: {t}","Temps du gagnant : {t}","Zeit des Siegers: {t}"],
+"ta_tieT":["Hanno lasciato insieme a {t}","They let go together at {t}","Ils ont lâché ensemble à {t}","Gleichzeitig losgelassen bei {t}"],
+"ta_paid":["Hai speso {t}.","You spent {t}.","Tu as dépensé {t}.","Du hast {t} ausgegeben."],
+"ta_paid0":["Non hai speso niente.","You spent nothing.","Tu n'as rien dépensé.","Du hast nichts ausgegeben."],
+"ta_left":["Ti restano {t}.","You have {t} left.","Il te reste {t}.","Dir bleiben {t}."],
+"ta_hist":["Aste passate","Past auctions","Enchères passées","Bisherige Auktionen"],
+"ta_hTie":["Pari","Tie","Égalité","Gleichstand"],
+"ta_hNone":["Nessuno","Nobody","Personne","Niemand"],
+"ta_tok":["Gettoni","Tokens","Jetons","Marken"],
+"ta_rest":["Tempo rimasto","Time left","Temps restant","Restzeit"],
+"ta_endYou":["Hai vinto!","You win!","Tu as gagné !","Du hast gewonnen!"],
+"ta_end":["Vince {n}","{n} wins","{n} gagne","{n} gewinnt"],
+"ta_endTie":["Parità in testa","Tie for first","Égalité en tête","Gleichstand an der Spitze"],
+"ta_waitHost":["Per un'altra partita, aspetta chi ha creato la stanza.","For another game, wait for the room's creator.","Pour une autre partie, attends le créateur du salon.","Für eine weitere Partie warte auf die Person, die den Raum erstellt hat."],
+"ta_backRoom":["Un'altra partita","Another game","Une autre partie","Noch eine Partie"],
 "onDesc":["Gioca contro una persona su un altro dispositivo. Premi Cerca: appena un altro giocatore cerca una sfida allo stesso gioco, la partita parte da sola, con le stesse regole e gli stessi tempi.", "Play against a person on another device. Press Find: as soon as another player is looking for a match in the same game, it starts on its own, with the same rules and timers.", "Joue contre une personne sur un autre appareil. Appuie sur Chercher : dès qu'un autre joueur cherche une partie au même jeu, elle démarre toute seule, avec les mêmes règles et les mêmes temps.", "Spiele gegen eine Person auf einem anderen Gerät. Drück auf Suchen: Sobald jemand anderes eine Partie im selben Spiel sucht, startet sie von selbst, mit denselben Regeln und Zeiten."],
 "privacy":["Privacy","Privacy","Confidentialité","Datenschutz"],
 "delAcc":["Elimina account","Delete account","Supprimer le compte","Konto löschen"],
@@ -2171,7 +2276,7 @@ ON.init.then(async()=>{ if(!NICK&&ON.user){ try{const m=await ON.user.me(); NICK
 const myPeer=rm=>{const p=rm.peers().find(x=>x.me);return p&&p.peer;};
 
 function stopLocal(){ G=null; F=null; C=null; M=null; Z=null; PB=null; WG=null; SN=null; TG=null; }
-function oClose(){ if(MT&&MT.starting) return; OSCR=null; fsStop(); mmStop(); netQuit(true); }
+function oClose(){ if(MT&&MT.starting) return; OSCR=null; fsStop(); mmStop(); netQuit(true); taStop(); }
 function onlineIntro(g){
   oClose(); stopLocal(); OSCR=g; markGame(g);
   T.innerHTML=`<div style="display:flex;flex-direction:column;gap:14px">
@@ -2261,7 +2366,7 @@ const inboxName=k=>'u'+hashStr(k)+hashStr(k+'|sdp');
 const matchName=(code,a,b)=>'m'+hashStr(code+[a,b].sort().join('|'))+hashStr([a,b].sort().join('|')+code);
 const cleanCode=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,8);
 const reachOn=()=>lsGet('sdp-reach')!=='0';
-const matchBusy=()=>!!MT&&(!MT.started||inMatch());
+const matchBusy=()=>taBusy()||!!MT&&(!MT.started||inMatch());
 let PALS=[]; try{PALS=JSON.parse(lsGet('sdp-pals')||'[]');if(!Array.isArray(PALS))PALS=[];PALS=PALS.map(safeNick).filter(Boolean);}catch(e){PALS=[];}
 function addPal(n){ n=safeNick(n); if(!n) return; const k=friendKey(n); PALS=[n,...PALS.filter(x=>friendKey(x)!==k)].slice(0,6); lsSet('sdp-pals',JSON.stringify(PALS)); }
 
@@ -2308,7 +2413,7 @@ function renderAsk(){
   $('#askblk').onclick=()=>{ blockNick(a.raw); accReport('',a.raw,'online'); answer(a.code,0); shut(); };
 }
 function friendMatch(g,opp,me,code){
-  fsStop(true); mmStop(); netQuit(true); stopLocal(); OSCR=null; markGame(g); ACC.view=null;
+  fsStop(true); mmStop(); netQuit(true); taStop(); stopLocal(); OSCR=null; markGame(g); ACC.view=null;
   addPal(opp.raw);
   matchStart({game:g,nick:NICK,friend:true,host:me<opp.peer,opp:{peer:opp.peer,nick:safeNick(opp.raw)||t('opponent'),raw:opp.raw},name:matchName(code,me,opp.peer)});
   T.scrollIntoView({behavior:'smooth',block:'start'});
@@ -4119,8 +4224,282 @@ setInterval(()=>{
 $('#go-ser-cpu').onclick=()=>snNew('cpu');
 $('#go-ser-2p').onclick=()=>snNew('2p');
 $('#go-ser-rules').onclick=()=>{oClose();stopLocal();markGame('ser');snIntro();T.scrollIntoView({behavior:'smooth',block:'start'});};
+// ================= ASTA DEL TEMPO =================
+// Da 4 a 8 giocatori insieme. Tutti hanno la stessa riserva di tempo: a ogni asta chi tiene premuto più a lungo vince il gettone,
+// ma tutti pagano il tempo che hanno tenuto premuto. Tempi in decimi di secondo.
+// Una sola pagina (chi crea la stanza, o la pagina stessa contro il computer) dirige le aste; ogni telefono misura da sé
+// quanto è stato premuto il pulsante, così il ritardo della rete non cambia la puntata.
+let TA=null, talevel='medio', talen='c', tan=4;
+try{talevel=localStorage.getItem('ast-level')||'medio';talen=localStorage.getItem('ast-len')==='b'?'b':'c';tan=Math.min(8,Math.max(4,+localStorage.getItem('ast-n')||4));}catch(e){}
+if(!LVLS.includes(talevel)) talevel='medio';
+const TALEN={c:{B:6000,R:19},b:{B:1200,R:9}}, TACD=5000, TARES=5500, TAMAX=8, TAMIN=4;
+const taSec=d=>{const m=Math.floor(d/600),s=((d%600)/10).toFixed(1).replace('.',LANG==='en'?'.':',');return (m?m+'\u00a0min\u00a0':'')+s+'\u00a0s';};
+const taHost=()=>!!TA&&TA.role!=='guest';
+const taMe=()=>TA&&TA.S&&TA.S.pl?(TA.mode==='cpu'?0:TA.S.pl.findIndex(p=>p.id===TA.id)):-1;
+const taName=p=>p.b?t('ta_bot',{n:p.b}):TA.mode==='cpu'?t('you'):esc(safeNick(p.n)||t('player'));
+const taBusy=()=>!!TA&&TA.mode==='on';
+function taStop(){ const a=TA; if(!a) return; TA=null; clearInterval(a.iv); if(a.room) a.room.leave(); if(a.role==='host') lsSet('sdp-party',null); }
+
+// ---- Regole dell'asta, senza schermo né rete ----
+// rel: tempo tenuto da ognuno (-1 = non ha partecipato). Chi vince paga un decimo più del secondo, perché lì l'orologio si ferma.
+function taResolve(rel,banks){
+  const m=Math.max(...rel), top=rel.map((x,i)=>x===m?i:-1).filter(i=>i>=0), pay=rel.map((x,i)=>Math.min(banks[i],Math.max(0,x)));
+  if(m<1) return {w:-1,t:0,pay};
+  if(top.length>1) return {w:-2,t:m,pay};
+  const w=top[0], sec=Math.max(0,...rel.filter((_,i)=>i!==w)); pay[w]=Math.min(m,sec+1); return {w,t:pay[w],pay};
+}
+// Quanto è disposto a tenere il computer. Conosce solo la propria riserva e i tempi con cui gli altri hanno vinto.
+function taBot(lv,n,bank,left,cap){
+  const share=bank/left, u=Math.random(); let x;
+  if(lv==='facile') x=Math.random()<.25?0:share*(.2+1.1*u);
+  else if(lv==='medio') x=Math.random()<.15?0:Math.min(share*2.4*u,cap+1);
+  else x=Math.min(n*share*Math.pow(u,n-1),cap+1);
+  x=Math.floor(Math.min(bank,x)); return x<5?-1:x;
+}
+const taRank=(pl,bk)=>pl.map((_,i)=>i).sort((a,b)=>pl[b].k-pl[a].k||bk[b]-bk[a]);
+
+// ---- Chi dirige ----
+function taBegin(pl){
+  const L=TALEN[TA.len];
+  TA.S={g:(TA.S&&TA.S.g||0)+1,ph:'cd',r:1,R:L.R,B:L.B,pl,h:[]}; TA.banks=pl.map(()=>L.B); TA.rec=false; TA.mine={}; TA.lastSeen={}; taRound();
+}
+function taRound(){
+  const S=TA.S, n=S.pl.length; S.ph='cd'; delete S.c; delete S.lim; TA.at=Date.now(); TA.rel=S.pl.map(()=>null); TA.conf=S.pl.map(()=>false);
+  const won=S.pl.map((_,i)=>S.h.reduce((a,x)=>a+(x[0]===i?x[1]:0),0));
+  TA.plan=S.pl.map((p,i)=>p.b?taBot(TA.level,n,TA.banks[i],S.R-S.r+1,Math.max(...won.map((x,j)=>j===i?0:S.B-x))):0);
+  taPub(); taView();
+}
+function taPub(){ if(TA&&TA.room) TA.room.presence({st:JSON.parse(JSON.stringify(TA.S))}); }
+function taHostTick(){
+  const S=TA.S, now=Date.now(); if(!S||S.ph==='lob'||S.ph==='end') return;
+  const el=(now-TA.at-TACD)/100;
+  if(S.ph==='res'){ if(now-TA.at>=TARES){ if(S.r>=S.R||TA.banks.every(b=>b<1)) taEnd(); else { S.r++; taRound(); } } return; }
+  if(S.ph==='cd'){ if(el<0) return; S.ph='run'; S.pl.forEach((p,i)=>{ if(p.b&&TA.plan[i]<1||TA.banks[i]<1) TA.rel[i]=-1; }); taPub(); }
+  // Che cosa ha fatto ogni persona
+  const ps=TA.room?TA.room.peers():[];
+  S.pl.forEach((p,i)=>{
+    if(p.b||TA.rel[i]!==null) return;
+    let a=null, here=true;
+    if(TA.mode==='cpu'||p.id===TA.id) a=TA.act;
+    else { const q=ps.find(x=>x.peer===p.id); if(q){ TA.lastSeen[i]=now; a=q.pr.a; } else here=now-(TA.lastSeen[i]||TA.at)<4000; }
+    if(a&&a.g===S.g&&a.r===S.r){
+      if(a.h) TA.conf[i]=true;
+      if(typeof a.t==='number'&&Number.isFinite(a.t)){ TA.rel[i]=a.t<1?-1:Math.min(TA.banks[i],Math.floor(a.t)); return; }
+    }
+    if(!here) TA.rel[i]=TA.conf[i]?Math.min(TA.banks[i],Math.max(1,Math.floor(el))):-1;
+    else if(!TA.conf[i]&&el>40) TA.rel[i]=-1;
+  });
+  // Se restano solo computer non c'è niente da aspettare: si va subito al risultato
+  const people=S.pl.some((p,i)=>!p.b&&TA.rel[i]===null);
+  S.pl.forEach((p,i)=>{ if(p.b&&TA.rel[i]===null&&(el>=TA.plan[i]||(!people&&S.ph==='run'))) TA.rel[i]=TA.plan[i]; });
+  const open=S.pl.map((_,i)=>i).filter(i=>TA.rel[i]===null);
+  if(!open.length) return taClose();
+  if(open.length===1){
+    const i=open[0], lim=Math.max(0,...TA.rel.filter(x=>x!==null));
+    if(S.pl[i].b){ TA.rel[i]=TA.plan[i]; return taClose(); }
+    if(!TA.conf[i]) return;
+    if(S.ph!=='stop'){ S.ph='stop'; S.c=i; S.lim=lim; TA.stopAt=now; taPub(); taLocal(); }
+    else if(now-TA.stopAt>4000){ TA.rel[i]=Math.min(TA.banks[i],S.lim+1); return taClose(); }
+  }
+}
+function taClose(){
+  const S=TA.S, x=taResolve(TA.rel,TA.banks); TA.banks=TA.banks.map((b,i)=>b-x.pay[i]);
+  if(x.w>=0) S.pl[x.w].k++; S.h.push([x.w,x.t]); S.ph='res'; TA.at=Date.now(); taPub(); taLocal(); taView();
+}
+function taEnd(){
+  const S=TA.S; S.ph='end'; S.bk=TA.banks.slice(); taPub(); taView();
+  if(TA.mode==='cpu'&&!TA.rec){ TA.rec=true; const o=taRank(S.pl,S.bk), eq=j=>S.pl[j].k===S.pl[0].k&&S.bk[j]===S.bk[0]; recordResult('ast',TA.level,o[0]===0||eq(o[0])?(S.pl.some((_,j)=>j&&eq(j))?-1:0):1); }
+}
+
+// ---- Il pulsante di questo telefono ----
+// Conta solo se è premuto quando il conto alla rovescia arriva a zero; da lì in poi, chi lascia è fuori.
+const taBank=()=>{ const S=TA.S, me=taMe(); return S.h.reduce((b,x,i)=>b-(x[0]===me?x[1]:Math.max(0,TA.mine[S.g+'.'+(i+1)]||0)),S.B); };
+function taSay(o){ TA.act={g:TA.S.g,r:TA.S.r,...o}; if(typeof o.t==='number') TA.mine[TA.S.g+'.'+TA.S.r]=o.t; if(TA.role==='guest'&&TA.room) TA.room.presence({a:TA.act}); }
+function taLocal(){
+  if(!TA||!TA.S||taMe()<0) return;
+  const S=TA.S, key=S.g+'.'+S.r, now=Date.now();
+  if((S.ph==='cd'||S.ph==='run')&&TA.key!==key){ TA.key=key; TA.t0=(TA.role==='guest'?now:TA.at)+TACD; TA.st='cd'; TA.press=false; if(TA.role==='guest'&&S.ph==='run') TA.t0=now+TACD/5; }
+  if(TA.key!==key) return;
+  if(TA.st==='cd'&&(now>=TA.t0||S.ph==='stop')){ if(TA.press&&taBank()>=1){ TA.st='hold'; taSay({h:1}); } else { TA.st='out'; taSay({t:-1}); } }
+  if(TA.st==='hold'){
+    const el=Math.max(1,Math.floor((now-TA.t0)/100)), b=taBank();
+    if(S.ph==='stop'&&S.c===taMe()) taRelease(Math.min(b,S.lim+1));
+    else if(el>=b) taRelease(b);
+    else if(S.ph==='res'||S.ph==='end'){ TA.st='out'; TA.press=false; }
+  }
+  taPaint();
+}
+function taRelease(v){ if(TA.st!=='hold') return; TA.st='out'; TA.press=false; taSay({h:1,t:v}); }
+function taDown(){ if(!TA||TA.st!=='cd'||!TA.S||TA.S.ph!=='cd'&&TA.S.ph!=='run') return; TA.press=true; taPaint(); }
+function taUp(){ if(!TA||!TA.press) return; TA.press=false; if(TA.st==='hold') taRelease(Math.min(taBank(),Math.max(1,Math.floor((Date.now()-TA.t0)/100)))); taPaint(); }
+
+// ---- Partite ----
+function taTick(){ if(!TA) return; if(TA.role==='guest') taGuestTick(); else { if(TA.S&&TA.S.ph==='lob') taLobby(); taHostTick(); } taLocal(); }
+function taCpu(){
+  oClose(); stopLocal(); OSCR=null; ACC.view=null; markGame('ast');
+  TA={mode:'cpu',role:'solo',len:talen,level:talevel,act:null,iv:setInterval(taTick,50)};
+  taBegin([{n:'',b:0,k:0},...Array.from({length:tan-1},(_,i)=>({n:'',b:i+1,k:0}))]); taLocal();
+  T.scrollIntoView({behavior:'smooth',block:'start'});
+}
+async function taOpen(role,code){
+  oClose(); stopLocal(); OSCR=null; ACC.view=null; markGame('ast');
+  const a=TA={mode:'on',role,code,len:talen,level:talevel,n:tan,act:null,mine:{},state:'conn',t0:Date.now(),S:null,iv:null}; taView();
+  T.scrollIntoView({behavior:'smooth',block:'start'});
+  let r; try{ r=await netJoin('p'+code); }catch(e){ if(TA===a){ a.state='fail'; taView(); } return; }
+  if(TA!==a){ r.leave(); return; }
+  a.room=r; a.state='on'; a.t0=Date.now(); a.seen=Date.now(); a.id=myPeer(r);
+  if(role==='host'){ lsSet('sdp-party',JSON.stringify({c:code,at:Date.now()})); a.S={g:0,ph:'lob',lob:[]}; r.presence({v:1,k:'ph',n:NICK,st:a.S}); }
+  else r.presence({v:1,k:'pg',n:NICK});
+  r.onPeers(()=>{ if(TA===a) taTick(); }); a.iv=setInterval(taTick,50); taTick(); taView();
+}
+function taLobby(){
+  const S=TA.S; if(!TA.id) TA.id=myPeer(TA.room); if(!TA.id) return;
+  const L=TA.room.peers().filter(p=>!p.me&&p.pr&&p.pr.v===1&&p.pr.k==='pg'&&!isBlocked(cleanNick(p.pr.n)));
+  const old=(S.lob||[]).map(x=>x.id), at=id=>{const i=old.indexOf(id);return i<0?99:i;};
+  L.sort((x,y)=>at(x.peer)-at(y.peer));
+  const lob=[{id:TA.id,n:NICK},...L.map(p=>({id:p.peer,n:safeNick(p.pr.n)}))].slice(0,TAMAX), o={lob,len:TA.len,n:Math.max(TA.n,lob.length),lv:TA.level};
+  const k=JSON.stringify(o); if(k!==TA.lk){ TA.lk=k; Object.assign(S,o); taPub(); taView(); }
+}
+function taStart(){
+  const S=TA.S; if(!S||S.ph!=='lob'||S.lob.length<2) return;
+  const pl=S.lob.map(p=>({id:p.id,n:p.n,b:0,k:0})); for(let i=1;pl.length<S.n;i++) pl.push({n:'',b:i,k:0});
+  lsSet('sdp-party',null); taBegin(pl);
+}
+// Lo stato arriva dalla rete: si accetta solo se ha la forma giusta
+function taClean(s){
+  if(!s||typeof s!=='object') return null;
+  const int=(x,a,b)=>Number.isInteger(x)&&x>=a&&x<=b;
+  if(s.ph==='lob') return Array.isArray(s.lob)&&s.lob.length<=TAMAX&&s.lob.every(p=>p&&typeof p.id==='string')&&TALEN[s.len]&&int(s.n,TAMIN,TAMAX)&&LVLS.includes(s.lv)?{g:num(s.g),ph:'lob',lob:s.lob.map(p=>({id:p.id,n:cleanNick(p.n)})),len:s.len,n:s.n,lv:s.lv}:null;
+  if(!['cd','run','stop','res','end'].includes(s.ph)||!int(s.g,1,1e6)||!int(s.R,1,30)||!int(s.r,1,s.R)||!int(s.B,1,1e5)) return null;
+  if(!Array.isArray(s.pl)||s.pl.length<2||s.pl.length>TAMAX||!s.pl.every(p=>p&&int(p.k,0,30)&&int(p.b,0,8))) return null;
+  if(!Array.isArray(s.h)||s.h.length>s.R||!s.h.every(x=>Array.isArray(x)&&int(x[0],-2,s.pl.length-1)&&int(x[1],0,1e5))) return null;
+  if(s.ph==='res'&&!s.h.length) return null;
+  if(s.ph==='stop'&&!(int(s.c,0,s.pl.length-1)&&int(s.lim,0,1e5))) return null;
+  if(s.ph==='end'&&!(Array.isArray(s.bk)&&s.bk.length===s.pl.length&&s.bk.every(x=>int(x,0,1e5)))) return null;
+  return {g:s.g,ph:s.ph,r:s.r,R:s.R,B:s.B,c:s.c,lim:s.lim,bk:s.bk,h:s.h.map(x=>[x[0],x[1]]),pl:s.pl.map(p=>({id:String(p.id||''),n:cleanNick(p.n),b:p.b,k:p.k}))};
+}
+function taGuestTick(){
+  if(!TA.room) return; const now=Date.now(); if(!TA.id) TA.id=myPeer(TA.room);
+  const hs=TA.room.peers().filter(p=>!p.me&&p.pr&&p.pr.v===1&&p.pr.k==='ph'), h=hs.find(p=>p.peer===TA.hid)||(!TA.S||TA.S.ph==='lob'||TA.gone?hs[0]:null);
+  if(h){ TA.hid=h.peer; TA.seen=now; const raw=JSON.stringify(h.pr.st);
+    if(TA.gone){ TA.gone=false; TA.raw=null; }
+    if(raw!==TA.raw){ TA.raw=raw; const s=taClean(h.pr.st); if(s){ TA.S=s; taLocal(); taView(); } }
+  } else if(!TA.gone&&now-TA.seen>(TA.S?15000:5000)){ TA.gone=true; taView(); }
+}
+
+// ---- Schermate ----
+const taSeg=(attr,cur,list)=>`<div class="seg" role="group">${list.map(([v,l])=>`<button data-${attr}="${v}" aria-pressed="${String(v)===String(cur)}">${l}</button>`).join('')}</div>`;
+const taOpts=on=>`<div class="row"><span class="label">${t('ta_len')}</span>${taSeg('talen',on?TA.len:talen,[['c',t('ta_lenC')],['b',t('ta_lenB')]])}</div>
+  <div class="row"><span class="label">${t(on?'ta_seats':'ta_players')}</span>${taSeg('tan',on?TA.S.n:tan,[4,5,6,7,8].map(n=>[n,n]))}</div>
+  <div class="row">${lvSeg(on?TA.level:talevel,'talv')}</div>`;
+function taBindOpts(on){
+  const set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}, go=()=>on?taLobby():TAV==='online'?taOnline():taIntro();
+  T.querySelectorAll('[data-talen]').forEach(b=>b.onclick=()=>{talen=b.dataset.talen;set('ast-len',talen);if(on)TA.len=talen;go();});
+  T.querySelectorAll('[data-tan]').forEach(b=>b.onclick=()=>{tan=+b.dataset.tan;set('ast-n',tan);if(on){TA.n=tan;TA.lk=null;}go();});
+  T.querySelectorAll('[data-talv]').forEach(b=>b.onclick=()=>{talevel=b.dataset.talv;set('ast-level',talevel);if(on)TA.level=talevel;go();});
+}
+let TAV='rules'; // quale schermata mostrare quando non si sta giocando
+function taIntro(){
+  TAV='rules';
+  T.innerHTML=`<div style="display:flex;flex-direction:column;gap:12px">
+    <div class="eyebrow">${t('rulesOf',{g:gname('ast')})}</div>
+    <ul class="rules">${[1,2,3,4,5,6,7].map(i=>`<li>${t('ast_r'+i)}</li>`).join('')}</ul>
+    ${taOpts(false)}
+    <div class="row"><button class="btn" id="tacpu">${t('playCpu')}</button><button class="btn ghost" id="taon">${t('ta_withFriends')}</button></div></div>`;
+  taBindOpts(false); $('#tacpu').onclick=taCpu; $('#taon').onclick=()=>{taOnline();};
+}
+function taOnline(msg,code){
+  TAV='online'; const keep=$('#onick'), nk=keep?keep.value:NICK, cd=code||($('#tacode')?$('#tacode').value:'');
+  T.innerHTML=`<div style="display:flex;flex-direction:column;gap:14px">
+    <div class="eyebrow">${t('gOnline',{g:gname('ast')})}</div><p class="lede">${t('ta_onDesc')}</p>
+    <div class="row"><label class="label" for="onick">${t('nickL')}</label><input class="inp" id="onick" maxlength="16" autocomplete="nickname" placeholder="${t('nickPh')}" value="${esc(nk)}"><span class="label" id="onickmsg" role="status"></span></div>
+    <div class="frbox"><h3>${t('ta_join')}</h3><div class="row"><label class="sr" for="tacode">${t('ta_code')}</label><input class="inp" id="tacode" maxlength="8" autocomplete="off" style="width:170px" placeholder="${t('ta_code')}" value="${esc(cd)}"><button class="btn" id="tajoin">${t('invEnter')}</button></div></div>
+    <div class="frbox"><h3>${t('ta_make')}</h3><p class="label">${t('ta_makeDesc')}</p><div class="row"><button class="btn" id="tahost">${t('ta_make')}</button></div></div>
+    <p class="msg" id="tamsg" role="status" style="text-align:left">${msg?t(msg):''}</p>
+    <div class="row"><button class="btn ghost" id="taback">${t('btnRules')}</button></div></div>`;
+  $('#tahost').onclick=()=>{ if(takeNick()) taOpen('host',rid(6)); };
+  const j=()=>{ const c=cleanCode($('#tacode').value); if(c.length<6){ $('#tamsg').textContent=t('invBad'); $('#tacode').focus(); return; } if(takeNick()) taOpen('guest',c); };
+  $('#tajoin').onclick=j; $('#tacode').onkeydown=e=>{if(e.key==='Enter')j();}; $('#taback').onclick=taIntro;
+}
+function taQuit(){ taStop(); taIntro(); }
+const taBoard=S=>{ const me=taMe(), L=S.h[S.h.length-1];
+  return `<div class="taplist">${S.pl.map((p,i)=>`<div class="tapl ${i===me?'me':''} ${S.ph==='res'&&L[0]===i?'win':''}"><span>${taName(p)}</span><b>${p.k}</b></div>`).join('')}</div>`; };
+const taHist=S=>S.h.length?`<details class="tahist"><summary>${t('ta_hist')}</summary><div class="glist">${S.h.map((x,i)=>`<div><span>${i+1}. ${x[0]>=0?taName(S.pl[x[0]]):t(x[0]===-2?'ta_hTie':'ta_hNone')}</span><b>${x[0]===-1?'–':taSec(x[1])}</b></div>`).reverse().join('')}</div></details>`:'';
+function taView(){
+  if(!TA){ TAV==='online'?taOnline():taIntro(); return; }
+  const S=TA.S, q=`<button class="btn ghost" id="taquit">${t(TA.mode==='cpu'?'rulesModes':'ta_leave')}</button>`, pulse='<div class="pulse" aria-hidden="true"></div>', eb=`<div class="eyebrow">${gname('ast')}</div>`;
+  const cover=h=>{ T.innerHTML=`<div class="cover">${eb}${h}<div class="row" style="justify-content:center">${q}</div></div>`; };
+  if(TA.state==='fail') cover(`<h2>${t('onFail')}</h2><p class="lede">${t('onFailDesc')}</p>`);
+  else if(TA.gone) cover(`${pulse}<h2>${t(S?'ta_hostGone':'ta_noRoom')}</h2><p class="lede">${t(S?'ta_hostGoneD':'ta_noRoomD')}</p>`);
+  else if(!S) cover(`${pulse}<h2>${t('connecting')}</h2>`);
+  else if(S.ph==='lob') taLobbyView(cover,pulse);
+  else if(S.ph==='end') taEndView(q);
+  else if(taMe()<0) cover(`${pulse}<h2>${t('ta_already')}</h2><p class="lede">${t('ta_alreadyD')}</p>`);
+  else if(S.ph==='res'){
+    const L=S.h[S.h.length-1], me=taMe(), mine=L[0]===me?L[1]:Math.max(0,TA.mine[S.g+'.'+S.h.length]||0);
+    T.innerHTML=`${taHead(S)}<div class="cover tares"><h2>${L[0]>=0?t(L[0]===me?'ta_won':'ta_wonBy',{n:taName(S.pl[L[0]])}):t(L[0]===-2?'ta_tie':'ta_none')}</h2>
+      <p class="lede">${L[0]===-1?t('ta_noneD'):t(L[0]===-2?'ta_tieT':'ta_wonT',{t:taSec(L[1])})}</p>
+      <p>${mine?t('ta_paid',{t:taSec(mine)}):t('ta_paid0')} ${t('ta_left',{t:taSec(Math.max(0,taBank()))})}</p></div>${taBoard(S)}${taHist(S)}<div class="row">${q}</div>`;
+  } else {
+    const k=S.g+'.'+S.r+LANG; if(TA.vk===k&&$('#tahold')) return taPaint(); TA.vk=k;
+    T.innerHTML=`${taHead(S)}<div class="cover taplay"><p class="lede ctr" id="tamsg"></p><button class="tahold" id="tahold"><span id="tabig"></span></button><p class="label" id="tahint"></p></div>${taBoard(S)}<div class="row">${q}</div>`;
+    const b=$('#tahold');
+    b.onpointerdown=e=>{ if(e.button) return; e.preventDefault(); try{b.setPointerCapture(e.pointerId);}catch(x){} b.focus({preventScroll:true}); taDown(); };
+    b.onpointerup=b.onpointercancel=b.onlostpointercapture=taUp; b.oncontextmenu=e=>e.preventDefault(); b.ontouchstart=e=>e.preventDefault();
+    b.onkeydown=e=>{ if(e.key===' '||e.key==='Enter'){ e.preventDefault(); if(!e.repeat) taDown(); } }; b.onkeyup=e=>{ if(e.key===' '||e.key==='Enter') taUp(); }; b.onblur=taUp;
+    TA.pk=null; taPaint();
+  }
+  const x=$('#taquit'); if(x) x.onclick=taQuit;
+}
+const taHead=S=>`<div class="tahead"><span class="eyebrow">${gname('ast')}</span><strong>${t('ta_round',{n:S.r,m:S.R})}</strong></div>`;
+// Durante l'asta cambia solo ciò che serve, senza toccare il pulsante sotto il dito
+function taPaint(){
+  const b=$('#tahold'); if(!b||!TA||!TA.st) return;
+  const cd=TA.st==='cd', s=Math.max(1,Math.ceil((TA.t0-Date.now())/1000)), can=taBank()>=1, k=[TA.st,cd?s:0,TA.press,can].join();
+  if(k===TA.pk) return; TA.pk=k;
+  b.className='tahold '+(cd?'cd ':'')+(TA.press?'down ':'')+(TA.st==='out'?'off':''); b.setAttribute('aria-pressed',String(!!TA.press));
+  $('#tabig').textContent=cd?String(s):t(TA.st==='hold'?'ta_bHold':'ta_bOut');
+  $('#tamsg').textContent=t(!can?'ta_mEmpty':cd?(TA.press?'ta_mReady':'ta_mPress'):TA.st==='hold'?'ta_mHold':(TA.mine[TA.key]||0)>0?'ta_mReleased':'ta_mPass');
+  $('#tahint').textContent=cd?t('ta_left',{t:taSec(Math.max(0,taBank()))}):TA.st==='hold'?t('ta_noClock'):t('ta_wait');
+}
+function taLobbyView(cover,pulse){
+  const S=TA.S, host=TA.role==='host', bots=S.n-S.lob.length, inn=S.lob.some(p=>p.id===TA.id), link=window.claude?'':SITE+'?stanza='+TA.code;
+  const list=`<div class="taplist">${S.lob.map(p=>`<div class="tapl ${p.id===TA.id?'me':''}"><span>${esc(safeNick(p.n)||t('player'))}</span></div>`).join('')}${bots>0?`<div class="tapl bot"><span>${t('ta_botsN',{n:bots})}</span></div>`:''}</div>`;
+  if(!host){ cover(`${pulse}<h2>${t(inn?'ta_in':'ta_full')}</h2><p class="lede">${t(inn?'ta_inD':'ta_fullD')}</p><p class="label">${t(S.len==='b'?'ta_lenB':'ta_lenC')}</p>${list}`); return; }
+  cover(`<h2>${t('ta_room')}</h2><p class="lede">${t(link?'ta_roomD':'ta_roomDC')}</p><div class="invcode">${TA.code.toUpperCase()}</div>
+    ${link?`<input class="inp invlink" id="invlink" readonly aria-label="${t('ta_code')}" value="${esc(link)}">`:''}
+    <div class="row" style="justify-content:center">${link&&navigator.share?`<button class="btn ghost" id="invshare">${t('invShare')}</button>`:''}<button class="btn ghost" id="invcopy">${t(link?'invCopy':'invCopyCode')}</button></div><p class="label" id="frmsg" role="status"></p>
+    ${list}<div class="taopts">${taOpts(true)}</div>
+    <button class="btn" id="tastart" ${S.lob.length<2?'disabled':''}>${t('ta_start')}</button>${S.lob.length<2?`<p class="label">${t('ta_need')}</p>`:''}`);
+  taBindOpts(true); $('#tastart').onclick=taStart;
+  const l=$('#invlink'); if(l) l.onfocus=()=>l.select();
+  const sh=$('#invshare'); if(sh) sh.onclick=()=>navigator.share({title:TITLE,text:t('ta_invText',{g:gname('ast')}),url:link}).catch(()=>{});
+  $('#invcopy').onclick=async()=>{ try{ await navigator.clipboard.writeText(link||TA.code.toUpperCase()); fsMsg('invCopied'); }catch(e){ if(l){l.focus();l.select();} fsMsg('invCopyNo'); } };
+}
+function taEndView(q){
+  const S=TA.S, me=taMe(), o=taRank(S.pl,S.bk), eq=(a,b)=>S.pl[a].k===S.pl[b].k&&S.bk[a]===S.bk[b], first=o.filter(i=>eq(i,o[0]));
+  const pos=i=>1+o.findIndex(j=>eq(i,j));
+  T.innerHTML=`${taHead(S)}<div class="cover" style="padding:14px"><div class="eyebrow">${t('gameOver')}</div><h2>${first.length>1?t('ta_endTie'):first[0]===me?t('ta_endYou'):t('ta_end',{n:taName(S.pl[first[0]])})}</h2></div>
+    <div class="lbwrap"><table class="lb"><thead><tr><th>#</th><th style="text-align:left">${t('player')}</th><th>${t('ta_tok')}</th><th>${t('ta_rest')}</th></tr></thead><tbody>${o.map(i=>`<tr class="${i===me?'me':''}"><td>${pos(i)}</td><td style="text-align:left">${taName(S.pl[i])}</td><td><b>${S.pl[i].k}</b></td><td>${taSec(S.bk[i])}</td></tr>`).join('')}</tbody></table></div>
+    ${taHist(S)}<div class="row" style="justify-content:center">${TA.role==='guest'?`<span class="label">${t('ta_waitHost')}</span>`:`<button class="btn" id="taagain">${t(TA.mode==='cpu'?'rematch':'ta_backRoom')}</button>`}${q}</div>`;
+  const a=$('#taagain'); if(a) a.onclick=()=>{ if(TA.mode==='cpu') taCpu(); else { TA.S={g:TA.S.g,ph:'lob',lob:[]}; TA.lk=null; TA.st=null; taLobby(); } };
+}
+document.addEventListener('visibilitychange',()=>{ if(document.hidden) taUp(); });
+addEventListener('blur',()=>taUp());
+$('#go-ast-cpu').onclick=taCpu;
+$('#go-ast-rules').onclick=()=>{oClose();stopLocal();OSCR=null;ACC.view=null;markGame('ast');taIntro();T.scrollIntoView({behavior:'smooth',block:'start'});};
+$('#go-ast-on').onclick=()=>{oClose();stopLocal();OSCR=null;ACC.view=null;markGame('ast');taOnline();T.scrollIntoView({behavior:'smooth',block:'start'});};
+// All'apertura: link d'invito a una stanza, oppure la mia stanza se il telefono ha chiuso la pagina mentre mandavo il link
+function taBoot(){
+  const q=new URLSearchParams(location.search), c=cleanCode(q.get('stanza'));
+  if(q.has('stanza')){ q.delete('stanza'); const r=q.toString(); try{ history.replaceState(history.state,'',location.pathname+(r?'?'+r:'')+location.hash); }catch(e){} }
+  let v=null; try{ v=JSON.parse(lsGet('sdp-party')||'null'); }catch(e){} lsSet('sdp-party',null);
+  if(c.length>=6){ oClose(); stopLocal(); OSCR=null; markGame('ast'); taOnline('ta_invited',c.toUpperCase()); T.scrollIntoView({block:'start'}); }
+  else if(v&&!FS&&cleanCode(v.c).length>=6&&Date.now()-v.at<INV_MS&&safeNick(NICK)) taOpen('host',cleanCode(v.c));
+}
+
 // ================= CLASSIFICA =================
-const GNAMES={rib:1,filo:1,co:1,mb:1,bil:1,pas:1,mur:1,tig:1,ser:1};
+const GNAMES={rib:1,filo:1,co:1,mb:1,bil:1,pas:1,mur:1,tig:1,ser:1,ast:1};
 const PTS={facile:1,medio:3,difficile:5};
 const LB={rows:[],loaded:false,slow:false,err:false,msg:'',tab:'all',pending:Promise.resolve()};
 function readStats(){try{return JSON.parse(localStorage.getItem('sdp-stats')||'{}')||{};}catch(e){return {};}}
@@ -4355,7 +4734,7 @@ function renderOBoard(){
 }
 // Pagina personale di un giocatore, sul tavolo
 const inMatch=()=>!!(MT&&MT.started&&onObj()&&onObj().phase!=='end'&&!MT.gone&&MT.quit==null);
-const reAct=()=>{ if(ACTIVE==='filo') renderF(); else if(ACTIVE==='co') renderC(); else if(ACTIVE==='mb') renderM(); else if(ACTIVE==='bil') renderB(); else if(ACTIVE==='pas') renderK(); else if(ACTIVE==='mur') renderU(); else if(ACTIVE==='ser') renderS(); else if(ACTIVE==='tig') renderTg(); else render(); };
+const reAct=()=>{ if(ACTIVE==='filo') renderF(); else if(ACTIVE==='co') renderC(); else if(ACTIVE==='mb') renderM(); else if(ACTIVE==='bil') renderB(); else if(ACTIVE==='pas') renderK(); else if(ACTIVE==='mur') renderU(); else if(ACTIVE==='ser') renderS(); else if(ACTIVE==='ast') taView(); else if(ACTIVE==='tig') renderTg(); else render(); };
 // Riga sotto il pulsante Cerca: ricorda di accedere per far contare la partita
 function accHint(){
   return `<p class="label">${t('onFriendly')}</p>`;
@@ -4426,7 +4805,7 @@ function setLang(l){
   if(MM){applyStatic();renderSearch();renderBoard();return;}
   if(OSCR&&!onObj()){applyStatic();onlineIntro(OSCR);renderBoard();return;}
   applyStatic();
-  if(ACTIVE==='filo') renderF(); else if(ACTIVE==='co') renderC(); else if(ACTIVE==='mb') renderM(); else if(ACTIVE==='bil') renderB(); else if(ACTIVE==='pas') renderK(); else if(ACTIVE==='mur') renderU(); else if(ACTIVE==='ser') renderS(); else if(ACTIVE==='tig') renderTg(); else render();
+  if(ACTIVE==='filo') renderF(); else if(ACTIVE==='co') renderC(); else if(ACTIVE==='mb') renderM(); else if(ACTIVE==='bil') renderB(); else if(ACTIVE==='pas') renderK(); else if(ACTIVE==='mur') renderU(); else if(ACTIVE==='ser') renderS(); else if(ACTIVE==='ast') taView(); else if(ACTIVE==='tig') renderTg(); else render();
   renderBoard();
 }
 document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
@@ -4451,6 +4830,7 @@ if(!window.claude&&window.history&&history.pushState){
 applyStatic();
 render();
 friendBoot();
+taBoot();
 })();
 </script>
 
