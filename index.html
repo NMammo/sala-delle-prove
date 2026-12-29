@@ -399,6 +399,8 @@ button.kc:disabled{cursor:default}
 .game[data-game=ast] .btn:not(.ghost){background:#c6a4ff;color:#1d1230}
 .game[data-game=ast] .btn.ghost{border-color:#8b6cc4}
 .game[data-game=ast] .btn.ghost:hover:not(:disabled){border-color:#c6a4ff}
+/* e anche il riquadro dove si gioca (non la pagina personale, che si apre nello stesso posto) */
+.table[data-game=ast]:not(:has(#aclose)){--bg:#140b22;--felt:#1d1230;--panel:#2b1d42;--panel2:#3a2760;--line:#53397f;--line2:#8b6cc4;--muted:#cfc2e4;--brass:#c6a4ff;--brass-ink:#1d1230;--flip:#e3d2ff;background:#1d1230 radial-gradient(circle at 50% 0%,#3d2866 0%,transparent 65%)}
 </style>
 
 <div class="wrap">
@@ -521,7 +523,7 @@ button.kc:disabled{cursor:default}
 
   <section class="board" id="board" aria-label="Classifica" data-i18n-aria="lbAria"></section>
 
-  <p class="foot"><span data-i18n="foot">Versione 1.12.1. Con l'accesso i tuoi punti contro il computer sono legati al tuo account; senza accesso restano solo su questo dispositivo.</span> <a href="https://nmammo.github.io/sala-delle-prove/privacy.html" target="_blank" rel="noopener" data-i18n="privacy">Privacy</a></p>
+  <p class="foot"><span data-i18n="foot">Versione 1.12.2. Con l'accesso i tuoi punti contro il computer sono legati al tuo account; senza accesso restano solo su questo dispositivo.</span> <a href="https://nmammo.github.io/sala-delle-prove/privacy.html" target="_blank" rel="noopener" data-i18n="privacy">Privacy</a></p>
 </div>
 
 <script>
@@ -558,7 +560,7 @@ const TR={"eyebrowTop":["Logica · bluff · deduzione","Logic · bluff · deduct
 "btnRules":["Regole","Rules","Règles","Regeln"],
 "co_emb":["2 al posto · somma 9","2 in place · sum 9","2 bien placés · somme 9","2 richtig · Summe 9"],
 "lbAria":["Classifica","Leaderboard","Classement","Rangliste"],
-"foot":["Versione 1.12.1. Con l'accesso i tuoi punti contro il computer sono legati al tuo account; senza accesso restano solo su questo dispositivo.", "Version 1.12.1. When you're signed in, your points against the computer are tied to your account; without signing in they stay on this device only.", "Version 1.12.1. Une fois connecté, tes points contre l'ordinateur sont liés à ton compte ; sans connexion, ils restent seulement sur cet appareil.", "Version 1.12.1. Wenn du angemeldet bist, sind deine Punkte gegen den Computer an dein Konto gebunden; ohne Anmeldung bleiben sie nur auf diesem Gerät."],
+"foot":["Versione 1.12.2. Con l'accesso i tuoi punti contro il computer sono legati al tuo account; senza accesso restano solo su questo dispositivo.", "Version 1.12.2. When you're signed in, your points against the computer are tied to your account; without signing in they stay on this device only.", "Version 1.12.2. Une fois connecté, tes points contre l'ordinateur sont liés à ton compte ; sans connexion, ils restent seulement sur cet appareil.", "Version 1.12.2. Wenn du angemeldet bist, sind deine Punkte gegen den Computer an dein Konto gebunden; ohne Anmeldung bleiben sie nur auf diesem Gerät."],
 "btnOnline":["Online", "Online", "En ligne", "Online"],
 "rvEyebrow":["Sfide online","Online matches","Défis en ligne","Online-Duelle"],
 "rvTitle":["I tuoi avversari","Your opponents","Tes adversaires","Deine Gegner"],
@@ -4768,7 +4770,7 @@ async function showProfile(uid,quiet){
 renderBoard();
 
 // Tavolo attivo evidenziato nel menu dei giochi
-function markGame(k){ACTIVE=k;document.querySelectorAll('.game').forEach(g=>g.classList.toggle('active',g.dataset.game===k));}
+function markGame(k){ACTIVE=k;T.dataset.game=k;document.querySelectorAll('.game').forEach(g=>g.classList.toggle('active',g.dataset.game===k));}
 document.querySelectorAll('.game[data-game] button').forEach(b=>b.addEventListener('click',()=>markGame(b.closest('.game').dataset.game)));
 markGame('rib');
 
