@@ -423,6 +423,7 @@ button.kc:disabled{cursor:default}
 .trnbox .btn{background:#1c1504;color:#f5dc9e}.trnbox .btn.ghost{background:transparent;color:#1c1504;border-color:#1c1504}.trnbox .btn:focus-visible{outline:2px solid #1c1504;outline-offset:2px}
 /* anche la finestra del torneo è dorata (non la pagina personale, che si apre nello stesso posto) */
 .table[data-game=trn]:not(:has(#aclose)){--bg:#171003;--felt:#211806;--panel:#30240b;--panel2:#403010;--line:#5c4619;--line2:#94732f;--muted:#dccba3;background:#211806 radial-gradient(circle at 50% 0%,#5a4214 0%,transparent 65%);border-color:#e4b75e}
+.trnh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.trbeta{background:#a33425;color:#fff;font-weight:700;font-size:.8rem;line-height:1;padding:5px 10px;border-radius:99px}
 </style>
 
 <div class="wrap">
@@ -445,7 +446,7 @@ button.kc:disabled{cursor:default}
   <section class="trnbox" aria-label="Torneo" data-i18n-aria="g_trn">
     <svg viewBox="0 0 120 84" aria-hidden="true"><g fill="none" stroke="#5a430f" stroke-width="2.5"><path d="M34 14h14v18h14M34 50h14V32M34 34"/><path d="M86 14H72v18H58M86 50H72V32"/><path d="M60 32v16"/></g><g fill="#1d6597"><rect x="8" y="7" width="26" height="14" rx="4"/><rect x="86" y="43" width="26" height="14" rx="4"/></g><g fill="#a33425"><rect x="8" y="43" width="26" height="14" rx="4"/><rect x="86" y="7" width="26" height="14" rx="4"/></g><path d="M49 48h22v7a11 11 0 0 1-22 0zM57 66h6v5h-6zM51 71h18v5H51z" fill="#1c1504"/></svg>
     <div class="trnt"><div class="meta"><span class="tag hot" data-i18n="tr_tag">4-16 giocatori</span><span class="tag" data-i18n="tr_tag2">Solo su invito</span></div>
-      <h2 data-i18n="g_trn">Torneo</h2>
+      <div class="trnh"><h2 data-i18n="g_trn">Torneo</h2><span class="trbeta">Beta</span></div>
       <p data-i18n="d_trn">Invita gli amici: l'app sorteggia coppie e giochi, chi perde esce e ne resta uno solo.</p></div>
     <div class="row"><button class="btn" id="go-trn-on" data-i18n="tr_play">Crea o entra</button><button class="btn ghost" id="go-trn-rules" data-i18n="btnRules">Regole</button></div>
   </section>
@@ -553,7 +554,7 @@ button.kc:disabled{cursor:default}
 
   <section class="board" id="board" aria-label="Classifica" data-i18n-aria="lbAria"></section>
 
-  <p class="foot"><span data-i18n="foot">Versione 1.13. Con l'accesso i tuoi punti contro il computer sono legati al tuo account; senza accesso restano solo su questo dispositivo.</span> <a href="https://nmammo.github.io/sala-delle-prove/privacy.html" target="_blank" rel="noopener" data-i18n="privacy">Privacy</a></p>
+  <p class="foot"><span data-i18n="foot">Versione 1.13.1. Con l'accesso i tuoi punti contro il computer sono legati al tuo account; senza accesso restano solo su questo dispositivo.</span> <a href="https://nmammo.github.io/sala-delle-prove/privacy.html" target="_blank" rel="noopener" data-i18n="privacy">Privacy</a></p>
 </div>
 
 <script>
@@ -590,7 +591,7 @@ const TR={"eyebrowTop":["Logica · bluff · deduzione","Logic · bluff · deduct
 "btnRules":["Regole","Rules","Règles","Regeln"],
 "co_emb":["2 al posto · somma 9","2 in place · sum 9","2 bien placés · somme 9","2 richtig · Summe 9"],
 "lbAria":["Classifica","Leaderboard","Classement","Rangliste"],
-"foot":["Versione 1.13. Con l'accesso i tuoi punti contro il computer sono legati al tuo account; senza accesso restano solo su questo dispositivo.", "Version 1.13. When you're signed in, your points against the computer are tied to your account; without signing in they stay on this device only.", "Version 1.13. Une fois connecté, tes points contre l'ordinateur sont liés à ton compte ; sans connexion, ils restent seulement sur cet appareil.", "Version 1.13. Wenn du angemeldet bist, sind deine Punkte gegen den Computer an dein Konto gebunden; ohne Anmeldung bleiben sie nur auf diesem Gerät."],
+"foot":["Versione 1.13.1. Con l'accesso i tuoi punti contro il computer sono legati al tuo account; senza accesso restano solo su questo dispositivo.", "Version 1.13.1. When you're signed in, your points against the computer are tied to your account; without signing in they stay on this device only.", "Version 1.13.1. Une fois connecté, tes points contre l'ordinateur sont liés à ton compte ; sans connexion, ils restent seulement sur cet appareil.", "Version 1.13.1. Wenn du angemeldet bist, sind deine Punkte gegen den Computer an dein Konto gebunden; ohne Anmeldung bleiben sie nur auf diesem Gerät."],
 "btnOnline":["Online", "Online", "En ligne", "Online"],
 "rvEyebrow":["Sfide online","Online matches","Défis en ligne","Online-Duelle"],
 "rvTitle":["I tuoi avversari","Your opponents","Tes adversaires","Deine Gegner"],
