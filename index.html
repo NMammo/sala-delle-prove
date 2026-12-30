@@ -401,6 +401,28 @@ button.kc:disabled{cursor:default}
 .game[data-game=ast] .btn.ghost:hover:not(:disabled){border-color:#c6a4ff}
 /* e anche il riquadro dove si gioca (non la pagina personale, che si apre nello stesso posto) */
 .table[data-game=ast]:not(:has(#aclose)){--bg:#140b22;--felt:#1d1230;--panel:#2b1d42;--panel2:#3a2760;--line:#53397f;--line2:#8b6cc4;--muted:#cfc2e4;--brass:#c6a4ff;--brass-ink:#1d1230;--flip:#e3d2ff;background:#1d1230 radial-gradient(circle at 50% 0%,#3d2866 0%,transparent 65%)}
+/* Torneo */
+.trnbox{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:18px;align-items:center;background:linear-gradient(115deg,#c8963a,#f0cd7c 45%,#e4b75e 65%,#c08d33);border:1px solid #ffe6a8;border-radius:14px;padding:16px 20px;color:#1c1504;box-shadow:0 12px 30px -18px #e4b75e}
+.trnbox svg{width:120px;display:block}.trnt{display:flex;flex-direction:column;gap:6px}.trnbox p{color:#2f2408;font-size:.92rem;margin:0}
+.trnbox .meta{display:flex;gap:6px;flex-wrap:wrap}
+@media (max-width:760px){.trnbox{grid-template-columns:84px minmax(0,1fr);gap:12px;padding:16px}.trnbox svg{width:84px}.trnbox .row{grid-column:1/-1}}
+.trcover{padding:14px 0 4px}.trcover h2{overflow-wrap:anywhere;font-size:2.1rem}
+.trgame{font-family:var(--f-display);font-size:1.5rem;font-weight:700;color:var(--brass);margin:0}
+.trstep{align-items:center}.trstep b{min-width:2.2em;text-align:center;font-family:var(--f-mono)}.trstep button{min-width:44px;min-height:40px;font-size:1.2rem;color:var(--fg)}.trstep button:disabled{opacity:.35}
+.trb{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(170px,1fr);gap:14px;overflow-x:auto;padding-bottom:6px}
+.trcol{display:flex;flex-direction:column;justify-content:space-around;gap:10px;min-width:0}.trcol h3{font-size:1rem;color:var(--muted);margin:0 0 auto;text-align:center}.trcol .trm:last-child{margin-bottom:auto}
+.trm{border:1px solid var(--line2);border-radius:12px;background:var(--panel);overflow:hidden}
+.trm.on{border-color:var(--brass)}
+.trm>div{display:flex;justify-content:space-between;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line);min-width:0}.trm span{overflow-wrap:anywhere}
+.trm .w{font-weight:700}.trm .w b{color:var(--brass)}.trm .l{color:var(--muted);text-decoration:line-through}.trm .me span{color:var(--p1)}
+.trm small{display:block;padding:6px 12px;color:var(--muted);font-size:.8rem}
+.next .trm{border-style:dashed}.next small{text-align:center;padding:14px 12px}
+@media (max-width:640px){.trb{grid-auto-flow:row;grid-auto-columns:auto;overflow:visible}.trcol h3{text-align:left}.next .trm{display:inline-block}.trcol.next{gap:6px}.next small{padding:6px 12px}}
+.trrules summary{cursor:pointer;color:var(--brass);padding:6px 0 12px}
+.trnbox .tag{color:#2f2408;border-color:#5a430f}.trnbox .tag.hot{background:#1c1504;border-color:#1c1504;color:#f0cd7c}
+.trnbox .btn{background:#1c1504;color:#f5dc9e}.trnbox .btn.ghost{background:transparent;color:#1c1504;border-color:#1c1504}.trnbox .btn:focus-visible{outline:2px solid #1c1504;outline-offset:2px}
+/* anche la finestra del torneo è dorata (non la pagina personale, che si apre nello stesso posto) */
+.table[data-game=trn]:not(:has(#aclose)){--bg:#171003;--felt:#211806;--panel:#30240b;--panel2:#403010;--line:#5c4619;--line2:#94732f;--muted:#dccba3;background:#211806 radial-gradient(circle at 50% 0%,#5a4214 0%,transparent 65%);border-color:#e4b75e}
 </style>
 
 <div class="wrap">
@@ -414,11 +436,19 @@ button.kc:disabled{cursor:default}
       <div class="seg lang" role="group" aria-label="Lingua" data-i18n-aria="langAria"><button data-lang="it" aria-pressed="true" title="Italiano">IT</button><button data-lang="en" aria-pressed="false" title="English">EN</button><button data-lang="fr" aria-pressed="false" title="Français">FR</button><button data-lang="de" aria-pressed="false" title="Deutsch">DE</button></div>
       <div class="tally" aria-label="Riepilogo" data-i18n-aria="summary">
         <div><b>10</b><span data-i18n="tGames">giochi</span></div>
-        <div><b>3</b><span data-i18n="tModes">modi di giocare</span></div>
+        <div><b>4</b><span data-i18n="tModes">modi di giocare</span></div>
       </div>
       <div class="acct" id="acct"></div>
     </div>
   </header>
+
+  <section class="trnbox" aria-label="Torneo" data-i18n-aria="g_trn">
+    <svg viewBox="0 0 120 84" aria-hidden="true"><g fill="none" stroke="#5a430f" stroke-width="2.5"><path d="M34 14h14v18h14M34 50h14V32M34 34"/><path d="M86 14H72v18H58M86 50H72V32"/><path d="M60 32v16"/></g><g fill="#1d6597"><rect x="8" y="7" width="26" height="14" rx="4"/><rect x="86" y="43" width="26" height="14" rx="4"/></g><g fill="#a33425"><rect x="8" y="43" width="26" height="14" rx="4"/><rect x="86" y="7" width="26" height="14" rx="4"/></g><path d="M49 48h22v7a11 11 0 0 1-22 0zM57 66h6v5h-6zM51 71h18v5H51z" fill="#1c1504"/></svg>
+    <div class="trnt"><div class="meta"><span class="tag hot" data-i18n="tr_tag">4-16 giocatori</span><span class="tag" data-i18n="tr_tag2">Solo su invito</span></div>
+      <h2 data-i18n="g_trn">Torneo</h2>
+      <p data-i18n="d_trn">Invita gli amici: l'app sorteggia coppie e giochi, chi perde esce e ne resta uno solo.</p></div>
+    <div class="row"><button class="btn" id="go-trn-on" data-i18n="tr_play">Crea o entra</button><button class="btn ghost" id="go-trn-rules" data-i18n="btnRules">Regole</button></div>
+  </section>
 
   <section class="games" aria-label="Giochi" data-i18n-aria="gamesAria">
     <article class="game" data-game="rib">
@@ -523,7 +553,7 @@ button.kc:disabled{cursor:default}
 
   <section class="board" id="board" aria-label="Classifica" data-i18n-aria="lbAria"></section>
 
-  <p class="foot"><span data-i18n="foot">Versione 1.12.2. Con l'accesso i tuoi punti contro il computer sono legati al tuo account; senza accesso restano solo su questo dispositivo.</span> <a href="https://nmammo.github.io/sala-delle-prove/privacy.html" target="_blank" rel="noopener" data-i18n="privacy">Privacy</a></p>
+  <p class="foot"><span data-i18n="foot">Versione 1.13. Con l'accesso i tuoi punti contro il computer sono legati al tuo account; senza accesso restano solo su questo dispositivo.</span> <a href="https://nmammo.github.io/sala-delle-prove/privacy.html" target="_blank" rel="noopener" data-i18n="privacy">Privacy</a></p>
 </div>
 
 <script>
@@ -560,7 +590,7 @@ const TR={"eyebrowTop":["Logica · bluff · deduzione","Logic · bluff · deduct
 "btnRules":["Regole","Rules","Règles","Regeln"],
 "co_emb":["2 al posto · somma 9","2 in place · sum 9","2 bien placés · somme 9","2 richtig · Summe 9"],
 "lbAria":["Classifica","Leaderboard","Classement","Rangliste"],
-"foot":["Versione 1.12.2. Con l'accesso i tuoi punti contro il computer sono legati al tuo account; senza accesso restano solo su questo dispositivo.", "Version 1.12.2. When you're signed in, your points against the computer are tied to your account; without signing in they stay on this device only.", "Version 1.12.2. Une fois connecté, tes points contre l'ordinateur sont liés à ton compte ; sans connexion, ils restent seulement sur cet appareil.", "Version 1.12.2. Wenn du angemeldet bist, sind deine Punkte gegen den Computer an dein Konto gebunden; ohne Anmeldung bleiben sie nur auf diesem Gerät."],
+"foot":["Versione 1.13. Con l'accesso i tuoi punti contro il computer sono legati al tuo account; senza accesso restano solo su questo dispositivo.", "Version 1.13. When you're signed in, your points against the computer are tied to your account; without signing in they stay on this device only.", "Version 1.13. Une fois connecté, tes points contre l'ordinateur sont liés à ton compte ; sans connexion, ils restent seulement sur cet appareil.", "Version 1.13. Wenn du angemeldet bist, sind deine Punkte gegen den Computer an dein Konto gebunden; ohne Anmeldung bleiben sie nur auf diesem Gerät."],
 "btnOnline":["Online", "Online", "En ligne", "Online"],
 "rvEyebrow":["Sfide online","Online matches","Défis en ligne","Online-Duelle"],
 "rvTitle":["I tuoi avversari","Your opponents","Tes adversaires","Deine Gegner"],
@@ -969,6 +999,76 @@ const TR={"eyebrowTop":["Logica · bluff · deduzione","Logic · bluff · deduct
 "ta_endTie":["Parità in testa","Tie for first","Égalité en tête","Gleichstand an der Spitze"],
 "ta_waitHost":["Per un'altra partita, aspetta chi ha creato la stanza.","For another game, wait for the room's creator.","Pour une autre partie, attends le créateur du salon.","Für eine weitere Partie warte auf die Person, die den Raum erstellt hat."],
 "ta_backRoom":["Un'altra partita","Another game","Une autre partie","Noch eine Partie"],
+"g_trn":["Torneo","Tournament","Tournoi","Turnier"],
+"d_trn":["Invita gli amici: l'app sorteggia coppie e giochi, chi perde esce e ne resta uno solo.","Invite your friends: the app draws the pairs and the games, losers go out, and one player is left standing.","Invite tes amis : l'appli tire au sort les duels et les jeux, qui perd est éliminé, et il n'en reste qu'un.","Lade deine Freunde ein: Die App lost Paarungen und Spiele aus, wer verliert, ist raus, und am Ende bleibt eine Person übrig."],
+"tr_tag":["4-16 giocatori","4-16 players","4-16 joueurs","4-16 Spieler"],
+"tr_tag2":["Solo su invito","Invite only","Sur invitation","Nur mit Einladung"],
+"tr_play":["Crea o entra","Create or join","Créer ou rejoindre","Erstellen oder beitreten"],
+"tr_r1":["Si gioca in 4-16, ognuno dal suo telefono, solo su invito. Chi crea il torneo sceglie quanti giocatori e manda il codice.","For 4 to 16 players, each on their own phone, by invitation only. Whoever creates the tournament picks the number of players and sends the code.","De 4 à 16 joueurs, chacun sur son téléphone, sur invitation uniquement. La personne qui crée le tournoi choisit le nombre de joueurs et envoie le code.","Für 4 bis 16 Spieler, alle am eigenen Handy, nur mit Einladung. Wer das Turnier erstellt, legt die Spielerzahl fest und verschickt den Code."],
+"tr_r2":["Appena ci sono tutti, l'app sorteggia le coppie e il gioco di ogni sfida, tra tutti i giochi per due.","As soon as everyone is in, the app draws the pairs and a game for each match, from all the two-player games.","Dès que tout le monde est là, l'appli tire au sort les duels et le jeu de chacun, parmi tous les jeux à deux.","Sobald alle da sind, lost die App die Paarungen und für jedes Duell ein Spiel aus, aus allen Spielen für zwei."],
+"tr_r3":["Chi vince va avanti, chi perde esce. A ogni turno coppie e giochi si sorteggiano di nuovo, fino alla finale.","Winners go through, losers go out. Pairs and games are drawn again every round, up to the final.","Qui gagne avance, qui perd est éliminé. À chaque tour, duels et jeux sont de nouveau tirés au sort, jusqu'à la finale.","Wer gewinnt, kommt weiter, wer verliert, ist raus. In jeder Runde werden Paarungen und Spiele neu ausgelost, bis zum Finale."],
+"tr_r4":["Se i giocatori rimasti sono dispari, uno sorteggiato passa il turno senza giocare.","If an odd number of players is left, one drawn at random goes through without playing.","Si le nombre de joueurs restants est impair, une personne tirée au sort passe le tour sans jouer.","Bei ungerader Spielerzahl kommt eine ausgeloste Person kampflos weiter."],
+"tr_r5":["In caso di pareggio si rigioca con un altro gioco. Dopo tre pareggi di fila decide il sorteggio.","A draw is replayed with a different game. After three draws in a row, lots decide.","En cas d'égalité, on rejoue avec un autre jeu. Après trois égalités de suite, le sort décide.","Bei Unentschieden wird mit einem anderen Spiel wiederholt. Nach drei Unentschieden in Folge entscheidet das Los."],
+"tr_r6":["Prima di ogni sfida hai 30 secondi per leggere le regole. Chi si scollega o non si presenta perde la sfida. Il torneo non dà punti in classifica.","Before each match you have 30 seconds to read the rules. Anyone who disconnects or doesn't show up loses the match. Tournaments give no ranking points.","Avant chaque duel, tu as 30 secondes pour lire les règles. Qui se déconnecte ou ne se présente pas perd le duel. Le tournoi ne rapporte pas de points au classement.","Vor jedem Duell hast du 30 Sekunden, um die Regeln zu lesen. Wer die Verbindung verliert oder nicht erscheint, verliert das Duell. Turniere bringen keine Ranglistenpunkte."],
+"tr_onDesc":["Uno crea il torneo e manda il codice agli altri. Quando siete tutti dentro, tabellone e sfide partono da soli.","One person creates the tournament and sends the others the code. When everyone is in, the bracket and the matches start by themselves.","Une personne crée le tournoi et envoie le code aux autres. Quand tout le monde est là, le tableau et les duels démarrent tout seuls.","Eine Person erstellt das Turnier und schickt den anderen den Code. Sobald alle da sind, starten Turnierplan und Duelle von selbst."],
+"tr_make":["Crea un torneo","Create a tournament","Créer un tournoi","Turnier erstellen"],
+"tr_join":["Entra in un torneo","Join a tournament","Rejoindre un tournoi","Einem Turnier beitreten"],
+"tr_code":["Codice torneo","Tournament code","Code du tournoi","Turniercode"],
+"tr_howMany":["Quanti giocatori","How many players","Combien de joueurs","Wie viele Spieler"],
+"tr_less":["Uno in meno","One fewer","Un de moins","Einer weniger"],
+"tr_more":["Uno in più","One more","Un de plus","Einer mehr"],
+"tr_invited":["Hai un invito a un torneo: scrivi il tuo nome e premi Entra.","You're invited to a tournament: type your name and press Join.","Tu es invité à un tournoi : écris ton nom et appuie sur Rejoindre.","Du bist zu einem Turnier eingeladen: Gib deinen Namen ein und drück auf Beitreten."],
+"tr_invText":["Partecipa al mio torneo nella Sala delle Prove!","Join my tournament in Sala delle Prove!","Participe à mon tournoi dans Sala delle Prove !","Mach bei meinem Turnier in Sala delle Prove mit!"],
+"tr_ready1":["Invita i giocatori","Invite the players","Invite les joueurs","Lade die Spieler ein"],
+"tr_roomD":["Manda il link o il codice a tutti e tieni aperta questa pagina. Quando i posti sono pieni il torneo parte da solo.","Send everyone the link or the code and keep this page open. When every seat is taken, the tournament starts by itself.","Envoie le lien ou le code à tout le monde et garde cette page ouverte. Quand toutes les places sont prises, le tournoi démarre tout seul.","Schick allen den Link oder den Code und lass diese Seite offen. Sobald alle Plätze belegt sind, startet das Turnier von selbst."],
+"tr_roomDC":["Manda il codice a tutti: aprono questa stessa pagina, premono Crea o entra nel riquadro Torneo e lo scrivono. Tieni aperta questa pagina: quando i posti sono pieni il torneo parte da solo.","Send everyone the code: they open this same page, press Create or join in the Tournament box and type it in. Keep this page open: when every seat is taken, the tournament starts by itself.","Envoie le code à tout le monde : chacun ouvre cette même page, appuie sur Créer ou rejoindre dans le cadre Tournoi et l'écrit. Garde cette page ouverte : quand toutes les places sont prises, le tournoi démarre tout seul.","Schick allen den Code: Sie öffnen dieselbe Seite, drücken im Feld Turnier auf Erstellen oder beitreten und geben ihn ein. Lass diese Seite offen: Sobald alle Plätze belegt sind, startet das Turnier von selbst."],
+"tr_count":["Entrati {n} su {m}","{n} of {m} in","{n} sur {m} présents","{n} von {m} da"],
+"tr_free":["Posto libero","Free seat","Place libre","Freier Platz"],
+"tr_lessD":["Manca qualcuno? Riduci il numero di giocatori (minimo 4) e si parte con chi c'è.","Someone missing? Lower the number of players (at least 4) to start with whoever is here.","Il manque quelqu'un ? Réduis le nombre de joueurs (4 minimum) pour commencer avec les présents.","Fehlt jemand? Verringere die Spielerzahl (mindestens 4), um mit den Anwesenden zu starten."],
+"tr_in":["Iscrizione fatta","You're in","Inscription faite","Du bist dabei"],
+"tr_inD":["Il torneo parte da solo quando ci sono tutti. Tieni aperta questa pagina.","The tournament starts by itself when everyone is in. Keep this page open.","Le tournoi démarre tout seul quand tout le monde est là. Garde cette page ouverte.","Das Turnier startet von selbst, sobald alle da sind. Lass diese Seite offen."],
+"tr_drawing":["Ci siete tutti: si sorteggia…","Everyone's in: drawing…","Tout le monde est là : tirage au sort…","Alle da: Es wird ausgelost…"],
+"tr_full":["Il torneo è al completo","The tournament is full","Le tournoi est complet","Das Turnier ist voll"],
+"tr_fullD":["Tutti i posti sono presi. Se qualcuno esce prima dell'inizio, entri tu.","Every seat is taken. If someone leaves before the start, you get in.","Toutes les places sont prises. Si quelqu'un part avant le début, tu entres.","Alle Plätze sind belegt. Wenn vor dem Start jemand geht, rückst du nach."],
+"tr_noRoom":["Torneo non trovato","Tournament not found","Tournoi introuvable","Turnier nicht gefunden"],
+"tr_noRoomD":["Controlla il codice e che chi ti ha invitato abbia la pagina aperta. Appena la riapre, entri da solo.","Check the code, and that whoever invited you has the page open. You'll join as soon as they reopen it.","Vérifie le code, et que la personne qui t'a invité a la page ouverte. Tu entreras dès qu'elle la rouvrira.","Prüfe den Code und ob die Person, die dich eingeladen hat, die Seite offen hat. Sobald sie sie wieder öffnet, bist du dabei."],
+"tr_hostGone":["Chi ha creato il torneo non risponde","The tournament's creator isn't responding","Le créateur du tournoi ne répond plus","Das Turnier antwortet nicht mehr"],
+"tr_hostGoneD":["Aspetta qui: se riapre la pagina, si riprende da solo.","Wait here: if they reopen the page, it picks up by itself.","Attends ici : si la page est rouverte, ça reprend tout seul.","Warte hier: Wird die Seite wieder geöffnet, geht es von selbst weiter."],
+"tr_final":["Finale","Final","Finale","Finale"],
+"tr_semi":["Semifinali","Semi-finals","Demi-finales","Halbfinale"],
+"tr_quarter":["Quarti","Quarter-finals","Quarts de finale","Viertelfinale"],
+"tr_first":["Ottavi","Round of 16","Huitièmes de finale","Achtelfinale"],
+"tr_through":["passa il turno","goes through","passe le tour","kommt weiter"],
+"tr_bye":["Passa senza giocare","Goes through without playing","Passe sans jouer","Kommt kampflos weiter"],
+"tr_none":["nessuno passa","nobody goes through","personne ne passe","niemand kommt weiter"],
+"tr_lot":["deciso dal sorteggio","decided by lot","décidé par tirage au sort","durch Los entschieden"],
+"tr_again":["rigiocata","replayed","rejoué","wiederholt"],
+"tr_toDraw":["Da sorteggiare","To be drawn","À tirer au sort","Wird ausgelost"],
+"tr_replay":["Pareggio: si rigioca con un altro gioco.","It's a draw: play again with a different game.","Égalité : on rejoue avec un autre jeu.","Unentschieden: Es wird mit einem anderen Spiel wiederholt."],
+"tr_vs":["Tu contro {n}","You against {n}","Toi contre {n}","Du gegen {n}"],
+"tr_startsIn":["Si comincia tra {s} s","Starting in {s} s","Début dans {s} s","Start in {s} s"],
+"tr_ready":["Iniziamo","I'm ready","C'est bon pour moi","Ich bin bereit"],
+"tr_waitOpp":["Aspetto l'avversario…","Waiting for your opponent…","En attente de l'adversaire…","Warte auf den Gegner…"],
+"tr_oppReady":["{n} ti aspetta.","{n} is ready.","{n} attend le début.","{n} ist bereit."],
+"tr_checking":["Registro il risultato…","Recording the result…","Enregistrement du résultat…","Ergebnis wird eingetragen…"],
+"tr_started":["Il torneo è già cominciato","The tournament has already started","Le tournoi a déjà commencé","Das Turnier läuft schon"],
+"tr_startedD":["Non si può più entrare, ma puoi seguire il tabellone.","It's too late to join, but you can follow the bracket.","Il est trop tard pour entrer, mais tu peux suivre le tableau.","Beitreten geht nicht mehr, aber du kannst den Turnierplan verfolgen."],
+"tr_byeYou":["Passi il turno","You go through","Tu passes le tour","Du kommst weiter"],
+"tr_byeYouD":["Siete in numero dispari e il sorteggio ti fa riposare. Tieni aperta la pagina: la prossima sfida parte quando finiscono gli altri.","There's an odd number of players and the draw gives you a rest. Keep this page open: your next match starts when the others finish.","Vous êtes en nombre impair et le tirage te laisse souffler. Garde la page ouverte : ton prochain duel commence quand les autres ont fini.","Die Spielerzahl ist ungerade und du hast ein Freilos. Lass die Seite offen: Dein nächstes Duell startet, sobald die anderen fertig sind."],
+"tr_thruYou":["Hai vinto la sfida!","You won the match!","Tu as gagné le duel !","Du hast das Duell gewonnen!"],
+"tr_thruYouD":["Tieni aperta la pagina: il prossimo turno parte quando finiscono tutte le sfide.","Keep this page open: the next round starts when all the matches are over.","Garde la page ouverte : le prochain tour commence quand tous les duels sont finis.","Lass die Seite offen: Die nächste Runde startet, sobald alle Duelle beendet sind."],
+"tr_outYou":["Per te il torneo finisce qui","The tournament is over for you","Le tournoi s'arrête ici pour toi","Für dich ist das Turnier vorbei"],
+"tr_outYouD":["Puoi restare a seguire il tabellone fino alla finale.","You can stay and follow the bracket up to the final.","Tu peux rester suivre le tableau jusqu'à la finale.","Du kannst bleiben und den Turnierplan bis zum Finale verfolgen."],
+"tr_youWin":["Hai vinto il torneo!","You won the tournament!","Tu as gagné le tournoi !","Du hast das Turnier gewonnen!"],
+"tr_wins":["{n} vince il torneo","{n} wins the tournament","{n} gagne le tournoi","{n} gewinnt das Turnier"],
+"tr_noWinner":["Torneo finito senza vincitore","The tournament ended without a winner","Le tournoi se termine sans vainqueur","Das Turnier endet ohne Sieger"],
+"tr_another":["Un altro torneo","Another tournament","Un autre tournoi","Noch ein Turnier"],
+"tr_waitHost":["Resta qui se ne volete fare un altro.","Stay here if you want to play another one.","Reste ici si vous voulez en refaire un.","Bleib hier, wenn ihr noch eins spielen wollt."],
+"tr_leave":["Esci dal torneo","Leave the tournament","Quitter le tournoi","Turnier verlassen"],
+"tr_sure":["Confermi? Premi ancora e sei fuori","Sure? Press again and you're out","Tu confirmes ? Appuie encore et c'est fini pour toi","Sicher? Noch mal drücken und du bist raus"],
+"tr_back":["Torna al tabellone","Back to the bracket","Retour au tableau","Zurück zum Turnierplan"],
+"tr_locked":["Sei in un torneo: per aprire altro, esci prima dal torneo.","You're in a tournament: leave it first to open something else.","Tu es dans un tournoi : quitte-le d'abord pour ouvrir autre chose.","Du bist in einem Turnier: Verlasse es zuerst, um etwas anderes zu öffnen."],
+"tr_rules":["Regole del torneo","Tournament rules","Règles du tournoi","Turnierregeln"],
 "onDesc":["Gioca contro una persona su un altro dispositivo. Premi Cerca: appena un altro giocatore cerca una sfida allo stesso gioco, la partita parte da sola, con le stesse regole e gli stessi tempi.", "Play against a person on another device. Press Find: as soon as another player is looking for a match in the same game, it starts on its own, with the same rules and timers.", "Joue contre une personne sur un autre appareil. Appuie sur Chercher : dès qu'un autre joueur cherche une partie au même jeu, elle démarre toute seule, avec les mêmes règles et les mêmes temps.", "Spiele gegen eine Person auf einem anderen Gerät. Drück auf Suchen: Sobald jemand anderes eine Partie im selben Spiel sucht, startet sie von selbst, mit denselben Regeln und Zeiten."],
 "privacy":["Privacy","Privacy","Confidentialité","Datenschutz"],
 "delAcc":["Elimina account","Delete account","Supprimer le compte","Konto löschen"],
@@ -2277,7 +2377,7 @@ ON.init.then(async()=>{ if(!NICK&&ON.user){ try{const m=await ON.user.me(); NICK
 const myPeer=rm=>{const p=rm.peers().find(x=>x.me);return p&&p.peer;};
 
 function stopLocal(){ G=null; F=null; C=null; M=null; Z=null; PB=null; WG=null; SN=null; TG=null; }
-function oClose(){ if(MT&&MT.starting) return; OSCR=null; fsStop(); mmStop(); netQuit(true); taStop(); }
+function oClose(){ if(MT&&MT.starting) return; OSCR=null; fsStop(); mmStop(); netQuit(true); taStop(); trnStop(); }
 function onlineIntro(g){
   oClose(); stopLocal(); OSCR=g; markGame(g);
   T.innerHTML=`<div style="display:flex;flex-direction:column;gap:14px">
@@ -2367,7 +2467,7 @@ const inboxName=k=>'u'+hashStr(k)+hashStr(k+'|sdp');
 const matchName=(code,a,b)=>'m'+hashStr(code+[a,b].sort().join('|'))+hashStr([a,b].sort().join('|')+code);
 const cleanCode=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,8);
 const reachOn=()=>lsGet('sdp-reach')!=='0';
-const matchBusy=()=>taBusy()||!!MT&&(!MT.started||inMatch());
+const matchBusy=()=>taBusy()||trnLive()||!!MT&&(!MT.started||inMatch());
 let PALS=[]; try{PALS=JSON.parse(lsGet('sdp-pals')||'[]');if(!Array.isArray(PALS))PALS=[];PALS=PALS.map(safeNick).filter(Boolean);}catch(e){PALS=[];}
 function addPal(n){ n=safeNick(n); if(!n) return; const k=friendKey(n); PALS=[n,...PALS.filter(x=>friendKey(x)!==k)].slice(0,6); lsSet('sdp-pals',JSON.stringify(PALS)); }
 
@@ -2414,7 +2514,7 @@ function renderAsk(){
   $('#askblk').onclick=()=>{ blockNick(a.raw); accReport('',a.raw,'online'); answer(a.code,0); shut(); };
 }
 function friendMatch(g,opp,me,code){
-  fsStop(true); mmStop(); netQuit(true); taStop(); stopLocal(); OSCR=null; markGame(g); ACC.view=null;
+  fsStop(true); mmStop(); netQuit(true); taStop(); trnStop(); stopLocal(); OSCR=null; markGame(g); ACC.view=null;
   addPal(opp.raw);
   matchStart({game:g,nick:NICK,friend:true,host:me<opp.peer,opp:{peer:opp.peer,nick:safeNick(opp.raw)||t('opponent'),raw:opp.raw},name:matchName(code,me,opp.peer)});
   T.scrollIntoView({behavior:'smooth',block:'start'});
@@ -2496,7 +2596,7 @@ function hostInvite(g,code){
   lsSet('sdp-inv',JSON.stringify({c,g,at:Date.now()}));
   fsOpen({kind:'host',g,code:c},'i'+c,{v:1,k:'host',n:NICK,g,go:null});
 }
-function joinInvite(code){ fsOpen({kind:'guest',g:ACTIVE||'rib',code:cleanCode(code),host:null,ok:false},'i'+cleanCode(code),{v:1,k:'guest',n:null,ok:null}); }
+function joinInvite(code){ fsOpen({kind:'guest',g:ONGAMES.includes(ACTIVE)?ACTIVE:'rib',code:cleanCode(code),host:null,ok:false},'i'+cleanCode(code),{v:1,k:'guest',n:null,ok:null}); }
 function fsTick(){
   const s=FS; if(!s||!s.room||s.done) return;
   const me=myPeer(s.room), now=Date.now(); if(!me) return;
@@ -2600,7 +2700,7 @@ function friendBoot(){
 }
 
 // ---- Partita online ----
-function noShow(o){ if(o.friend){ onlineIntro(o.game); fsMsg('frNoShow'); } else mmStart(o.game,'noShow'); }
+function noShow(o){ if(o.trn) return trnNoShow(o); if(o.friend){ onlineIntro(o.game); fsMsg('frNoShow'); } else mmStart(o.game,'noShow'); }
 async function matchStart(o){
   const mt=MT={...o,me:0,seed:0,hs:0,mn:0,ord:[],req:[],applied:0,taken:0,rm:[false,false],t0:Date.now(),seen:Date.now(),oppHere:false,started:false,gone:false,lag:false,quit:null,room:null};
   T.innerHTML=`<div class="cover"><div class="eyebrow">${t('gOnline',{g:gname(o.game)})}</div><h2>${t('foundOpp',{n:esc(o.opp.nick)})}</h2><p class="lede">${t('starting')}</p></div>`;
@@ -2672,7 +2772,7 @@ function act(name,...args){
 }
 function netQuit(resign){
   const m=MT; if(!m) return;
-  if(resign&&m.started&&!m.gone&&m.quit==null&&onObj()&&onObj().phase!=='end'){ m.recMn=m.mn; act('q'); rvAdd(m,'l'); }
+  if(resign&&m.started&&!m.gone&&m.quit==null&&onObj()&&onObj().phase!=='end'){ m.recMn=m.mn; act('q'); rvAdd(m,'l'); if(m.trn) trnReport(m.trn,'l'); }
   MT=null; clearInterval(m.iv); if(m.unsub) m.unsub();
   [G,C,M,F,Z,PB,WG,TG,SN].forEach(o=>{ if(o&&o.mode==='on'){ if(o===TG)TG=null; if(o===WG)WG=null; if(o===SN)SN=null; if(o===PB)PB=null; if(o===Z)Z=null; if(o===G)G=null; if(o===C)C=null; if(o===M)M=null; if(o===F)F=null; } });
   if(m.room) setTimeout(()=>m.room.leave(),350);
@@ -2681,7 +2781,7 @@ function mtTick(){
   const m=MT; if(!m) return;
   const op=oppOf(), now=Date.now();
   if(op) m.seen=now;
-  if(!m.started){ if(now-m.t0>20000){ netQuit(false); noShow(m); } return; }
+  if(!m.started){ if(now-m.t0>(m.trn?TRT.show:20000)){ netQuit(false); noShow(m); } return; }
   const lag=!op&&now-m.seen>4000;
   if(!m.gone&&m.quit==null&&!op&&now-m.seen>15000){ m.gone=true; rerender(); return; }
   if(lag!==m.lag){ m.lag=lag; rerender(); }
@@ -2712,6 +2812,7 @@ function decorate(){
   if(again){ const blocked=MT.gone||MT.quit!=null;
     again.textContent=MT.rm[MT.me]?t('rmWait',{n:on}):MT.rm[op]?t('rmAccept'):t('rematch');
     again.disabled=blocked||MT.rm[MT.me]; again.onclick=()=>act('rm'); }
+  if(MT.trn) trnBar(ended);
   const menu=T.querySelector('#menu,#cmenu,#mmenu,#fmenu,#zmenu,#kmenu,#umenu,#tgmenu,#snmenu');
   if(menu) menu.remove();
 }
@@ -4489,6 +4590,297 @@ function taBoot(){
   else if(v&&!FS&&cleanCode(v.c).length>=6&&Date.now()-v.at<INV_MS&&safeNick(NICK)) taOpen('host',cleanCode(v.c));
 }
 
+// ================= TORNEO A ELIMINAZIONE =================
+// Da 4 a 16 persone, solo su invito (codice o link). Quando i posti sono pieni si sorteggiano coppie e giochi; chi perde esce,
+// e a ogni turno coppie e giochi si sorteggiano di nuovo. Con un numero dispari uno passa il turno senza giocare.
+// Le sfide usano la partita online normale (matchStart); qui ci sono solo iscrizioni, sorteggi e risultati.
+// Uno dei telefoni dirige (all'inizio chi ha creato il torneo) e pubblica lo stato S. Tutti ne hanno una copia:
+// se chi dirige se ne va, continua un altro. Ogni giocatore ha un codice suo (id), che resta uguale se ricarica la pagina.
+const TRMIN=4, TRMAX=16, TRTIE=3, TRKEEP=3*3600000;
+const TRT={wait:30000,full:3000,next:6000,grace:8000,lost:45000,show:30000,host:8000};
+let TQ=null, TRV='rules', trnN=8;
+trnN=Math.min(TRMAX,Math.max(TRMIN,parseInt(lsGet('sdp-trn-n'))||8));
+const trnMe=()=>TQ&&TQ.S&&TQ.S.pl?TQ.S.pl.findIndex(p=>p.id===TQ.id):-1;
+const trnKey=(S,r,i)=>[S.g,r,i,S.rd[r][i].k].join('.');
+const trnProg=S=>S.g*10000+(S.ph==='lob'?0:S.ph==='end'?9999:S.rd.length*100+S.rd[S.rd.length-1].reduce((a,m)=>a+m.k+(m.w!=null?4:0),0));
+const trnIn=(S,i)=>{ const L=S.rd[S.rd.length-1]; return L.some(m=>m.w==null?m.a===i||m.b===i:m.w===i); };
+// La mia sfida ancora da decidere in questo turno: {m,key,op} oppure null
+function trnMine(){ const S=TQ&&TQ.S, me=trnMe(); if(!S||S.ph!=='run'||me<0) return null; const r=S.rd.length-1, i=S.rd[r].findIndex(m=>m.w==null&&(m.a===me||m.b===me)); if(i<0) return null; const m=S.rd[r][i]; return {m,key:trnKey(S,r,i),op:m.a===me?m.b:m.a,side:m.a===me?0:1}; }
+// Sono iscritto e ancora in gara: finché è così non si apre altro sul tavolo
+const trnLive=()=>!!TQ&&(TQ.state==='conn'||!!TQ.S&&!TQ.gone&&(TQ.S.ph==='lob'||TQ.S.ph==='run'&&trnMe()>=0&&trnIn(TQ.S,trnMe())));
+const trnSS=v=>{ try{ if(v===undefined) return sessionStorage.getItem('sdp-tid'); sessionStorage.setItem('sdp-tid',v); }catch(e){} return null; };
+function trnStop(){ const a=TQ; if(!a) return; TQ=null; clearInterval(a.iv); if(a.wake) a.wake.release().catch(()=>{}); if(a.room) a.room.leave(); lsSet('sdp-trn',null); trnPlace(); }
+// La finestra di gioco sta sotto l'elenco dei giochi; per il torneo si sposta subito sotto il suo riquadro, così si apre dove si è premuto
+function trnPlace(){ const g=document.querySelector('.games'), sr=document.getElementById('sr'), up=ACTIVE==='trn'||!!TQ, at=up?g:sr; if(T.nextElementSibling!==at) at.parentNode.insertBefore(T,at); }
+// Se lo scorrimento dolce non parte (succede in alcune app), ci si va di scatto
+function trnShow(){ const y=scrollY; T.scrollIntoView({behavior:'smooth',block:'start'}); setTimeout(()=>{ if(Math.abs(scrollY-y)<4&&Math.abs(T.getBoundingClientRect().top)>40) T.scrollIntoView({block:'start'}); },400); }
+
+// ---- Sorteggi (senza schermo né rete) ----
+// alive: chi è ancora in gara. Riposa, se serve, uno che non ha già riposato; finché si può, a nessuno capita due volte lo stesso gioco.
+function trnDraw(alive,past){
+  const had=past.flat(), byes=had.filter(m=>m.b<0).map(m=>m.a), games=i=>had.filter(m=>m.a===i||m.b===i).map(m=>m.g);
+  let L=shuffle(alive), out=[];
+  if(L.length%2){ const i=Math.max(0,L.findIndex(x=>!byes.includes(x))); out=[{a:L[i],b:-1,g:'',k:0,w:L[i]}]; L.splice(i,1); }
+  let bag=[]; const pairs=[];
+  while(L.length){
+    const a=L.shift(), b=L.shift(); if(!bag.length) bag=shuffle(ONGAMES);
+    const seen=[...games(a),...games(b)], j=Math.max(0,bag.findIndex(g=>!seen.includes(g)));
+    pairs.push({a,b,g:bag.splice(j,1)[0],k:0,w:null});
+  }
+  return [...pairs,...out];
+}
+// Esito di una sfida dai due resoconti ('w','l','d' o niente): 0 vince a, 1 vince b, -1 da rigiocare, null si aspetta
+function trnJudge(x,y,late){
+  if(x&&y) return x==='w'&&y==='l'?0:x==='l'&&y==='w'?1:-1;
+  const o=x||y, s=x?0:1; if(!o) return null;
+  if(o==='l') return 1-s;
+  return late?(o==='w'?s:-1):null;
+}
+
+// ---- Rete ----
+async function trnOpen(role,code,S){
+  oClose(); stopLocal(); OSCR=null; ACC.view=null; markGame('trn');
+  const old=(()=>{ try{ return JSON.parse(lsGet('sdp-trn')||'null'); }catch(e){ return null; } })(), mine=old&&old.c===code?old:null;
+  let id=trnSS(); if(!pidOk(id)){ id=rid(16); trnSS(id); }
+  const a=TQ={role,code,id,alt:mine&&pidOk(mine.id)&&mine.id!==id?mine.id:'',n:trnN,was:!!(S&&mine&&mine.h),play:S&&mine&&typeof mine.k==='string'?mine.k:'',res:S&&mine&&['w','l','d'].includes(mine.r)?mine.r:'',state:'conn',S:S||null,got:{},outs:{},at:{},pk:{},t0:Date.now(),seen:Date.now(),last:Date.now()};
+  trnView(); trnShow(); goReach();
+  let r; try{ r=await netJoin('t'+code); }catch(e){ if(TQ===a){ a.state='fail'; trnView(); } return; }
+  if(TQ!==a){ r.leave(); return; }
+  a.room=r; a.state='on'; a.t0=a.seen=a.last=Date.now();
+  if(role==='host') a.S={g:1,e:1,ph:'lob',lob:[],n:a.n};
+  r.presence({v:1,k:'t',n:NICK,id:a.id,st:null});
+  r.onPeers(()=>{ if(TQ===a) trnTick(); }); a.iv=setInterval(trnTick,500);
+  if(role==='host') trnPub(); trnWake(); trnTick(); trnView();
+}
+// Schermo acceso durante il torneo: se il telefono si blocca, si perde la sfida
+async function trnWake(){ const a=TQ; if(!a||document.hidden||!navigator.wakeLock) return; try{ const w=await navigator.wakeLock.request('screen'); if(TQ===a) a.wake=w; else w.release(); }catch(e){} }
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden) trnWake(); });
+function trnSave(){ if(TQ.S&&TQ.S.ph!=='end'&&(TQ.role==='host'||trnMe()>=0||TQ.S.ph==='lob')) lsSet('sdp-trn',JSON.stringify({c:TQ.code,id:TQ.id,h:TQ.role==='host'?1:0,k:TQ.play||'',r:TQ.res||'',at:Date.now(),S:TQ.S})); else lsSet('sdp-trn',null); }
+function trnPub(){ TQ.room.presence({st:JSON.parse(JSON.stringify(TQ.S))}); trnSave(); }
+function trnReport(key,r){ const a=TQ; if(!a||!a.room||a.rep&&a.rep[0]===key) return; a.rep=[key,r]; a.play=key; a.res=r; trnSave(); a.room.presence({rep:a.rep}); setTimeout(()=>{ if(TQ===a) trnTick(); },0); }
+// Lo stato arriva dalla rete: si accetta solo se ha la forma giusta
+function trnClean(s){
+  if(!s||typeof s!=='object') return null;
+  const int=(x,a,b)=>Number.isInteger(x)&&x>=a&&x<=b, who=p=>p&&pidOk(p.id)&&typeof p.p==='string'&&p.p.length<=64, w=p=>({id:p.id,p:p.p,n:cleanNick(p.n)});
+  if(!int(s.g,1,999)||!int(s.e,1,99999)||!int(s.n,TRMIN,TRMAX)) return null;
+  const o={g:s.g,e:s.e,n:s.n,ph:s.ph};
+  if(s.ph==='lob') return Array.isArray(s.lob)&&s.lob.length<=TRMAX&&s.lob.every(who)?{...o,lob:s.lob.map(w)}:null;
+  if(!['run','end'].includes(s.ph)||!Array.isArray(s.pl)||!int(s.pl.length,TRMIN,TRMAX)||!s.pl.every(who)) return null;
+  const top=s.pl.length-1, okM=m=>m&&int(m.a,0,top)&&int(m.b,-1,top)&&int(m.k,0,TRTIE)&&(m.b<0||ONGAMES.includes(m.g))&&(m.w===null||m.w===-1||m.w===m.a||m.b>=0&&m.w===m.b);
+  if(!Array.isArray(s.rd)||!int(s.rd.length,1,6)||!s.rd.every(r=>Array.isArray(r)&&int(r.length,1,8)&&r.every(okM))) return null;
+  if(s.ph==='end'&&!int(s.w,-1,top)) return null;
+  return {...o,pl:s.pl.map(w),rd:s.rd.map(r=>r.map(m=>({a:m.a,b:m.b,g:m.b<0?'':m.g,k:m.k,w:m.w,...(m.y?{y:1}:{})}))),...(s.ph==='end'?{w:s.w}:{})};
+}
+
+function trnTick(){
+  const a=TQ; if(!a||!a.room||a.busy) return; a.busy=true;
+  try{ trnStep(a); } finally{ a.busy=false; }
+}
+function trnStep(a){
+  const now=Date.now(), my=myPeer(a.room); if(!my) return; a.peer=my;
+  if(now-a.last>4000||(a.room.ok&&!a.room.ok())) a.seen=now; // pagina rimasta ferma o senza linea: prima di decidere riascolto gli altri
+  a.last=now;
+  const ps=a.room.peers().filter(p=>!p.me&&p.pr&&p.pr.v===1&&p.pr.k==='t'&&pidOk(p.pr.id));
+  // Resoconti e uscite: li tengono tutti, così valgono anche se cambia chi dirige
+  const mine={peer:my,pr:{id:a.id,rep:a.rep}};
+  for(const p of [...ps,mine]){
+    const q=p.pr.rep; if(Array.isArray(q)&&typeof q[0]==='string'&&q[0].length<20&&['w','l','d'].includes(q[1])&&Object.keys(a.got).length<400){ const k=q[0]+'|'+p.pr.id; if(!a.got[k]) a.got[k]={r:q[1],at:now}; }
+    if(p.pr.out===1) a.outs[p.pr.id]=1; else if(p!==mine) delete a.outs[p.pr.id];
+  }
+  // Chi dirige? Vale lo stato più avanti; a parità quello con il passaggio di mano più recente
+  const cand=ps.map(p=>({peer:p.peer,S:p.pr.st?trnClean(p.pr.st):null})).filter(x=>x.S);
+  const better=(x,y)=>trnProg(x.S)-trnProg(y.S)||x.S.e-y.S.e||(x.peer<y.peer?1:-1);
+  const top=cand.sort((x,y)=>better(y,x))[0];
+  if(a.role==='host'){
+    if(top&&better(top,{peer:my,S:a.S})>0){ a.role='guest'; a.room.presence({st:null}); }
+  }
+  if(a.role!=='host'){
+    if(top&&(!a.S||trnProg(top.S)>=trnProg(a.S))){ a.seen=now; a.gone=false; a.hid=top.peer; const raw=JSON.stringify(top.S); if(raw!==a.raw){ a.raw=raw; a.S=top.S; trnSave(); } }
+    else if(a.S&&a.S.ph!=='lob'||a.was){
+      // Chi dirigeva è sparito: subentra il primo dei presenti, in ordine di elenco
+      const ids=new Set([a.id,...ps.map(p=>p.pr.id)]), o=(a.S.pl||[]).filter(p=>ids.has(p.id)&&(p.id===a.id||!a.outs[p.id])).findIndex(p=>p.id===a.id);
+      if(a.S.ph!=='end'&&(a.was||o>=0&&ps.length)&&now-a.seen>(a.was?3000:TRT.host+3000*o)){ a.role='host'; a.was=false; a.gone=false; a.S=JSON.parse(JSON.stringify(a.S)); a.S.e++; a.n=a.S.n; a.at={}; a.nextAt=0; trnPub(); }
+    } else if(!a.gone&&now-a.seen>(a.S?15000:6000)) a.gone=true;
+  }
+  const S=a.S;
+  // Pagina riaperta senza più il codice di questa scheda: riprendo il mio posto, se nessun altro lo occupa
+  if(S&&S.pl&&a.alt&&trnMe()<0&&S.pl.some(p=>p.id===a.alt)&&!ps.some(p=>p.pr.id===a.alt)){ a.id=a.alt; a.alt=''; trnSS(a.id); a.room.presence({id:a.id}); }
+  if(a.role==='host'){ if(S.ph==='lob') trnLobby(a,ps,now); else if(S.ph==='run') trnRun(a,ps,now); }
+  if(TQ===a) trnPlay(now);
+}
+function trnLobby(a,ps,now){
+  const S=a.S, old=(S.lob||[]).map(x=>x.id), at=id=>{const i=old.indexOf(id);return i<0?99:i;}, seen=new Set([a.id]);
+  const L=ps.filter(p=>!p.pr.out&&!isBlocked(cleanNick(p.pr.n))&&!seen.has(p.pr.id)&&seen.add(p.pr.id)).sort((x,y)=>at(x.pr.id)-at(y.pr.id)||(x.peer<y.peer?-1:1));
+  const lob=[{id:a.id,p:a.peer,n:NICK},...L.map(p=>({id:p.pr.id,p:p.peer,n:safeNick(p.pr.n)}))].slice(0,a.n);
+  const k=JSON.stringify([lob,a.n]); if(k!==a.lk){ a.lk=k; S.lob=lob; S.n=a.n; a.fullAt=0; trnPub(); }
+  if(lob.length<a.n){ a.fullAt=0; return; }
+  if(!a.fullAt) a.fullAt=now; else if(now-a.fullAt>=TRT.full){
+    a.S={g:S.g,e:S.e,n:S.n,ph:'run',pl:lob,rd:[trnDraw(lob.map((_,i)=>i),[])]}; a.at={}; a.got={}; a.outs={}; a.nextAt=0; trnPub();
+  }
+}
+function trnRun(a,ps,now){
+  const S=a.S, here=i=>S.pl[i].id===a.id||ps.some(p=>p.pr.id===S.pl[i].id); let ch=false;
+  // Chi ha ricaricato la pagina ha un nuovo collegamento
+  S.pl.forEach(p=>{ const c=p.id===a.id?[a.peer]:ps.filter(x=>x.pr.id===p.id).map(x=>x.peer); if(c.length&&!c.includes(p.p)){ p.p=c[0]; ch=true; } });
+  const r=S.rd.length-1, R=S.rd[r];
+  R.forEach((m,i)=>{
+    if(m.w!=null) return;
+    const key=trnKey(S,r,i), x=a.got[key+'|'+S.pl[m.a].id], y=a.got[key+'|'+S.pl[m.b].id], f=x||y;
+    const j=trnJudge(x&&x.r,y&&y.r,!!f&&now-f.at>=TRT.grace);
+    if(j===0||j===1){ m.w=j?m.b:m.a; ch=true; }
+    else if(j===-1){ if(now-Math.max(x?x.at:0,y?y.at:0)<5000) return; ch=true; /* il tempo di vedere com'è finita */ if(m.k+1>=TRTIE){ m.w=Math.random()<.5?m.a:m.b; m.y=1; } else { m.k++; const L=shuffle(ONGAMES.filter(g=>g!==m.g)); m.g=L[0]; } }
+    else if(ps.length&&!here(m.a)&&!here(m.b)){ if(!a.at[key]) a.at[key]=now; else if(now-a.at[key]>TRT.lost){ m.w=-1; ch=true; } }
+    else delete a.at[key];
+  });
+  if(R.every(m=>m.w!=null)){
+    const L=R.map(m=>m.w).filter(w=>w>=0);
+    if(!a.nextAt) a.nextAt=now+TRT.next;
+    else if(now>=a.nextAt){ a.nextAt=0; ch=true; const on=L.filter(i=>!a.outs[S.pl[i].id]);
+      if(L.length<2||on.length<2){ S.ph='end'; S.w=on.length?on[0]:L.length?L[0]:-1; } else S.rd.push(trnDraw(on,S.rd)); }
+  } else a.nextAt=0;
+  if(ch) trnPub();
+}
+// La mia parte: conto alla rovescia, poi parte la sfida
+function trnPlay(now){
+  const a=TQ, S=a.S, x=trnMine();
+  if(MT&&MT.trn&&(!x||x.key!==MT.trn)){ // sfida finita e turno andato avanti: si torna al tabellone
+    const r=S.rd?S.rd.length:0; if(x||!MT.started||!inMatch()&&(S.ph!=='run'||r!==a.mr)) { netQuit(false); stopLocal(); }
+  }
+  if(x&&MT&&MT.trn===x.key&&MT.started&&a.play!==x.key){ a.play=x.key; a.res=''; trnSave(); }
+  if(x&&!MT){
+    if(a.play===x.key&&a.begun!==x.key) trnReport(x.key,a.res||'l'); // ho chiuso o ricaricato la pagina a sfida in corso: vale come abbandono
+    if(a.key!==x.key){ a.key=x.key; a.ws=now; a.rdy=false; }
+    const op=S.pl[x.op], q=a.room.peers().find(p=>!p.me&&p.peer===op.p), ready=a.rdy&&q&&q.pr.rdy===x.key;
+    if(a.begun!==x.key&&S.pl[trnMe()].p===a.peer&&!(a.rep&&a.rep[0]===x.key)&&(ready||now-a.ws>=TRT.wait)){
+      a.begun=x.key; a.mr=S.rd.length; ACC.view=null;
+      matchStart({game:x.m.g,nick:NICK,trn:x.key,host:a.peer<op.p,opp:{peer:op.p,nick:safeNick(op.n)||t('opponent'),raw:op.n},name:matchName(a.code+x.key,a.peer,op.p)});
+      trnShow(); return;
+    }
+  }
+  trnView();
+}
+// L'avversario non si è presentato, oppure non sono riuscito a collegarmi: nel secondo caso ci riprovo
+function trnNoShow(o){ if(!TQ) return; if(o.room&&(!o.room.ok||o.room.ok())) trnReport(o.trn,'w'); else TQ.begun=''; markGame('trn'); TQ.vk=null; trnView(); }
+function trnBack(){ netQuit(true); stopLocal(); markGame('trn'); if(TQ){ TQ.vk=null; trnView(); } else trnIntro(); trnShow(); }
+function trnLeave(){
+  const a=TQ; if(!a) return trnIntro();
+  if(a.room){ const x=trnMine(); a.room.presence({out:1,...(x?{rep:a.rep=[x.key,'l']}:{})}); }
+  trnStop(); trnIntro();
+}
+
+// ---- Schermate ----
+const TRR={rib:[5],filo:[6,()=>({s:ON_FS})],co:[5,()=>({cl:CL,m:CMAX})],mb:[6,()=>({h:MHAND,c:MSTART,p:MPEN})],bil:[6,()=>({m:ZMAX/2})],pas:[6,()=>({m:KMAX/2,s:KSECS})],mur:[6,()=>({s:USECS})],tig:[7,()=>({s:TGS,n:TGROUNDS})],ser:[8,()=>({k:SNTOK,p:SNPAY,l:SNLOW,m:SNMAX,a:SNSECS.set,b:SNSECS.bid,c:SNSECS.ask})]};
+const trnRules=g=>{ const [n,p]=TRR[g], v=p?p():undefined; return `<ul class="rules">${Array.from({length:n},(_,i)=>`<li>${t(g+'_r'+(i+1),v)}</li>`).join('')}</ul>`; };
+const trnName=i=>esc(safeNick(TQ.S.pl[i].n)||t('player'));
+const trnRound=n=>t(n<=2?'tr_final':n<=4?'tr_semi':n<=8?'tr_quarter':'tr_first');
+function trnBracket(S){
+  const me=trnMe(), who=(m,i)=>{ if(i<0) return ''; const c=m.w==null?'':m.w===i?'w':'l'; return `<div class="${c} ${i===me?'me':''}"><span>${trnName(i)}</span>${c==='w'?`<b aria-label="${t('tr_through')}">✓</b>`:''}</div>`; };
+  const cols=S.rd.map((R,r)=>{ const n=R.reduce((s,m)=>s+(m.b<0?1:2),0);
+    return `<div class="trcol"><h3>${trnRound(n)}</h3>${R.map(m=>`<div class="trm ${m.w==null?'on':''}">${who(m,m.a)}${who(m,m.b)}<small>${m.b<0?t('tr_bye'):gname(m.g)+(m.w===-1?' · '+t('tr_none'):m.y?' · '+t('tr_lot'):m.k?' · '+t('tr_again'):'')}</small></div>`).join('')}</div>`; });
+  // Turni che mancano: si vede solo quanti saranno, coppie e giochi si sorteggiano al momento
+  let n=S.ph==='run'?S.rd[S.rd.length-1].filter(m=>m.w!==-1).length:0;
+  while(n>1){ cols.push(`<div class="trcol next"><h3>${trnRound(n)}</h3>${Array.from({length:Math.ceil(n/2)},()=>`<div class="trm"><small>${t('tr_toDraw')}</small></div>`).join('')}</div>`); n=Math.ceil(n/2); }
+  return `<div class="trb">${cols.join('')}</div>`;
+}
+function trnIntro(){
+  TRV='rules';
+  T.innerHTML=`<div style="display:flex;flex-direction:column;gap:12px"><div class="eyebrow">${t('tr_rules')}</div>
+    <ul class="rules">${[1,2,3,4,5,6].map(i=>`<li>${t('tr_r'+i)}</li>`).join('')}</ul>
+    <div class="row"><button class="btn" id="trgo">${t('tr_play')}</button></div></div>`;
+  $('#trgo').onclick=()=>trnOnline();
+}
+const trnNum=(id,n,min,max)=>`<div class="seg trstep" role="group" aria-label="${t('tr_howMany')}"><button id="${id}m" aria-label="${t('tr_less')}" ${n<=min?'disabled':''}>−</button><b id="${id}">${n}</b><button id="${id}p" aria-label="${t('tr_more')}" ${n>=max?'disabled':''}>+</button></div>`;
+function trnOnline(msg,code){
+  TRV='online'; const keep=$('#onick'), nk=keep?keep.value:NICK, cd=code||($('#trcode')?$('#trcode').value:'');
+  T.innerHTML=`<div style="display:flex;flex-direction:column;gap:14px"><div class="eyebrow">${t('g_trn')}</div><p class="lede">${t('tr_onDesc')}</p>
+    <div class="row"><label class="label" for="onick">${t('nickL')}</label><input class="inp" id="onick" maxlength="16" autocomplete="nickname" placeholder="${t('nickPh')}" value="${esc(nk)}"><span class="label" id="onickmsg" role="status"></span></div>
+    <div class="frbox"><h3>${t('tr_make')}</h3><div class="row"><span class="label">${t('tr_howMany')}</span>${trnNum('trn',trnN,TRMIN,TRMAX)}</div><div class="row"><button class="btn" id="trhost">${t('tr_make')}</button></div></div>
+    <div class="frbox"><h3>${t('tr_join')}</h3><div class="row"><label class="sr" for="trcode">${t('tr_code')}</label><input class="inp" id="trcode" maxlength="8" autocomplete="off" style="width:170px" placeholder="${t('tr_code')}" value="${esc(cd)}"><button class="btn" id="trjoin">${t('invEnter')}</button></div></div>
+    <p class="msg" id="trmsg" role="status" style="text-align:left">${msg?t(msg):''}</p>
+    <div class="row"><button class="btn ghost" id="trrules">${t('btnRules')}</button></div></div>`;
+  const step=d=>{ trnN=Math.min(TRMAX,Math.max(TRMIN,trnN+d)); lsSet('sdp-trn-n',String(trnN)); trnOnline(); };
+  $('#trnm').onclick=()=>step(-1); $('#trnp').onclick=()=>step(1);
+  $('#trhost').onclick=()=>{ if(takeNick()) trnOpen('host',rid(6)); };
+  const j=()=>{ const c=cleanCode($('#trcode').value); if(c.length<6){ $('#trmsg').textContent=t('invBad'); $('#trcode').focus(); return; } if(takeNick()) trnOpen('guest',c); };
+  $('#trjoin').onclick=j; $('#trcode').onkeydown=e=>{if(e.key==='Enter')j();}; $('#trrules').onclick=trnIntro;
+}
+function trnView(){
+  const a=TQ; if(MT) return;
+  if(!a){ TRV==='online'?trnOnline():trnIntro(); return; }
+  if(T.querySelector('#aclose')&&ACC.view&&!trnLive()) return; // sta guardando una pagina personale
+  const S=a.S, x=trnMine(), left=x?Math.max(0,Math.ceil((TRT.wait-(Date.now()-a.ws))/1000)):0;
+  const opR=x&&a.room&&a.room.peers().some(p=>p.peer===S.pl[x.op].p&&p.pr.rdy===x.key);
+  const vk=JSON.stringify([LANG,a.state,a.gone,a.role,S,x&&x.key,a.rdy,opR,a.rep,a.begun,S&&S.ph==='lob'&&S.lob.length===S.n]);
+  if(vk===a.vk&&$('#trout')){ const c=$('#trsec'); if(c&&c.textContent!==String(left)) c.textContent=left; return; }
+  a.vk=vk; const rd0=T.querySelector('.trrules'); if(ACTIVE!=='trn') markGame('trn');
+  const pulse='<div class="pulse" aria-hidden="true"></div>', live=S&&S.ph==='run'&&trnLive();
+  const wrap=(h,rest)=>{ T.innerHTML=`<div class="cover trcover"><div class="eyebrow">${t('g_trn')}</div>${h}</div>${rest||''}<div class="row" style="justify-content:center"><button class="btn ghost" id="trout">${t(S&&S.ph==='end'?'close':'tr_leave')}</button></div>`; };
+  if(a.state==='fail') wrap(`<h2>${t('onFail')}</h2><p class="lede">${t('onFailDesc')}</p>`);
+  else if(a.gone) wrap(`${pulse}<h2>${t(S?'tr_hostGone':'tr_noRoom')}</h2><p class="lede">${t(S?'tr_hostGoneD':'tr_noRoomD')}</p>`);
+  else if(a.state==='conn'||!S) wrap(`${pulse}<h2>${t('connecting')}</h2>`);
+  else if(S.ph==='lob') trnLobbyView(a,S,wrap,pulse);
+  else {
+    const me=trnMe(); let h='', rest='';
+    if(S.ph==='end') h=`<div class="trcup" aria-hidden="true">${TRCUP}</div><h2>${S.w<0?t('tr_noWinner'):S.w===me?t('tr_youWin'):t('tr_wins',{n:trnName(S.w)})}</h2>${a.role==='host'?`<button class="btn" id="tragain">${t('tr_another')}</button>`:`<p class="label">${t('tr_waitHost')}</p>`}`;
+    else if(x&&!(a.rep&&a.rep[0]===x.key)&&a.begun!==x.key){
+      h=`${x.m.k?`<p class="frnote">${t('tr_replay')}</p>`:''}<h2>${t('tr_vs',{n:trnName(x.op)})}</h2><p class="trgame">${gname(x.m.g)}</p><p class="lede">${t('tr_startsIn',{s:`<b id="trsec">${left}</b>`})}</p>
+        <button class="btn" id="trready" ${a.rdy?'disabled':''}>${t(a.rdy?'tr_waitOpp':'tr_ready')}</button>${opR&&!a.rdy?`<p class="label">${t('tr_oppReady',{n:trnName(x.op)})}</p>`:''}`;
+      rest=`<details class="trrules" ${rd0&&!rd0.open?'':'open'}><summary>${t('rulesOf',{g:gname(x.m.g)})}</summary>${trnRules(x.m.g)}</details>`;
+    }
+    else if(x) h=`${pulse}<h2>${t('tr_checking')}</h2>`;
+    else if(me<0) h=`<h2>${t('tr_started')}</h2><p class="lede">${t('tr_startedD')}</p>`;
+    else if(live){ const m=S.rd[S.rd.length-1].find(m=>m.w===me); h=`${pulse}<h2>${t(m&&m.b<0?'tr_byeYou':'tr_thruYou')}</h2><p class="lede">${t(m&&m.b<0?'tr_byeYouD':'tr_thruYouD')}</p>`; }
+    else h=`<h2>${t('tr_outYou')}</h2><p class="lede">${t('tr_outYouD')}</p>`;
+    wrap(h,rest+trnBracket(S));
+  }
+  const on=(id,f)=>{const b=$(id); if(b) b.onclick=f;};
+  on('#trout',()=>{ const b=$('#trout'); if(live&&!b.dataset.sure){ b.dataset.sure=1; b.textContent=t('tr_sure'); return; } trnLeave(); });
+  on('#trready',()=>{ a.rdy=true; a.room.presence({rdy:x.key}); trnTick(); });
+  on('#tragain',()=>{ a.S={g:S.g+1,e:S.e,n:a.n=S.n,ph:'lob',lob:[]}; a.lk=null; a.rep=null; a.room.presence({rep:null}); trnTick(); });
+}
+const TRCUP='<svg viewBox="0 0 64 64" width="64" height="64"><path d="M18 8h28v14a14 14 0 0 1-28 0z" fill="#e4b75e"/><path d="M18 12H8v5a10 10 0 0 0 11 10M46 12h10v5a10 10 0 0 1-11 10" fill="none" stroke="#e4b75e" stroke-width="4"/><path d="M29 35h6v9h-6z" fill="#b98f3e"/><rect x="19" y="44" width="26" height="8" rx="2" fill="#e4b75e"/></svg>';
+function trnLobbyView(a,S,wrap,pulse){
+  const host=a.role==='host', inn=S.lob.some(p=>p.id===a.id), full=S.lob.length>=S.n, link=window.claude?'':SITE+'?torneo='+a.code;
+  const list=`<div class="taplist">${S.lob.map(p=>`<div class="tapl ${p.id===a.id?'me':''}"><span>${esc(safeNick(p.n)||t('player'))}</span></div>`).join('')}${Array.from({length:Math.max(0,S.n-S.lob.length)},()=>`<div class="tapl bot"><span>${t('tr_free')}</span></div>`).join('')}</div>`;
+  const cnt=`<p class="lede"><b>${t('tr_count',{n:S.lob.length,m:S.n})}</b></p>`;
+  if(!host){ wrap(`${pulse}<h2>${t(full?inn?'tr_drawing':'tr_full':'tr_in')}</h2>${cnt}<p class="lede">${t(full&&!inn?'tr_fullD':'tr_inD')}</p>${list}`); return; }
+  wrap(`<h2>${t(full?'tr_drawing':'tr_ready1')}</h2><p class="lede">${t(link?'tr_roomD':'tr_roomDC')}</p><div class="invcode">${a.code.toUpperCase()}</div>
+    ${link?`<input class="inp invlink" id="invlink" readonly aria-label="${t('tr_code')}" value="${esc(link)}">`:''}
+    <div class="row" style="justify-content:center">${link&&navigator.share?`<button class="btn" id="invshare">${t('invShare')}</button>`:''}<button class="btn ${link&&navigator.share?'ghost':''}" id="invcopy">${t(link?'invCopy':'invCopyCode')}</button></div><p class="label" id="frmsg" role="status"></p>
+    ${cnt}${list}<div class="row" style="justify-content:center"><span class="label">${t('tr_howMany')}</span>${trnNum('trs',S.n,Math.max(TRMIN,S.lob.length),TRMAX)}</div><p class="label">${t('tr_lessD')}</p>`);
+  const step=d=>{ a.n=Math.min(TRMAX,Math.max(TRMIN,S.lob.length,a.n+d)); trnN=a.n; lsSet('sdp-trn-n',String(trnN)); trnTick(); };
+  $('#trsm').onclick=()=>step(-1); $('#trsp').onclick=()=>step(1);
+  const l=$('#invlink'); if(l) l.onfocus=()=>l.select();
+  const sh=$('#invshare'); if(sh) sh.onclick=()=>navigator.share({title:TITLE,text:t('tr_invText'),url:link}).catch(()=>{});
+  $('#invcopy').onclick=async()=>{ try{ await navigator.clipboard.writeText(link||a.code.toUpperCase()); fsMsg('invCopied'); }catch(e){ if(l){l.focus();l.select();} fsMsg('invCopyNo'); } };
+}
+// Barra della sfida quando fa parte del torneo: niente rivincita, si torna al tabellone
+function trnBar(ended){
+  const q=$('#oquit'), b=$('#oblock'), g=T.querySelector('#again,#cagain,#magain,#fagain,#zagain,#kagain,#uagain,#tgagain,#snagain');
+  if(b) b.remove(); if(g) g.remove();
+  q.textContent=t(ended?'tr_back':'onResign'); if(ended) q.classList.remove('ghost');
+  q.onclick=()=>{ if(!ended&&!q.dataset.sure){ q.dataset.sure=1; q.textContent=t('tr_sure'); return; } trnBack(); };
+}
+// Mentre sono in gara, gli altri giochi non si aprono per sbaglio: sarebbe un abbandono
+document.addEventListener('click',e=>{
+  const b=e.target.closest&&e.target.closest('.games button,.trnbox button,[data-pr],#amine'); if(!b||!trnLive()) return;
+  e.stopPropagation(); e.preventDefault(); trnShow();
+  const o=document.getElementById('trtoast'); if(o) o.remove();
+  T.insertAdjacentHTML('afterbegin',`<p class="frnote ctr" id="trtoast" role="status">${t('tr_locked')}</p>`); setTimeout(()=>{ const x=document.getElementById('trtoast'); if(x) x.remove(); },4000);
+},true);
+const trnGo=f=>()=>{ oClose(); stopLocal(); OSCR=null; ACC.view=null; markGame('trn'); f(); trnShow(); };
+$('#go-trn-on').onclick=trnGo(()=>trnOnline());
+$('#go-trn-rules').onclick=trnGo(trnIntro);
+// All'apertura: link d'invito, oppure il torneo in corso se la pagina si è chiusa
+function trnBoot(){
+  const q=new URLSearchParams(location.search), c=cleanCode(q.get('torneo'));
+  if(q.has('torneo')){ q.delete('torneo'); const r=q.toString(); try{ history.replaceState(history.state,'',location.pathname+(r?'?'+r:'')+location.hash); }catch(e){} }
+  let v=null; try{ v=JSON.parse(lsGet('sdp-trn')||'null'); }catch(e){}
+  const S=v&&trnClean(v.S), ok=S&&cleanCode(v.c).length>=6&&Date.now()-v.at<TRKEEP&&!!safeNick(NICK);
+  if(ok&&!FS&&!TA&&(c.length<6||c===v.c)) return trnOpen('guest',v.c,S);
+  if(c.length>=6){ oClose(); stopLocal(); OSCR=null; markGame('trn'); trnOnline('tr_invited',c.toUpperCase()); trnShow(); }
+}
+
 // ================= CLASSIFICA =================
 const GNAMES={rib:1,filo:1,co:1,mb:1,bil:1,pas:1,mur:1,tig:1,ser:1,ast:1};
 const PTS={facile:1,medio:3,difficile:5};
@@ -4675,6 +5067,7 @@ function onMaybeRecord(){
   if(!MT||!MT.started||MT.recMn===MT.mn) return;
   const r=onResult(); if(!r) return;
   MT.recMn=MT.mn; // le sfide online sono amichevoli: nessun punto, solo lo storico su questo dispositivo
+  if(MT.trn) trnReport(MT.trn,r);
   // Vittoria a tavolino: conta solo se la mia linea funziona, altrimenti a essere sparito potrei essere io
   if(MT.gone&&(navigator.onLine===false||(MT.room.ok&&!MT.room.ok()))) return;
   rvAdd(MT,r);
@@ -4725,7 +5118,7 @@ function renderOBoard(){
 }
 // Pagina personale di un giocatore, sul tavolo
 const inMatch=()=>!!(MT&&MT.started&&onObj()&&onObj().phase!=='end'&&!MT.gone&&MT.quit==null);
-const reAct=()=>{ if(ACTIVE==='filo') renderF(); else if(ACTIVE==='co') renderC(); else if(ACTIVE==='mb') renderM(); else if(ACTIVE==='bil') renderB(); else if(ACTIVE==='pas') renderK(); else if(ACTIVE==='mur') renderU(); else if(ACTIVE==='ser') renderS(); else if(ACTIVE==='ast') taView(); else if(ACTIVE==='tig') renderTg(); else render(); };
+const reAct=()=>{ if(ACTIVE==='filo') renderF(); else if(ACTIVE==='co') renderC(); else if(ACTIVE==='mb') renderM(); else if(ACTIVE==='bil') renderB(); else if(ACTIVE==='pas') renderK(); else if(ACTIVE==='mur') renderU(); else if(ACTIVE==='ser') renderS(); else if(ACTIVE==='ast') taView(); else if(ACTIVE==='trn') trnView(); else if(ACTIVE==='tig') renderTg(); else render(); };
 // Riga sotto il pulsante Cerca: ricorda di accedere per far contare la partita
 function accHint(){
   return `<p class="label">${t('onFriendly')}</p>`;
@@ -4761,7 +5154,7 @@ async function showProfile(uid,quiet){
   const c=$('#aclose'); if(c) c.onclick=()=>{ACC.view=null;T.innerHTML='';reAct();};
   const lo=$('#alogout'); if(lo) lo.onclick=async()=>{await accSignOut();ACC.view=null;T.innerHTML='';reAct();};
   const ns=$('#pnsave'); if(ns) ns.onclick=()=>accSetNick($('#pnick').value);
-  const ch=$('#achal'); if(ch) ch.onclick=()=>{ ACC.view=null; onlineIntro(ACTIVE||'rib'); $('#frname').value=safeNick(d.name); $('#frname').focus({preventScroll:true}); };
+  const ch=$('#achal'); if(ch) ch.onclick=()=>{ ACC.view=null; onlineIntro(ONGAMES.includes(ACTIVE)?ACTIVE:'rib'); $('#frname').value=safeNick(d.name); $('#frname').focus({preventScroll:true}); };
   const rp=$('#areport'); if(rp) rp.onclick=async()=>{ const m=$('#armsg'); if(!ACC.uid){ m.textContent=t('reportLogin'); return; } rp.disabled=true; m.textContent=t(await accReport(uid,d.name||'','profile')?'reportDone':'reportFail'); };
   const dl=$('#adel'); if(dl) dl.onclick=()=>{ const box=$('#adelbox'); box.innerHTML=`<p class="msg" style="flex-basis:100%">${t('delAsk')}</p><button class="btn" id="adelok">${t('delYes')}</button><button class="btn ghost" id="adelno">${t('cancel')}</button>`; $('#adelno').onclick=()=>showProfile(uid,true); $('#adelok').onclick=accDelete; };
   if(!quiet) T.scrollIntoView({behavior:'smooth',block:'start'});
@@ -4770,7 +5163,7 @@ async function showProfile(uid,quiet){
 renderBoard();
 
 // Tavolo attivo evidenziato nel menu dei giochi
-function markGame(k){ACTIVE=k;T.dataset.game=k;document.querySelectorAll('.game').forEach(g=>g.classList.toggle('active',g.dataset.game===k));}
+function markGame(k){ACTIVE=k;T.dataset.game=k;trnPlace();document.querySelectorAll('.game').forEach(g=>g.classList.toggle('active',g.dataset.game===k));}
 document.querySelectorAll('.game[data-game] button').forEach(b=>b.addEventListener('click',()=>markGame(b.closest('.game').dataset.game)));
 markGame('rib');
 
@@ -4796,7 +5189,7 @@ function setLang(l){
   if(MM){applyStatic();renderSearch();renderBoard();return;}
   if(OSCR&&!onObj()){applyStatic();onlineIntro(OSCR);renderBoard();return;}
   applyStatic();
-  if(ACTIVE==='filo') renderF(); else if(ACTIVE==='co') renderC(); else if(ACTIVE==='mb') renderM(); else if(ACTIVE==='bil') renderB(); else if(ACTIVE==='pas') renderK(); else if(ACTIVE==='mur') renderU(); else if(ACTIVE==='ser') renderS(); else if(ACTIVE==='ast') taView(); else if(ACTIVE==='tig') renderTg(); else render();
+  if(ACTIVE==='filo') renderF(); else if(ACTIVE==='co') renderC(); else if(ACTIVE==='mb') renderM(); else if(ACTIVE==='bil') renderB(); else if(ACTIVE==='pas') renderK(); else if(ACTIVE==='mur') renderU(); else if(ACTIVE==='ser') renderS(); else if(ACTIVE==='ast') taView(); else if(ACTIVE==='trn') trnView(); else if(ACTIVE==='tig') renderTg(); else render();
   renderBoard();
 }
 document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
@@ -4822,6 +5215,7 @@ applyStatic();
 render();
 friendBoot();
 taBoot();
+trnBoot();
 })();
 </script>
 
