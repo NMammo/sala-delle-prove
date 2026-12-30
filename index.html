@@ -424,8 +424,58 @@ button.kc:disabled{cursor:default}
 /* anche la finestra del torneo è dorata (non la pagina personale, che si apre nello stesso posto) */
 .table[data-game=trn]:not(:has(#aclose)){--bg:#171003;--felt:#211806;--panel:#30240b;--panel2:#403010;--line:#5c4619;--line2:#94732f;--muted:#dccba3;background:#211806 radial-gradient(circle at 50% 0%,#5a4214 0%,transparent 65%);border-color:#e4b75e}
 .trnh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.trbeta{background:#a33425;color:#fff;font-weight:700;font-size:.8rem;line-height:1;padding:5px 10px;border-radius:99px}
+
+/* Vestito natalizio: tutto ciò che lo riguarda sta sotto [data-tema=natale]. Senza quell'attributo il sito è il classico. */
+.tools{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.seg.tema{display:none}:root[data-festa] .seg.tema{display:inline-flex}
+.seg.tema button{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.06em;padding:6px 11px}
+.neve{display:none}
+@media (max-width:640px){.tools{justify-content:flex-start}}
+:root[data-tema=natale]{--bg:#1b0a0f;--panel:#54161f;--panel2:#6a1f29;--line:#7d2f38;--line2:#b0626a;--fg:#fbf3e6;--muted:#ecc9c1;--brass:#f0c566}
+:root[data-tema=natale] body{background:var(--bg) radial-gradient(1200px 700px at 50% -200px,#5c1722 0%,transparent 72%) no-repeat}
+/* i tavoli e le figure restano verde abete: colori dei giocatori e caselle si leggono come sempre */
+:root[data-tema=natale] :is(.table,.emb){--bg:#0b1412;--felt:#0f2a20;--panel:#143427;--panel2:#1b4433;--line:#2a5340;--line2:#3f7359;--muted:#a9c4b5}
+:root[data-tema=natale] .table{box-shadow:0 0 0 6px #8e2230,0 0 0 8px var(--brass),0 24px 60px -30px #000}
+:root[data-tema=natale] .wrap{position:relative;z-index:1}
+/* neve sui riquadri */
+:root[data-tema=natale] :is(.game,.trnbox){position:relative}
+:root[data-tema=natale] :is(.game,.trnbox)::before{content:"";position:absolute;top:-8px;left:-1px;right:-1px;height:22px;border-radius:12px 12px 0 0;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 22'%3E%3Cpath d='M0 0H160V11C154 11 153 15 146 15S137 11 130 11 121 20 112 20 103 12 96 12 86 16 78 16 70 11 62 11 52 21 43 21 34 12 27 12 18 17 11 17 5 11 0 11Z' fill='%23c3d6e2'/%3E%3Cpath d='M0 0H160V8C154 8 153 12 146 12S137 8 130 8 121 17 112 17 103 9 96 9 86 13 78 13 70 8 62 8 52 18 43 18 34 9 27 9 18 14 11 14 5 8 0 8Z' fill='%23fdfeff'/%3E%3C/svg%3E") 0 0/160px 22px repeat-x}
+:root[data-tema=natale] .games{row-gap:22px}
+/* filo di luci sotto l'insegna */
+:root[data-tema=natale] .marquee{position:relative;border-bottom-color:transparent;padding-bottom:40px}
+:root[data-tema=natale] .marquee::before,:root[data-tema=natale] .marquee::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34px;pointer-events:none;background-size:160px 34px;background-repeat:repeat-x}
+:root[data-tema=natale] .marquee::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 34'%3E%3Cpath d='M0 4Q40 22 80 4T160 4' fill='none' stroke='%234f9a6f' stroke-width='2'/%3E%3Cpath d='M0 4Q40 22 80 4Q120 22 160 4' fill='none' stroke='%234f9a6f' stroke-width='2'/%3E%3Cg fill='%232c5c43'%3E%3Cpath d='M17 9h6v5h-6zM57 9h6v5h-6zM97 9h6v5h-6zM137 9h6v5h-6z'/%3E%3C/g%3E%3Cg%3E%3Cellipse cx='20' cy='20' rx='4.500' ry='7' fill='%23f2cd62'/%3E%3Cellipse cx='100' cy='20' rx='4.500' ry='7' fill='%236fd08c'/%3E%3C/g%3E%3C/svg%3E")}
+:root[data-tema=natale] .marquee::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 34'%3E%3Cellipse cx='60' cy='20' rx='4.500' ry='7' fill='%23ff6b5e'/%3E%3Cellipse cx='140' cy='20' rx='4.500' ry='7' fill='%237cc3f0'/%3E%3C/svg%3E")}
+/* berretto sulla prima lettera del nome */
+:root[data-tema=natale] .marquee h1{position:relative;padding-top:.36em}
+:root[data-tema=natale] .marquee h1::before{content:"";position:absolute;left:-.15em;top:.07em;width:.56em;height:.45em;transform:rotate(-14deg);pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 62 50'%3E%3Cpath d='M12 40C14 18 26 5 40 5 50 5 56 14 56 27L50 28C48 22 46 20 44 21 47 27 49 33 50 40Z' fill='%23d8323c'/%3E%3Cpath d='M44 21C47 27 49 33 50 40H40C41 32 42 26 44 21Z' fill='%23a81f2b'/%3E%3Crect x='6' y='36' width='50' height='12' rx='6' fill='%23fdfeff'/%3E%3Ccircle cx='54' cy='29' r='6.500' fill='%23fdfeff'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
+/* nevicata dietro i riquadri: solo CSS, nessun tocco intercettato */
+:root[data-tema=natale] .neve{display:block;position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.neve i{position:absolute;inset:-320px 0 0;background-repeat:repeat}
+.neve i:nth-child(1){opacity:.42;background-size:320px 320px;background-image:radial-gradient(circle at 40px 60px,#fff 1px,transparent 6px),radial-gradient(circle at 210px 190px,#fff 1px,transparent 5px),radial-gradient(circle at 280px 30px,#fff 0,transparent 4px)}
+.neve i:nth-child(2){opacity:.25;background-size:200px 160px;background-image:radial-gradient(circle at 30px 120px,#fff 0,transparent 4px),radial-gradient(circle at 150px 50px,#fff 0,transparent 3px)}
+@media (prefers-reduced-motion:no-preference){
+  :root[data-tema=natale] .neve i{animation:neve 16s linear infinite}
+  :root[data-tema=natale] .neve i:nth-child(2){animation-duration:30s}
+  :root[data-tema=natale] .marquee::after{animation:lucine 2.4s ease-in-out infinite alternate}
+  @keyframes neve{to{transform:translateY(320px)}}
+  @keyframes lucine{from{opacity:1}to{opacity:.35}}
+}
 </style>
 
+<script>
+// Vestito natalizio: si accende da solo dall'1 dicembre al 6 gennaio (data del dispositivo), poi torna il classico e il pulsante sparisce.
+// Per spegnerlo del tutto: FESTA=false.
+(()=>{ const FESTA=true, R=document.documentElement, d=new Date(), m=d.getMonth()+1;
+  if(!FESTA||!(m===12||(m===1&&d.getDate()<=6))) return;
+  R.dataset.festa='natale'; let v='natale';
+  try{ if(localStorage.getItem('sdp-tema')==='classico') v='classico'; }catch(e){}
+  if(v==='natale') R.dataset.tema='natale';
+})();
+</script>
+<div class="neve" aria-hidden="true"><i></i><i></i></div>
 <div class="wrap">
   <header class="marquee">
     <div>
@@ -434,7 +484,8 @@ button.kc:disabled{cursor:default}
       <p class="lede" data-i18n="lede">Giochi brevi in cui vince chi legge meglio l'avversario. Da soli contro il computer, in due sullo stesso dispositivo oppure online, da 2 a 8 giocatori.</p>
     </div>
     <div class="side">
-      <div class="seg lang" role="group" aria-label="Lingua" data-i18n-aria="langAria"><button data-lang="it" aria-pressed="true" title="Italiano">IT</button><button data-lang="en" aria-pressed="false" title="English">EN</button><button data-lang="fr" aria-pressed="false" title="Français">FR</button><button data-lang="de" aria-pressed="false" title="Deutsch">DE</button></div>
+      <div class="tools"><div class="seg tema" role="group" aria-label="Aspetto" data-i18n-aria="temaAria"><button data-vestito="natale" aria-pressed="false" data-i18n="temaN">Natale</button><button data-vestito="classico" aria-pressed="true" data-i18n="temaC">Classico</button></div>
+      <div class="seg lang" role="group" aria-label="Lingua" data-i18n-aria="langAria"><button data-lang="it" aria-pressed="true" title="Italiano">IT</button><button data-lang="en" aria-pressed="false" title="English">EN</button><button data-lang="fr" aria-pressed="false" title="Français">FR</button><button data-lang="de" aria-pressed="false" title="Deutsch">DE</button></div></div>
       <div class="tally" aria-label="Riepilogo" data-i18n-aria="summary">
         <div><b>10</b><span data-i18n="tGames">giochi</span></div>
         <div><b>4</b><span data-i18n="tModes">modi di giocare</span></div>
@@ -554,7 +605,7 @@ button.kc:disabled{cursor:default}
 
   <section class="board" id="board" aria-label="Classifica" data-i18n-aria="lbAria"></section>
 
-  <p class="foot"><span data-i18n="foot">Versione 1.13.1. Con l'accesso i tuoi punti contro il computer sono legati al tuo account; senza accesso restano solo su questo dispositivo.</span> <a href="https://nmammo.github.io/sala-delle-prove/privacy.html" target="_blank" rel="noopener" data-i18n="privacy">Privacy</a></p>
+  <p class="foot"><span data-i18n="foot">Versione 1.14. Con l'accesso i tuoi punti contro il computer sono legati al tuo account; senza accesso restano solo su questo dispositivo.</span> <a href="https://nmammo.github.io/sala-delle-prove/privacy.html" target="_blank" rel="noopener" data-i18n="privacy">Privacy</a></p>
 </div>
 
 <script>
@@ -591,7 +642,7 @@ const TR={"eyebrowTop":["Logica · bluff · deduzione","Logic · bluff · deduct
 "btnRules":["Regole","Rules","Règles","Regeln"],
 "co_emb":["2 al posto · somma 9","2 in place · sum 9","2 bien placés · somme 9","2 richtig · Summe 9"],
 "lbAria":["Classifica","Leaderboard","Classement","Rangliste"],
-"foot":["Versione 1.13.1. Con l'accesso i tuoi punti contro il computer sono legati al tuo account; senza accesso restano solo su questo dispositivo.", "Version 1.13.1. When you're signed in, your points against the computer are tied to your account; without signing in they stay on this device only.", "Version 1.13.1. Une fois connecté, tes points contre l'ordinateur sont liés à ton compte ; sans connexion, ils restent seulement sur cet appareil.", "Version 1.13.1. Wenn du angemeldet bist, sind deine Punkte gegen den Computer an dein Konto gebunden; ohne Anmeldung bleiben sie nur auf diesem Gerät."],
+"foot":["Versione 1.14. Con l'accesso i tuoi punti contro il computer sono legati al tuo account; senza accesso restano solo su questo dispositivo.", "Version 1.14. When you're signed in, your points against the computer are tied to your account; without signing in they stay on this device only.", "Version 1.14. Une fois connecté, tes points contre l'ordinateur sont liés à ton compte ; sans connexion, ils restent seulement sur cet appareil.", "Version 1.14. Wenn du angemeldet bist, sind deine Punkte gegen den Computer an dein Konto gebunden; ohne Anmeldung bleiben sie nur auf diesem Gerät."],
 "btnOnline":["Online", "Online", "En ligne", "Online"],
 "rvEyebrow":["Sfide online","Online matches","Défis en ligne","Online-Duelle"],
 "rvTitle":["I tuoi avversari","Your opponents","Tes adversaires","Deine Gegner"],
@@ -1070,6 +1121,9 @@ const TR={"eyebrowTop":["Logica · bluff · deduzione","Logic · bluff · deduct
 "tr_back":["Torna al tabellone","Back to the bracket","Retour au tableau","Zurück zum Turnierplan"],
 "tr_locked":["Sei in un torneo: per aprire altro, esci prima dal torneo.","You're in a tournament: leave it first to open something else.","Tu es dans un tournoi : quitte-le d'abord pour ouvrir autre chose.","Du bist in einem Turnier: Verlasse es zuerst, um etwas anderes zu öffnen."],
 "tr_rules":["Regole del torneo","Tournament rules","Règles du tournoi","Turnierregeln"],
+"temaAria":["Aspetto","Look","Apparence","Aussehen"],
+"temaN":["Natale","Christmas","Noël","Weihnachten"],
+"temaC":["Classico","Classic","Classique","Klassisch"],
 "onDesc":["Gioca contro una persona su un altro dispositivo. Premi Cerca: appena un altro giocatore cerca una sfida allo stesso gioco, la partita parte da sola, con le stesse regole e gli stessi tempi.", "Play against a person on another device. Press Find: as soon as another player is looking for a match in the same game, it starts on its own, with the same rules and timers.", "Joue contre une personne sur un autre appareil. Appuie sur Chercher : dès qu'un autre joueur cherche une partie au même jeu, elle démarre toute seule, avec les mêmes règles et les mêmes temps.", "Spiele gegen eine Person auf einem anderen Gerät. Drück auf Suchen: Sobald jemand anderes eine Partie im selben Spiel sucht, startet sie von selbst, mit denselben Regeln und Zeiten."],
 "privacy":["Privacy","Privacy","Confidentialité","Datenschutz"],
 "delAcc":["Elimina account","Delete account","Supprimer le compte","Konto löschen"],
@@ -5194,6 +5248,16 @@ function setLang(l){
   renderBoard();
 }
 document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
+// Vestito natalizio o classico: cambia solo i colori e le decorazioni, la partita in corso non se ne accorge.
+function setTema(v,save){
+  const R=document.documentElement;
+  if(v==='natale'&&R.dataset.festa) R.dataset.tema='natale'; else { delete R.dataset.tema; v='classico'; }
+  if(save) try{localStorage.setItem('sdp-tema',v)}catch(e){}
+  document.querySelectorAll('.seg.tema button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.vestito===v)));
+  const tc=document.querySelector('meta[name="theme-color"]'); if(tc) tc.content=v==='natale'?'#1b0a0f':'#0b1412';
+}
+document.querySelectorAll('.seg.tema button').forEach(b=>b.onclick=()=>setTema(b.dataset.vestito,true));
+setTema(document.documentElement.dataset.tema||'classico');
 // Accessibilità: annuncia lo stato della partita ai lettori di schermo e non perde il punto in cui si trova il focus
 (()=>{ let key=null, said='', tm=0;
   const keyOf=el=>{ if(!el||!T.contains(el)) return null; if(el.id) return '#'+CSS.escape(el.id);
